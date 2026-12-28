@@ -17,7 +17,7 @@
 % The primitive \input can end a table row.
 \newcommand{\rows}[1]{\csname @@input\endcsname #1.tex }
 \title{Linking the fragments of active asteroid\\331P/Gibbs across three Hubble seasons}
-\author{Riad Darwish\thanks{Preprint, version 1. This work has not been peer reviewed.}}
+\author{Riad Darwish\thanks{Preprint, version 1.1. This work has not been peer reviewed.}}
 \date{December 28, 2026}
 \begin{document}
 \maketitle
@@ -142,12 +142,15 @@ Track & East & North & & Candidate & Score & Speed & East & North\\
 
 \section{Limitations}
 
-The joint-fit residuals required scaling our adopted errors by \nScale. Model mismatch, correlated positions and source selection could affect these estimates. The letters were matched by eye to the published figure. The search for new fragments covers only one date and one plane. Fragments that left at another time are missed. The later 2024 images of B and C provide no test of the six proposed links here.
+The joint-fit residuals required scaling our adopted errors by \nScale. Model mismatch, correlated positions and source selection could affect these estimates. The letters were matched by eye to the published figure. The search for new fragments covers only one date and one plane. Fragments that left at another time can be missed.
+
+\textit{Correction in version 1.1.} We originally checked the 2024 field for only the first five links and mistakenly extended the conclusion to all six. The predicted positions of E--K and O lie within all 42 subarrays from \href{https://www.stsci.edu/hst-program-info/download/hst/pdf/17540/}{Hubble program 17540} (PI D.~Jewitt). The \href{https://github.com/fus3r/astronomy/tree/main/preprints/331p/hst2024}{coverage calculation} uses no new fragment positions in the fit.
 
 \section*{Provenance and acknowledgements}
 
-The \href{https://archive.stsci.edu/}{Mikulski Archive for Space Telescopes} at the Space Telescope Science Institute (STScI) provided NASA/ESA Hubble Space Telescope observations. The Association of Universities for Research in Astronomy operates STScI under NASA contract NAS5--26555. The exposures are from programs 14192, 14475, 14798 and 15360 (PI M.~Drahus). We used JPL Horizons trajectories. The \href{https://github.com/fus3r/astronomy/tree/v1/preprints/331p}{source and data} include exposure IDs, the local test plans and a replay starting from the signal maps. It does not remeasure the calibrated detector pixels.
+The \href{https://archive.stsci.edu/}{Mikulski Archive for Space Telescopes} at the Space Telescope Science Institute (STScI) provided NASA/ESA Hubble Space Telescope observations. The Association of Universities for Research in Astronomy operates STScI under NASA contract NAS5--26555. The 2015--2018 images are from programs 14192, 14475, 14798 and 15360 (PI M.~Drahus). We used JPL Horizons trajectories. The \href{https://github.com/fus3r/astronomy/tree/v1/preprints/331p}{source and data} include exposure IDs, the local test plans and a replay starting from the signal maps. It does not remeasure the calibrated detector pixels.
 
+\newpage
 \paragraph{AI assistance.} Riad Darwish used his AI research harness, which includes the Astra, Sol, Opus and Fable families, for analysis, code and manuscript preparation. This is a project-level credit. Model contributions have not been attributed to individual results. The author is responsible for this preprint.
 
 \begin{thebibliography}{9}

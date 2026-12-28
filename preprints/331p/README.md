@@ -1,6 +1,6 @@
 # [Linking the fragments of active asteroid 331P/Gibbs across three Hubble seasons](paper.pdf)
 
-Riad Darwish · 28 December 2026 · Preprint v1
+Riad Darwish · 28 December 2026 · Preprint v1.1
 
 [LaTeX](paper.tex) · [Data](data/) · [Test plans](data/plans/) · [Replay](replay.py) · [Citation](#citation) · [Manuscript map](../../CONTENTS.md)
 
@@ -32,6 +32,8 @@ The [season omissions](data/omit-season.csv) are retrospective. The proposed sou
 - The [mass fit](data/final.json) gives about 6.5 × 10¹¹ kg if seven selected fragments left together. Allowing staggered releases can mimic the delay. The calculation starts trajectories at 0.80 km, assumes radial escape and neglects mutual interactions. A pole inferred from the velocity plane also assumes equatorial ejection.
 
 ## External checks
+
+**Correction to version 1.** The 2024 [field calculation](hst2024/PLAN.md) covers F6 (E–K) and O in all 42 exposures. The original claim excluded all six tracks based on a check of only five. No fitted values have changed.
 
 The [2014 Keck comparison](keck/RESULTS.md) tests three positions [published before checking the reported offsets](https://github.com/fus3r/astronomy/tree/ab6172c8d225e9dbcd19f8ef5d85a5705496a354/preprints/331p/keck). F3 (J) is the sole match if the long side of the profile points west-southwest. The image lacks an absolute compass. The [supplement](keck/note.pdf) also examines the brightness of J and a separate faint candidate, n7.
 
@@ -73,8 +75,8 @@ SOURCE_DATE_EPOCH=1798416000 tectonic --untrusted paper.tex
   author = {Darwish, Riad},
   title = {Linking the fragments of active asteroid {331P/Gibbs} across three {Hubble} seasons},
   year = {2026},
-  note = {Astronomy, preprint 001, version 1},
-  url = {https://github.com/fus3r/astronomy/blob/v1/preprints/331p/paper.pdf}
+  note = {Astronomy, preprint 001, version 1.1},
+  url = {https://github.com/fus3r/astronomy/blob/main/preprints/331p/paper.pdf}
 }
 ```
 

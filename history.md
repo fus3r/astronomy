@@ -1,5 +1,9 @@
 # Release history
 
+## 28 December 2026 · Coverage correction for 001
+
+The [revised limitations section](preprints/331p/paper.pdf) corrects the [original preprint](https://github.com/fus3r/astronomy/blob/v1/preprints/331p/paper.pdf). The 2024 Hubble subarrays miss F1–F5 but cover F6 in both visits. The [predictions and test plan](preprints/331p/hst2024/PLAN.md) set out the comparison. The field had previously been studied for B and C.
+
 ## [v1.1](https://github.com/fus3r/astronomy/tree/v1.1) · 28 December 2026
 
 The [supplement to 001](preprints/331p/keck/RESULTS.md) records a conditional match for F3 and misses for F2 and F5. The published Keck profile has no sky compass, leaving the strict signed test open. We report the n7 coincidence and Hubble aperture measurements as exploratory. The original three preprint PDFs and the Lean library are unchanged.
