@@ -1,0 +1,6 @@
+track,visits,score,rotations,at_least,tail,visit_check,half_check,outcome
+F6,2,,415,,,,,insufficient coverage
+O,2,,431,,,,,insufficient coverage
+n1,2,,425,,,,,insufficient coverage
+n9,2,2.67889932,390,90.00000000,0.23273657,False,,miss
+n4,1,0.86298420,405,313.00000000,0.77339901,False,True,one visit
