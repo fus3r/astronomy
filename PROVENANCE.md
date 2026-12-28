@@ -25,6 +25,10 @@ The [Mikulski Archive for Space Telescopes](https://archive.stsci.edu/) at the S
 
 Both papers use ephemerides from NASA/JPL's [Horizons system](https://ssd.jpl.nasa.gov/horizons/). The 331P vector tables use the ICRF frame and the heliocentric conventions given in [gibstate.py](preprints/331p/code/gibstate.py).
 
+### Keck II observations of 331P
+
+The [supplement to 001](preprints/331p/keck/RESULTS.md) compares the Hubble calculation with four separations and approximate contrasts from [Drahus et al. (2015)](https://doi.org/10.1088/2041-8205/802/1/L8), section 4 and Figures 2 and 4. The Keck II/DEIMOS observations on 26 August 2014 were made under program C232D, PI Michał Drahus. We consulted public metadata and header information at the [Keck Observatory Archive](https://koa.ipac.caltech.edu/), operated by the W. M. Keck Observatory and the NASA Exoplanet Science Institute. The plotted positions come from the paper and our calculations. The [aperture table](preprints/331p/keck/photometry.csv) comes entirely from Hubble data. No Keck image or remeasurement of Keck pixels is included.
+
 ### RECON occultation
 
 The [original Figure 3 data](preprints/wc510/data/recon/psjabb23df3.tar.gz), station information and derived light curves are credited to R. Leiva et al., [Stellar Occultation by the Resonant Trans-Neptunian Object (523764) 2014 WC510 Reveals a Close Binary TNO](https://doi.org/10.3847/PSJ/abb23d), *The Planetary Science Journal* **1**, 48 (2020). The paper is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original archive is preserved. The extracted tables, geometric projections, fitted quantities and model comparisons are transformations for this analysis.

@@ -12,6 +12,12 @@ A constrained search finds ten further candidates. The July evidence applies to 
 
 [Guide and citation](preprints/331p/) · [TeX](preprints/331p/paper.tex) · [Map reconstruction](preprints/331p/rebuild_maps.py) · [Analysis](preprints/331p/replay.py) · [Season omissions](preprints/331p/data/omit-season.csv) · [Predictions](preprints/331p/data/forecast.csv)
 
+#### [Do the Hubble tracks of 331P/Gibbs predict the 2014 Keck peaks?](preprints/331p/keck/note.pdf)
+
+One of three predicted positions falls within 0.45 arcsec of a reported peak if the long side of the Keck profile points west-southwest. The published plot lacks a compass. Both proposed outer counterparts are fainter in the Hubble aperture measurements.
+
+[Comparison and citation](preprints/331p/keck/RESULTS.md) · [Original predictions](https://github.com/fus3r/astronomy/tree/ab6172c8d225e9dbcd19f8ef5d85a5705496a354/preprints/331p/keck) · [TeX](preprints/331p/keck/note.tex) · [Measurements](preprints/331p/keck/photometry.csv)
+
 ## 002. Trans-Neptunian binaries
 
 ### [Two orbits and two readings of the distant binary 2014 WC510](preprints/wc510/paper.pdf)

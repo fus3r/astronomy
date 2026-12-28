@@ -33,7 +33,7 @@ The [season omissions](data/omit-season.csv) are retrospective. The proposed sou
 
 ## External checks
 
-The [2014 Keck comparison](keck/) applies the Hubble fits to an earlier observing season and records the comparison rule.
+The [2014 Keck comparison](keck/RESULTS.md) tests three positions [published before checking the reported offsets](https://github.com/fus3r/astronomy/tree/ab6172c8d225e9dbcd19f8ef5d85a5705496a354/preprints/331p/keck). F3 (J) is the sole match if the long side of the profile points west-southwest. The image lacks an absolute compass. The [supplement](keck/note.pdf) also examines the brightness of J and a separate faint candidate, n7.
 
 ### A longer test
 

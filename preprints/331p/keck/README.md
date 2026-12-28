@@ -2,6 +2,8 @@
 
 [331P preprint](../paper.pdf) · [Frozen Hubble release](https://github.com/fus3r/astronomy/tree/v1/preprints/331p) · [Predictions](predictions.csv) · [Calculation](predict.py)
 
+[Outcome and reproduction](RESULTS.md) · [Supplement PDF](note.pdf) · [Original plan at ab6172c](https://github.com/fus3r/astronomy/tree/ab6172c8d225e9dbcd19f8ef5d85a5705496a354/preprints/331p/keck)
+
 ## Scope and prior information
 
 This record fixes a comparison of the v1 Hubble tracks with earlier measurements in [Drahus et al. (2015)](https://arxiv.org/abs/1503.05632). The observations were made on 26 August 2014 with Keck II/DEIMOS, over a year before our first Hubble position. This is a retrospective prediction for already published observations.

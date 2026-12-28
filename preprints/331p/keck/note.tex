@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,graphicx,amsmath}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,urlcolor=MidnightBlue,linkcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Do the Hubble tracks of 331P/Gibbs predict the 2014 Keck peaks?},pdfauthor={Riad Darwish}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\arc}{^{\prime\prime}}
+\newcommand{\keck}{\href{https://arxiv.org/abs/1503.05632}{Drahus et al.\ (2015)}}
+\newcommand{\hst}{\href{https://arxiv.org/abs/2111.09900}{Jewitt, Li and Kim (2021)}}
+\newcommand{\plan}{\href{https://github.com/fus3r/astronomy/tree/ab6172c8d225e9dbcd19f8ef5d85a5705496a354/preprints/331p/keck}{comparison plan}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Do the Hubble tracks of 331P/Gibbs predict\\[2pt] the 2014 Keck peaks?}\\[8pt]
+Riad Darwish\\[2pt]
+{\small 28 December 2026 \enspace$\cdot$\enspace Note to
+\href{https://github.com/fus3r/astronomy/blob/v1/preprints/331p/paper.pdf}{preprint 001}
+\enspace$\cdot$\enspace Version 1 \enspace$\cdot$\enspace Not peer reviewed}
+\end{center}
+
+\textbf{One of three test positions coincides with a reported peak if we identify the positive side of the Keck profile with the trailing direction.}
+The Hubble track through source J predicts $+22.29\arc$. The Keck paper reports $22.1\arc$. The published profile has no sky compass, so the strict signed test remains unresolved. A second coincidence involves a faint candidate outside the test. Both Keck features may be extended, and both Hubble sources appear fainter.
+
+\textbf{A retrospective prediction.}
+\keck\ reported four features around P/2012 F5, now 331P/Gibbs, on 26 August 2014. We propagated our 2015--2018 Hubble fits back to 10:00 UTC that night. We knew the number of features and the observing conditions. We posted the offsets and \plan\ before reading the authors' separations and inspecting their profiles. The Keck observations had been public for years. This comparison tests possible identifications of known features.
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{offsets.pdf}\\[-2pt]
+\begin{minipage}{.97\linewidth}\small
+\textbf{Figure 1.} The upper row shows the four separations from
+\href{https://arxiv.org/pdf/1503.05632\#page=5}{section 4} of the Keck paper, with the sign assumed here. The bands extend $0.45\arc$ each way, half the median seeing. All other points come from the Hubble fits. Two faint predictions near $5.3\arc$ overlap. The plot shows part of the published range.
+\end{minipage}
+\end{center}
+
+\textbf{Direction.}
+The arrows in \href{https://arxiv.org/pdf/1503.05632\#page=14}{Figure 4} lie on the long, positive side. Our positive axis points west-southwest, at $252.2^\circ$ east of north. The projected negative orbital velocity points at $253.3^\circ$. Dust released at zero relative speed on three dates in June--August 2011 gives $252.3$--$252.4^\circ$ in the linear response to radiation pressure. These calculations favor this orientation for a trailing feature. They cannot establish the orientation of the published image.
+
+\textbf{Conditional score.}
+The $12.6\arc$ peak is $0.01\arc$ from A. The $3.1\arc$ peak is $0.27\arc$ from the predicted B/C interval and could include F4. We count each control once. Reversing the sign fails both controls. Among the three isolated predictions, F3 (J) is $0.19\arc$ from the $22.1\arc$ peak. There is no separate reported peak within tolerance of F2 ($+11.14\arc$) or F5 ($-12.80\arc$). The latter lies on the opposite side. These misses do not establish that the sources were absent.
+
+\newpage
+{\large\bfseries A check on the brightness of the proposed counterparts}
+
+Candidate n7 lies at $+29.28\arc$, near the fourth Keck peak at $29.3\arc$. It was one of ten candidates included to assess crowding. We noticed this agreement after comparison. It adds no success to the primary score. The authors estimated that the two outer features were each roughly five magnitudes fainter than the nucleus, or about 1\% of its flux. They warned that both could be elongated along the trail.
+
+\textbf{What does Hubble see?}
+We measured aperture flux at fixed positions on 165 calibrated WFC3/UVIS F350LP exposures from eleven visits. We subtracted a local sky level, divided by the nucleus flux and subtracted the median of nearby apertures displaced along the trail. The table gives medians of these differences, as percentages of the nucleus flux. The aperture check was chosen after seeing the Keck results and reuses the images that selected the tracks.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Aperture radius & A & F2 & F3 (J) & F5 & n7\\
+\midrule
+$0.08\arc$ & 1.473 & 0.344 & 0.286 & 0.250 & 0.094\\
+$0.12\arc$ & 1.469 & 0.353 & 0.338 & 0.264 & 0.062\\
+$0.16\arc$ & 1.454 & 0.340 & 0.327 & 0.242 & 0.032\\
+\bottomrule
+\end{tabular}
+
+\includegraphics[width=.98\linewidth]{brightness.pdf}\\[-2pt]
+\begin{minipage}{.97\linewidth}\small
+\textbf{Figure 2.} At $0.12\arc$, gray points show visit medians and diamonds show the medians over usable exposures (135, 147, 150, 135 and 142 from top to bottom). The dotted line marks the rough Keck estimate for the two outer features. A negative value means that the nearby apertures were brighter.
+\end{minipage}
+\end{center}
+
+\textbf{Interpretation.}
+J is more stable across apertures than n7. Both give less light than we would expect if each Keck peak came from one body of constant relative brightness. Even Hubble estimates differ by method. The median absolute magnitudes in \href{https://arxiv.org/pdf/2111.09900\#page=34}{Table 2} of \hst\ imply about 0.58\% for J and 1.92\% for A. Aperture losses, rotation, color, trail subtraction and blends limit comparisons with the Keck $R$ band. The values above are diagnostics, with no calibrated photometric errors or global probability of a chance match.
+
+\textbf{A discriminating observation.}
+A reduction of the original Keck images could establish the sign, compare the widths of both outer peaks with stars corrected for tracking, and test recovery of planted sources at the Hubble contrasts. In January 2027 the two tracks predict distinct positions. On 22 January at 00:00 UTC their east and north offsets in arcseconds are $(-89.26,+20.16)$ for J and $(-83.59,+18.85)$ for n7. No new observation is implied.
+
+{\small\textbf{Data and assistance.}
+\href{https://github.com/fus3r/astronomy/tree/main/preprints/331p/keck}{Code, measurements and observing credits} accompany this note. Riad Darwish used his AI research harness, which includes the Astra, Sol, Opus and Fable families, for analysis, software and writing. This is a project-level credit. The author is responsible for the results.}
+\end{document}

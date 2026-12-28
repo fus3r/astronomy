@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 from math import sqrt
 from pathlib import Path
+from statistics import median
 
 ROOT = Path(__file__).resolve().parent
 
@@ -49,6 +50,26 @@ def gibbs(data):
     peaks = json.loads((data / "final-null.json").read_text())
     check(len(peaks) == 60 and sum(v > 6 for run in peaks for v in run) == 21, "Shifted peaks differ")
     print("001  331P    6/600 tracks, 4/4 July predictions, 2/5 June, 15/18 nearest in season refits")
+
+    keck = data.parent / "keck"
+    tab = rows(keck / "comparison.csv")
+    scored = [r for r in tab if r["group"] in ("control", "primary")]
+    check(len(scored) == 5 and [r["track"] for r in scored if float(r["difference"]) <= .45]
+          == ["B/C", "A", "F3"], "Conditional Keck matches differ")
+    flux = {}
+    for r in rows(keck / "photometry.csv"):
+        if float(r["radius"]) == .12:
+            key = (r["obs_id"], r["track"])
+            flux.setdefault(key, {})[float(r["shift"])] = float(r["net_counts"])
+    for track, n, result in [("F3", 150, .338), ("n7", 142, .062)]:
+        ratios = []
+        for (obs, name), values in flux.items():
+            ref = flux.get((obs, "P"), {}).get(0)
+            if name == track and ref and 0 in values and len(values) >= 3:
+                sky = median(v for k, v in values.items() if k != 0)
+                ratios.append(100 * (values[0] - sky) / ref)
+        check(len(ratios) == n and round(median(ratios), 3) == result, f"Contrast changed for {track}")
+    print("     Keck    1/3 conditional on orientation, Hubble contrasts verified for J and n7")
 
 
 def wc510(data):
