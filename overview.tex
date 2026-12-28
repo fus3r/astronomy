@@ -1,19 +1,19 @@
 \documentclass[10pt]{article}
-\usepackage[a4paper,margin=21mm]{geometry}
+\usepackage[a4paper,margin=19mm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,booktabs}
 \usepackage[dvipsnames]{xcolor}
 \usepackage[colorlinks=true,urlcolor=MidnightBlue]{hyperref}
-\hypersetup{pdftitle={Astronomy. Overview of seven preprints},pdfauthor={Riad Darwish}}
+\hypersetup{pdftitle={Astronomy. Overview of eight preprints},pdfauthor={Riad Darwish}}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\newcommand{\paper}[2]{\href{https://github.com/fus3r/astronomy/blob/v5/preprints/#1/paper.pdf}{#2}}
-\newcommand{\repo}[2]{\href{https://github.com/fus3r/astronomy/tree/v5/#1}{#2}}
+\setlength{\parskip}{3pt}
+\newcommand{\paper}[2]{\href{https://github.com/fus3r/astronomy/blob/v6/preprints/#1/paper.pdf}{#2}}
+\newcommand{\repo}[2]{\href{https://github.com/fus3r/astronomy/tree/v6/#1}{#2}}
 \begin{document}
 \begin{center}
   {\LARGE Astronomy}\\[6pt]
   {\large Riad Darwish}\\[3pt]
-  28 December 2026 \quad Version 5\\[7pt]
+  28 December 2026 \quad Version 6\\[7pt]
   \repo{CONTENTS.md}{Manuscript map}\quad
   \repo{preprints}{Data and calculations}\quad
   \repo{lean}{Formal proofs}
@@ -43,6 +43,9 @@ The earlier tail should have switched sides. The measured ratio of earlier to 20
 \subsection*{007\quad \paper{6993-path}{What bends the outer tail of asteroid (6993)?}}
 The \repo{preprints/6993-path/paths.pdf}{outer light} follows both a varying release date and a fast launch on a single date. The two paths predict offsets of opposite sign on \repo{preprints/6993-path/data/forecast.csv}{2 February 2027}. A separate check with local sky weakens the case for light in the outermost interval.
 
-\bigskip\hrule\medskip
+\subsection*{008\quad \paper{6993-coma}{How bright could a steady circular coma be?}}
+A three-band contrast on the same Hubble images as 005 gives an upper budget of 35.9 cm in Af$\rho$ under the assumed optics at zero extra error. A \repo{preprints/6993-coma/profile.pdf}{weaker optical restriction} allows 80.9 cm. The calculation leaves the central source in the data.
+
+\medskip\hrule\medskip
 {\small These preprints await independent review. Riad Darwish used his AI research harness, which includes the Astra, Sol, Opus and Fable families. The repository records \repo{PROVENANCE.md}{data sources} and \repo{history.md}{revisions}.}
 \end{document}

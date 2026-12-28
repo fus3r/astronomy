@@ -1,6 +1,6 @@
 name = "astronomy"
 version = "0.1.0"
-defaultTargets = ["TwoAnswers","DoubleOccultation","ScanLong","ScanCross","Spin","Sector","Foreground","Response","Recurrence","Astronomy"]
+defaultTargets = ["TwoAnswers","DoubleOccultation","ScanLong","ScanCross","Spin","Sector","Foreground","Response","Recurrence","Astronomy","Cloud"]
 
 [[require]]
 name = "mathlib"
@@ -52,3 +52,6 @@ name = "Recurrence"
 
 [[lean_lib]]
 name = "Astronomy"
+
+[[lean_lib]]
+name = "Cloud"

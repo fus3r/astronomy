@@ -69,3 +69,9 @@ papers:
       - number: 2
         source: Astronomy/BJ4.lean
         declarations: [Astronomy.BJ4.retainedTail]
+  - paper: ../preprints/6993-coma/paper.pdf
+    family: "008"
+    theorems:
+      - number: 1
+        source: Cloud.lean
+        declarations: [Cloud.balanced, Cloud.budget]

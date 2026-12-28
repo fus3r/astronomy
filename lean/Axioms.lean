@@ -1,3 +1,4 @@
+import Cloud
 import Astronomy.BJ4
 import Recurrence
 import Sector
@@ -39,3 +40,5 @@ import ScanCross
 #print axioms Astronomy.BJ4.impulseFamily
 #print axioms Astronomy.BJ4.accelerationFamily
 #print axioms Astronomy.BJ4.retainedTail
+#print axioms Cloud.balanced
+#print axioms Cloud.budget

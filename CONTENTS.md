@@ -1,6 +1,6 @@
 # Astronomy manuscript collection
 
-**Seven preprints and two supplements** · [Overview PDF](overview.pdf) · [Verification](README.md#checking-a-result) · [Release history](history.md)
+**Eight preprints and two supplements** · [Overview PDF](overview.pdf) · [Verification](README.md#checking-a-result) · [Release history](history.md)
 
 ## 001. Fragment dynamics
 
@@ -75,3 +75,11 @@ With the predicted reversal in direction taken into account, the earlier ZTF ima
 A model in which smaller grains escape earlier follows the bend across 51 observing dates. A fast launch on a single date fits nearly as well. Against an earlier impulse model, all 56 signed comparisons survive the removal of any seven dates. Against a specified acceleration two deletions can reverse one sky control. A mixture test gives the two original paths an independent share of the light in each of 964 segments. It still leaves a residual that largely disappears when we allow a fast launch. The fixed models predict offsets of opposite sign on 2 February 2027.
 
 [Guide and citation](preprints/6993-path/) · [TeX](preprints/6993-path/paper.tex) · [Image](preprints/6993-path/paths.pdf) · [Mixtures](preprints/6993-path/cone.py) · [Replay](preprints/6993-path/replay.py) · [Proof](lean/Astronomy/BJ4.lean) · [Predictions](preprints/6993-path/data/forecast.csv)
+
+## 008. A limit on a circular coma
+
+### [How bright could a steady circular coma be at (6993) 1995 BJ4?](preprints/6993-coma/paper.pdf)
+
+A three-band contrast cancels a quadratic sky separately in each of the 36 Hubble images used in 005. Under a centered circular Gaussian mixture with at least 80% of the weight at standard deviations up to 0.8 arcsec, the inferred upper budget for a steady circular component is 35.9 cm in Afρ at zero additional error. The paper derives an explicit dependence on the optical response and unmodeled light. A weaker test allows 80.9 cm. These are conditional limits on scattered light from one visit.
+
+[Guide and citation](preprints/6993-coma/) · [TeX](preprints/6993-coma/paper.tex) · [Measurements](preprints/6993-coma/data/measurements.csv) · [Detector replay](preprints/6993-coma/rings.py) · [Proof](lean/Cloud.lean)

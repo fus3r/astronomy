@@ -1,5 +1,9 @@
 # Release history
 
+## [v6](https://github.com/fus3r/astronomy/tree/v6) · 28 December 2026
+
+[Preprint 008](preprints/6993-coma/paper.pdf) measures the allowed brightness of a steady circular dust cloud using the Hubble visit from 005. The new contrast uses three annuli and a separate distortion solution per exposure. The benchmark of 75 cm came from an [earlier analysis plan](preprints/6993-coma/data/initial-plan.txt). The three-band measurement and optical bounds came after inspection.
+
 ## [v5](https://github.com/fus3r/astronomy/tree/v5) · 28 December 2026
 
 [Preprint 007](preprints/6993-path/paper.pdf) tests trajectories for the distant dust of (6993). It includes limits on date deletions, a [test of arbitrary mixtures of two paths](preprints/6993-path/data/mixtures.csv), [direct integrations](preprints/6993-path/orbits.py) and a [geocentric forecast](preprints/6993-path/data/forecast.csv). The original path test had a local plan. The deletion, mixture and adjacent-sky checks followed inspection. These observations cannot establish the date of the release.

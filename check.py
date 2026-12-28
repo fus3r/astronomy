@@ -219,9 +219,30 @@ def outer_tail(data):
     print("007  Path    51 dates, 112 signed comparisons, joint deletion limits 7 and 1")
 
 
+def circular_cloud(data):
+    from math import pi, erfc
+    sample = [r for r in rows(data / "measurements.csv") if r["case"] == "base"]
+    check(len(sample) == 36, "Expected 36 detector measurements")
+    correction = erfc(2.4/(sqrt(2)*.8))/(2*pi*.06771353169191358*2.4)
+    margins = []
+    total = norm = relaxed = 0.
+    for r in sample:
+        w, t = float(r["lam"]), float(r["seconds"])**2
+        value = w*float(r["level0"])-float(r["level1"])+(1-w)*float(r["level2"])
+        response = .8*(float(r["bound0"])-correction)
+        total += t*value
+        norm += t*response
+        relaxed += t*float(r["bound5"])
+        margins.append(t*(75*response-value))
+    rank = sorted(margins)
+    check(sum(rank[:7]) > 0 and sum(rank[:6]) < 0 and round(total/norm, 2) == 35.94
+          and round(total/relaxed, 2) == 80.92, "Circular cloud bound changed")
+    print("008  Cloud   36 frames, 35.94 cm conditional budget, 80.92 cm under the wider displacement")
+
+
 if __name__ == "__main__":
     inputs()
     for topic, test in (("331p", gibbs), ("wc510", wc510), ("impostors", gaia), ("6993-spin", spin),
                         ("6993-arm", arm), ("6993-return", recurrence),
-                        ("6993-path", outer_tail)):
+                        ("6993-path", outer_tail), ("6993-coma", circular_cloud)):
         test(ROOT / "preprints" / topic / "data")

@@ -15,6 +15,7 @@ Riad Darwish used his AI harness, which includes the Astra, Sol, Opus and Fable 
 | [005 · 6993 dust](preprints/6993-arm/) | [Detector coadds](preprints/6993-arm/data/measurement.npz), individual sky maps and optical responses. [Image replay](preprints/6993-arm/detector.py) starts at calibrated exposures. | Ephemerides, the two-body approximation, stellar and dust response models, selection of filters and the unknown sky. |
 | [006 · 6993 recurrence](preprints/6993-return/) | ZTF strip projections, synthetic tails and [response matrices](preprints/6993-return/data/). The [image replay](preprints/6993-return/replay.py) also starts from 354 archived cutouts. | Choice of the 2026 reference model, motion, the earlier brightness index, clipping, color and dependence of errors across images. |
 | [007 · 6993 outer tail](preprints/6993-path/) | [Fixed predictions](preprints/6993-path/data/pathsztf.csv), projected light and daily scores. The [image replay](preprints/6993-path/replay.py) starts from 195 cutouts. | Choice of the training observations, core calibration and fitted parameters. The independent [trajectory check](preprints/6993-path/orbits.py) tests positions within those assumptions. |
+| [008 · 6993 circular dust](preprints/6993-coma/) | [Ring measurements](preprints/6993-coma/data/measurements.csv), two solar spectra and the same 36 HST exposures as 005. | Optical shape, central-source symmetry, point sampling, light outside the field and the allowance for nonquadratic background or residual structure. |
 
 The [quick check](check.py) verifies the [data hashes](inputs.sha256) and selected table calculations. The [Lean library](lean/) verifies mathematical implications for the hypotheses stated in its declarations. None of these checks certifies novelty.
 
@@ -72,6 +73,12 @@ The [initial plan and checksums](preprints/6993-return/data/plans/) refer to the
 The [cutouts](preprints/6993-path/data/ztfinputs.csv) are from the same ZTF archive credited above. The field catalogs use Gaia and Pan-STARRS measurements. The earlier training work used observations located through the [Comet-Asteroid Telescopic Catalog Hub](https://catch.astro.umd.edu/about), operated by the Small Bodies Node of NASA’s Planetary Data System at the University of Maryland. The [dynamical comparison](preprints/6993-path/orbits.py) uses the JPL Horizons state vectors in preprint 004. The measurement uses code and core photometry shared with 006. Some sky errors and exposures are common to these tests.
 
 The [local forecasts and hashes](preprints/6993-path/data/plans/) precede the outer measurement in the working record. The original filenames in those text files refer to that archive. The [daily scores](preprints/6993-path/data/direction.csv.gz) and [exact integer inputs](lean/Astronomy/Scores.lean) are the starting point for the deletion and resampling proofs. The later mixture checks start from the stored projections and inner products.
+
+### Circular dust around (6993) 1995 BJ4
+
+[Husárik et al.](https://doi.org/10.3847/2515-5172/aec25f) supplied the earlier comparison scale. The [measurement code](preprints/6993-coma/rings.py) uses the WFC3/UVIS2 observations listed under 005, a separate detector-to-sky mapping per frame and the [STScI pixel area map](https://www.stsci.edu/hst/instrumentation/wfc3/data-analysis/pixel-area-maps). The supplied [array](preprints/6993-coma/data/pam.npy) is extension 1 of the UVIS2 map, zero-based rows 1–512 and columns 0–512 inclusive.
+
+The [solar calibration](preprints/6993-coma/limits.py) uses the two spectra sun_reference_stis_002 and sun_mod_001 from [STScI CALSPEC](https://www.stsci.edu/hst/instrumentation/reference-data-for-calibration-and-tools/astronomical-catalogs/calspec) and [the SVO Filter Profile Service F350LP response](https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=HST/WFC3_UVIS2.F350LP). The [geometry and scaling](preprints/6993-coma/data/comascale.csv) refer to the central epoch of the visit. This analysis shares the images and potential systematics of 005.
 
 ## Plans and timestamps
 

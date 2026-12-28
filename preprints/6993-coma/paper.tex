@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={How bright could a steady circular coma be at (6993) 1995 BJ4?},pdfauthor={Riad Darwish}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\afr}{\mathrm{Af}\rho}
+\newcommand{\unit}{\mathrm{e^-\,s^{-1}\,arcsec^{-2}}}
+\setlength{\emergencystretch}{2em}
+\title{\vspace{-8mm}How bright could a steady circular coma be\\ at (6993) 1995 BJ$_4$?}
+\author{Riad Darwish\thanks{Preprint 008, version 1. This work has not been peer reviewed.}}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A bright nucleus can dominate aperture photometry of an active asteroid. We use 36 Hubble images of (6993) to bound a steady circular dust component without estimating the brightness of the nucleus. A contrast between three off-trail annuli cancels a different quadratic background in every image. For centered circular Gaussian mixtures with at least 80\% of the weight at standard deviations up to $0.8''$, the observed contrast allows at most 35.9 cm in $\afr$ on 11 November 2026 if no other term reduces the contrast. A 75 cm component requires a deficit of at least 5.04 surface-brightness units. We quantify the sensitivity to optical assumptions and the failure of a weaker test.
+\end{abstract}
+
+\section{Light away from the trails}
+Clark et al.~\cite{clark} discovered activity on (6993) 1995 BJ$_4$. Hus\'arik et al.~\cite{hus} reported $\afr$ from $147\pm5$ to $163\pm5$ cm in an aperture of about 10,000 km during 30 October--8 November 2026. We ask how large a steady, circular component the Hubble images can accommodate three days later. We take 75 cm as a comparison scale, roughly half the earlier values. The dates and bandpasses differ. We do not infer a decline or assign the earlier light to dust.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.94\linewidth]{profile.pdf}
+\caption{Left, the middle band lies 4.64 $\unit$ below the line through the other two. The horizontal axis uses squared radius. Right, upper budget for a centered Gaussian mixture as a function of its fraction at $\sigma\le0.8''$. The curves allow an additional deficit of zero or two $\unit$.}
+\end{figure}
+
+The 36 exposures are the same ones used for the forward-arm study~\cite{arm}. An earlier local plan identified the 75 cm scale and a different two-zone comparison. We had already inspected these images. All results of the present three-band analysis are exploratory.
+
+\section{An aperture contrast that cancels the sky}
+
+Write $s$ for distance from the photocenter in arcseconds and $t=s^2$. The positive $x$ axis has position angle $74.412^\circ$ east of north. We omit wedges within $30^\circ$ of either direction along this axis. The retained inner, middle and outer bands cover $2.4$--$3.8$, $5.2$--$6.6$ and $7.8$--$9.1$ arcsec. The central $2.4''$ are unused in the contrast. The remaining light from a point source enters the measurement without subtraction.
+
+Let $P_i$ be a positive, unit-weight average in band $i$, and $t_i=P_i(t)$. Define
+\[
+  w=\frac{t_2-t_1}{t_2-t_0},\qquad
+  D(f)=wP_0(f)-P_1(f)+(1-w)P_2(f).
+\]
+We require each band to have zero mean $x,y,xy$ and the same ratio $P_i(x^2)/t_i$. Thus $D$ annihilates all polynomials of total degree at most two in $x,y$, including a different such foreground in each image.
+
+\begin{theorem}\label{balance}
+For every convex function $g$ of squared radius, $D(g(t))\ge0$. Suppose a component of brightness $A\ge0$ has response at least $h>0$ per unit brightness on a fraction $p>0$ of its optical kernel, and nonnegative response on the rest. If all other contributions together have contrast at least $-E$, then
+\[
+                      A\le \frac{D_{\rm obs}+E}{p h}.
+\]
+\end{theorem}
+\begin{proof}
+Draw the line through $g$ at the two boundaries of the middle band in $t$. Convexity puts $g$ on or below the line in the middle and on or above its extension in both other bands. The line's contrast vanishes. The second assertion follows by adding the contributions with their weights.
+\end{proof}
+
+\paragraph{Steady dust.}
+For a constant-speed, optically thin, isotropic outflow at constant production, take the unblurred surface brightness to be $A/(2\pi K s)$, with $A=\afr$ in cm. Integrating over the disk of radius $s$ gives $As/K$ electrons per second. We use $K=0.06771353$ for F350LP at the observed phase. The proxy describes reflected light. Inferring a mass rate would also require grain properties, speeds and a production history.
+
+\paragraph{Optical response.}
+A centered circular Gaussian point image is a positive multiple of $\exp(-ct)$, a convex function of $t$. The same holds for positive mixtures. Any nonnegative brightness of such a point source can only increase the measured contrast. The cloud response also stays nonnegative under these kernels. To see this, use
+\[
+  \frac1s=\frac{1}{\sqrt{\pi}}\int_0^\infty q^{-1/2}\exp(-qt)\,dq .
+\]
+Convolution in the plane with a normalized circular Gaussian of variance $\sigma^2$ per coordinate replaces the exponential by
+$(1+2\sigma^2q)^{-1}\exp[-qt/(1+2\sigma^2q)]$.
+This follows by completing the square in each coordinate. With $u=q/(1+2\sigma^2q)$ the smoothed profile becomes
+\[
+  \frac1{\sqrt\pi}\int_0^{1/(2\sigma^2)}
+  \frac{u^{-1/2}\exp(-ut)}{\sqrt{1-2\sigma^2u}}\,du .
+\]
+Every exponential has nonnegative contrast. For $\sigma\le\sigma_0$, keeping only $u\le1/(2\sigma_0^2)$ and dropping the square-root enhancement gives a lower bound. To bound the discarded tail of the unblurred integral, ignore the negative middle term and use the smallest retained radius $s_0$ in both positive terms. Thus a valid per-cm lower response is
+\[
+ h=\frac{1}{2\pi K}\left[D(1/s)
+   -\frac{\operatorname{erfc}(s_0/(\sqrt2\sigma_0))}{s_0}\right].
+\]
+The remaining Gaussian components can be arbitrarily broad. This result is for point samples at the recorded coordinates and a $1/s$ profile extending across the plane. Finite pixel response, diffraction structure, anisotropic wings, departures from a steady profile, and any trail contribution with negative contrast must be assessed separately.
+
+\section{Hubble measurement}
+
+We use the F350LP WFC3/UVIS visit in program 18495 (PI J.~Agarwal), spanning 18:33--19:14 UTC on 11 November, with 430 seconds of exposure. We apply the distortion solution of each FLC image separately. We multiply rates by the UVIS2 pixel area map and divide by local angular area. Within each pointing we require clean data-quality flags and at least nine retained exposures at a pixel. A $4.5$-scale temporal cut uses local noise, photon variance and a 15\% relative term. Sky estimates inform this mask only. The contrast uses the retained rates including their backgrounds.
+
+Starting from area weights we minimize the sum of squared weight corrections divided by the original weights, subject to the six moments of the corresponding continuous sector. For radial edges $a,b$ and half-wedge angle $\alpha$ in radians, the targets are $t_i=(a^2+b^2)/2$ and $P_i(x^2)/t_i=1/2-\sin(2\alpha)/(2\pi-4\alpha)$. All weights remain positive. Numerical errors in the six canceled moments are below $5\times10^{-12}$ in arcsecond coordinates across all variants. The theorem assumes exact cancellation. Residuals from actual calibration or foreground structure belong in $E$.
+
+The heliocentric distance is 2.85736 au, observer range 1.86883 au, phase angle $1.38^\circ$ and scale 1,355.4 km per arcsec. For count rate $F$ within radius $\rho$ in cm, we use $\afr=(2r_{\rm h}\Delta)^2 F/(\rho F_\odot)$, with $r_{\rm h}$ in au and $\Delta$ in cm. The photon-weighted CALSPEC solar spectrum and F350LP sensitivity give $F_\odot=2.7812\times10^{21}$ electrons per second at 1 au. We apply no phase correction.
+
+\section{How much circular light fits?}
+
+With exposure weights proportional to duration squared, the three means are 129.102, 120.266 and 118.811 $\unit$. Their contrast is 4.635. The unblurred response is 0.16385 per cm and the conservative response for $\sigma_0=0.8''$ is 0.16121 per cm. Thus at $p=0.8$ the upper budget is $35.94+7.75 E$ cm, with $E$ in $\unit$. A 75 cm model at zero extra error requires $p\le0.3834$. These settings are sensitivity assumptions. We have no measurement establishing the correct value of $E$.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Upper budgets in cm at $E=0$. The last column gives the central 95\% of 10,000 exposure resamples for the mixture budget, stratified by pointing and duration. It omits shared systematics and is descriptive. All changes use the same visit.}
+\medskip
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Selection & Unblurred & $p=0.8,\ \sigma_0=0.8''$ & Resampled range\\
+\midrule
+Nominal & 28.29 & 35.94 & 29.43--42.73\\
+First pointing & 31.16 & 39.59 & 32.66--46.70\\
+Second pointing & 25.42 & 32.30 & 21.07--43.88\\
+Exclude $20^\circ$ & 33.57 & 42.65 & 35.62--50.20\\
+Exclude $40^\circ$ & 25.28 & 32.11 & 24.95--39.32\\
+Inner two bands moved inward & 37.45 & 52.96 & 48.67--57.23\\
+Inner two bands moved outward & 23.52 & 29.43 & 20.60--37.42\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Exposure omissions.} Dropping one exposure gives 34.48--37.23 cm in the nominal mixture model. To test 75 cm, sort the fixed exposure margins $T_i^2(75p h_i-D_i)$ in decreasing order, where $T_i$ is duration. Subtracting the largest margins gives the worst retained sum. It remains positive after any 29 deletions. Retaining only zero-based indices 11, 15, 16, 21, 28 and 33 reverses the inequality. We keep the original masks throughout.
+
+\paragraph{A weaker optical hypothesis.}
+Suppose instead that the cloud can be displaced in any direction by up to $\delta$ at each sample. Lower-bound the response by replacing $1/s$ with $1/(s+\delta)$ for positive weights and $1/(s-\delta)$ for negative weights. Keeping the separate nonnegative nuisance assumption gives 47.14 cm for $\delta=0.3''$, but 80.92 cm for $\delta=0.5''$. The latter budget admits 75 cm. Neither displacement limit is claimed for the actual telescope. A bound on a circular component leaves narrow trails, unresolved material and intermittent emission open.
+
+\section*{Reproduction and credits}
+
+The \href{https://github.com/fus3r/astronomy/tree/v6/preprints/6993-coma}{release} includes the aperture measurements, the detector replay and the calibration inputs. Lean checks the algebra of the chord comparison and budget in \texttt{Cloud.lean}. The convolution argument, observation model and numerical inputs remain separate.
+
+We acknowledge NASA/ESA Hubble, STScI and MAST, the program team, the STScI CALSPEC and WFC3 teams and the Spanish Virtual Observatory Filter Profile Service. Riad Darwish used his AI research harness, which includes the Astra, Sol, Opus and Fable families, for analysis, code and manuscript preparation. This is a project-level credit.
+
+\begin{thebibliography}{9}
+\bibitem{clark} E.~M.~Clark et al., \emph{Discovery of Activity on Main-belt Asteroid 6993 (1995 BJ$_4$)}, \href{https://doi.org/10.3847/2041-8213/aeb92e}{ApJL (2026)}.
+\bibitem{hus} M.~Hus\'arik et al., \emph{Photometry of Active Asteroid (6993) 1995 BJ$_4$}, \href{https://doi.org/10.3847/2515-5172/aec25f}{RNAAS (2026)}.
+\bibitem{arm} R.~Darwish, \emph{Can spherical ejecta explain the forward arm of (6993) 1995 BJ$_4$?}, \href{https://github.com/fus3r/astronomy/blob/v3/preprints/6993-arm/paper.pdf}{Astronomy 005 (2026)}.
+\end{thebibliography}
+\end{document}
