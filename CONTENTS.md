@@ -1,6 +1,6 @@
 # Astronomy manuscript collection
 
-**Three manuscripts in three result families** · [Overview PDF](overview.pdf) · [Verification](README.md#checking-a-result) · [Release history](history.md)
+**Three preprints and two supplements in three result families** · [Overview PDF](overview.pdf) · [Verification](README.md#checking-a-result) · [Release history](history.md)
 
 ## 001. Fragment dynamics
 
@@ -17,6 +17,12 @@ A constrained search finds ten further candidates. The July evidence applies to 
 One of three predicted positions falls within 0.45 arcsec of a reported peak if the long side of the Keck profile points west-southwest. The published plot lacks a compass. Both proposed outer counterparts are fainter in the Hubble aperture measurements.
 
 [Comparison and citation](preprints/331p/keck/RESULTS.md) · [Original predictions](https://github.com/fus3r/astronomy/tree/ab6172c8d225e9dbcd19f8ef5d85a5705496a354/preprints/331p/keck) · [TeX](preprints/331p/keck/note.tex) · [Measurements](preprints/331p/keck/photometry.csv)
+
+#### [A candidate 2024 counterpart to fragments E and K of 331P/Gibbs](preprints/331p/hst2024/note.pdf)
+
+The 2024 Hubble fields cover a track excluded in error from the first report. The planned comparison is inconclusive because the July image mask removed too much of the search window. A separate detector check gives positive scores in all six Hubble orbits at the predicted position. Four of 703 comparison directions score at least as highly. They overlap on the sky.
+
+[Analysis and citation](preprints/331p/hst2024/) · [TeX](preprints/331p/hst2024/note.tex) · [Six epochs](preprints/331p/hst2024/sequence.pdf) · [Original test](preprints/331p/hst2024/PLAN.md) · [Detector check](preprints/331p/hst2024/NATIVE.md)
 
 ## 002. Trans-Neptunian binaries
 

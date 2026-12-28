@@ -1,5 +1,9 @@
 # Release history
 
+## [v1.2](https://github.com/fus3r/astronomy/tree/v1.2) · 28 December 2026
+
+The [2024 Hubble supplement](preprints/331p/hst2024/note.pdf) reports a candidate counterpart to E–K. The [original test](https://github.com/fus3r/astronomy/tree/e1d9b867a089e12cd405526825d1e735c88384ef/preprints/331p/hst2024) was inconclusive. A [separate detector measurement](https://github.com/fus3r/astronomy/tree/1dcab3c21aa3a1425f8cf15dcaaa1994b6e94df1/preprints/331p/hst2024) was specified after seeing the masked images. The [results](preprints/331p/hst2024/) include all covered tracks, artificial-source tests, outlier checks and the effect of the search location on recovering K. This release contains version 1.1 of preprint 001 and leaves 002, 003 and the Keck supplement unchanged.
+
 ## 28 December 2026 · Coverage correction for 001
 
 The [revised limitations section](preprints/331p/paper.pdf) corrects the [original preprint](https://github.com/fus3r/astronomy/blob/v1/preprints/331p/paper.pdf). The 2024 Hubble subarrays miss F1–F5 but cover F6 in both visits. The [predictions and test plan](preprints/331p/hst2024/PLAN.md) set out the comparison. The field had previously been studied for B and C.

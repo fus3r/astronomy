@@ -71,6 +71,22 @@ def gibbs(data):
         check(len(ratios) == n and round(median(ratios), 3) == result, f"Contrast changed for {track}")
     print("     Keck    1/3 conditional on orientation, Hubble contrasts verified for J and n7")
 
+    late = data.parent / "hst2024"
+    positions = [r for r in rows(late / "coverage.csv") if r["track"] == "F6"]
+    check(len(positions) == 42 and min(float(r["margin"]) for r in positions) >= 150,
+          "2024 F6 coverage changed")
+    visits = [r for r in rows(late / "visits.csv") if r["track"] == "F6"]
+    check([(int(r["usable"]), int(r["sites"])) for r in visits] == [(21, 21), (11, 20)]
+          and visits[1]["valid"] == "False", "July mask outcome changed")
+    det = [r for r in rows(late / "detector.csv") if r["track"] == "F6"]
+    orbit = [sum(float(r["score"]) for r in det[i:i+7]) / sqrt(7) for i in range(0, 42, 7)]
+    values = [sum(orbit[:4]) / 2, sum(orbit[4:]) / sqrt(2)]
+    check(len(det) == 42 and min(orbit) > 0 and [round(x, 2) for x in values] == [3.05, 4.34],
+          "2024 detector scores changed")
+    grid = rows(late / "geometry-grid.csv")
+    check(len(grid) == 625 and all(r["nearest"] == "K" for r in grid), "K refit check changed")
+    print("     2024    inconclusive window test, 6 positive orbit scores, K nearest at 625/625 trial pairs")
+
 
 def wc510(data):
     fifth = rows(data / "binary/reveal-ini4-status.csv")[0]

@@ -33,7 +33,9 @@ The [season omissions](data/omit-season.csv) are retrospective. The proposed sou
 
 ## External checks
 
-**Correction to version 1.** The 2024 [field calculation](hst2024/PLAN.md) covers F6 (E–K) and O in all 42 exposures. The original claim excluded all six tracks based on a check of only five. No fitted values have changed.
+**Correction to version 1.** The 2024 [field calculation](hst2024/PLAN.md) covers F6 (E–K) and O in all 42 exposures. The original claim excluded all six tracks based on a check of only five. The original fits are unchanged.
+
+The [2024 Hubble supplement](hst2024/note.pdf) finds a candidate counterpart to E–K. The planned comparison lost too many July pixels. In a separate [detector check](hst2024/), four of 703 rotated positions matched or exceeded the E–K score. The earlier analysis used the same field for other targets. The later data offer no comparable support for O.
 
 The [2014 Keck comparison](keck/RESULTS.md) tests three positions [published before checking the reported offsets](https://github.com/fus3r/astronomy/tree/ab6172c8d225e9dbcd19f8ef5d85a5705496a354/preprints/331p/keck). F3 (J) is the sole match if the long side of the profile points west-southwest. The image lacks an absolute compass. The [supplement](keck/note.pdf) also examines the brightness of J and a separate faint candidate, n7.
 
@@ -76,7 +78,7 @@ SOURCE_DATE_EPOCH=1798416000 tectonic --untrusted paper.tex
   title = {Linking the fragments of active asteroid {331P/Gibbs} across three {Hubble} seasons},
   year = {2026},
   note = {Astronomy, preprint 001, version 1.1},
-  url = {https://github.com/fus3r/astronomy/blob/main/preprints/331p/paper.pdf}
+  url = {https://github.com/fus3r/astronomy/blob/v1.2/preprints/331p/paper.pdf}
 }
 ```
 

@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,graphicx,amsmath}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,urlcolor=MidnightBlue,linkcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={A candidate 2024 counterpart to fragments E and K of 331P/Gibbs},pdfauthor={Riad Darwish}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\arc}{^{\prime\prime}}
+\newcommand{\plan}{\href{https://github.com/fus3r/astronomy/blob/e1d9b867a089e12cd405526825d1e735c88384ef/preprints/331p/hst2024/PLAN.md}{position test}}
+\newcommand{\native}{\href{https://github.com/fus3r/astronomy/blob/1dcab3c21aa3a1425f8cf15dcaaa1994b6e94df1/preprints/331p/hst2024/NATIVE.md}{detector check}}
+\newcommand{\old}{\href{https://github.com/fus3r/astronomy/blob/v1/preprints/331p/paper.pdf}{preprint 001}}
+\newcommand{\code}{\href{https://github.com/fus3r/astronomy/tree/main/preprints/331p/hst2024}{code and tables}}
+\newcommand{\figtext}[1]{\par\begin{minipage}{.97\linewidth}\small #1\end{minipage}}
+\begin{document}
+\begin{center}
+{\Large\bfseries A candidate 2024 counterpart to fragments\\[2pt] E and K of 331P/Gibbs}\\[7pt]
+Riad Darwish\\[2pt]
+{\small 28 December 2026 \enspace$\cdot$\enspace Note to \old \enspace$\cdot$\enspace Version 1 \enspace$\cdot$\enspace Not peer reviewed}
+\end{center}
+
+\textbf{Hubble recorded excess light near two positions predicted about six years beyond the last date in our fit.}
+We propose that E in 2015, K in 2017, an unlabeled source in 2018 and this 2024 signal could come from a single fragment. Our original test is inconclusive because too few July pixels passed the image mask. A separate measurement at the predicted detector coordinates gives positive scores in all six Hubble orbits. This supports a candidate identification.
+
+\textbf{What changed.}
+\href{https://arxiv.org/abs/2111.09900}{Jewitt, Li and Kim (2021)} assigned 19 letters to fragments of this active asteroid. We linked selected sources across three seasons in \old. Our first check of the small 2024 fields excluded five tracks. We incorrectly extended that conclusion to a sixth, F6, added later. F6 links E, K and the source we call g. Its predicted position lies inside all 42 exposures, at least 150 detector pixels from an edge. We corrected the paper and posted the \plan\ before measuring these predictions. The field had previously been studied for B and C, including whole-field searches.
+
+\begin{center}
+\includegraphics[width=.83\linewidth]{sequence.pdf}
+\figtext{\textbf{Figure 1.} Each circle has radius $0.10\arc$ and is centered on the 2015--2018 model. North is up and east is left. The bar spans $0.20\arc$. Darker values indicate higher local scores, with the scale clipped at $-2$ and 6. The first four panels show the first visit on each selected date from the fitted data. The last two show the later detector score fields after screening three exposures (p.~2). Orange cells are unavailable. The two reductions have different noise properties. The maps show scores. They cannot be used to compare calibrated brightness.}
+\end{center}
+
+\textbf{Why the longer baseline matters.}
+Nearly nine years separate the first and last panels. The forecast comes entirely from the earlier images. In 2024 it moves by $1.16\arc$ between visits in different parts of the detector. Measuring a signal at both positions tests a specific trajectory. It cannot alone establish the ejection date, the mass of 331P or priority for this identification.
+
+\newpage
+{\large\bfseries Two measurements of the same 2024 exposures}
+
+\textbf{The original comparison.}
+We used 28 WFC3/UVIS F350LP exposures on 15--16 May and 14 on 14 July. The forecast east and north of the nucleus was $(+3.925,+0.759)\arc$ in May and $(+5.055,+1.029)\arc$ in July. We aligned on the nucleus, accounted for the predicted drift within each visit, rejected flagged pixels and outliers, and filtered the stacks. We measured the maximum within $0.10\arc$ relative to the median and scatter at similar distances from the nucleus.
+
+The rule required both visit maxima to reach 3, positive scores in each chronological half, and a combined score in the top 1\% of at least 300 rotated comparisons. Each window needed 90\% usable sites. May scored 3.94, with halves of 1.75 and 3.79. In July the cell nearest the prediction scored 6.30, but only 11 of 20 sites passed the mask. We needed 18. The first half was also unavailable there. \textbf{We leave the original two-visit score unassigned.}
+
+\textbf{The separate \native.}
+After seeing these values, we recorded a second method that avoids interpolation. At each predicted position we measured the overlap between unflagged pixels and a circular Gaussian with a width of 1.2 pixels. We removed a constant sky level, limited each pixel residual to five sky scatter units and normalized by the template norm. We sum the exposure scores and divide by the square root of their count. All 42 measurements were usable. Neither a centroid shift nor a search over neighboring positions enters this calculation.
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{controls.pdf}
+\figtext{\textbf{Figure 2.} Diamonds mark F6. Each gray point rotates the two predictions by the same angle around the nucleus. Dashed lines mark equal sums. Four positions above the line at left (crosses) are neighboring angles around one direction. At right we excluded exposures with unusually bright pixels separately at each location. Adjacent controls overlap. These are empirical comparisons, with no global significance assigned.}
+\end{center}
+
+\textbf{Influence of individual exposures.}
+F6 scored 3.05 and 4.34 in May and July. Four of 703 comparison directions scored at least as highly in combination. Deleting any one exposure left the respective scores at or above 2.15 and 3.55 at the reported precision. The six successive groups of seven exposures gave 0.74, 0.38, 2.90, 2.08, 4.34 and 1.80.
+
+After finding large outliers, we excluded any exposure with an unflagged pixel over eight sky scatter units within 2.5 pixels of the test position. This removed one May and two July exposures at F6. Its scores became 2.15 and 4.76. None of 702 remaining comparisons reached their sum. Using exposure medians on the original frames also put F6 ahead of all 703 comparisons. Both are post hoc checks.
+
+\newpage
+{\large\bfseries What the positions can establish}
+
+\textbf{Where is the light?}
+We refit the nucleus profile in each image and fitted a point source to the screened pixels, allowing the center to move by up to 63 milliarcseconds on each axis. The table gives positions and formal fit errors in arcseconds. The offsets measure how far the fitted centers lie from the original predictions.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Visit & East & North & Offset & Exposures\\
+\midrule
+May & $3.886\pm0.015$ & $0.749\pm0.014$ & 0.040 & 27\\
+July & $5.022\pm0.011$ & $1.039\pm0.011$ & 0.035 & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Four choices of point-source shape, sky treatment or loss function agree within $0.005\arc$ per coordinate after screening. Before screening, the July fit reached the lower search bound in the north coordinate. Both screened centers are west of the predictions. The quoted errors exclude trajectory uncertainty, the choice of search location and possible systematic errors. The centers should be treated as provisional astrometry.
+
+\textbf{A circular check.}
+When we omitted 2017 in the original linking fit, the closest source was O and the root-mean-square offset from K was $2.84\arc$. Adding the two screened 2024 positions brings K to $0.014\arc$ and makes it nearest. But K already helped define the 2024 search locations. Inserting the predictions themselves gives $0.043\arc$ without using any 2024 light. K remains nearest at every one of 625 pairs of trial positions on two five-by-five grids in the fit boxes. We therefore assign no independent weight to its recovered rank.
+
+\textbf{Sensitivity.}
+We added shifted copies of the nucleus profile with Poisson noise to registered images at 71 directions, one at a time, and repeated the original rule. These simulations reuse the existing masks and a fixed comparison distribution. They approximate point-source recovery after resampling. At 0.3\% and 0.6\% of the nucleus flux, respectively, 48 of 71 trials at each level had two sufficiently complete windows. Only 14 and 17 also had all four half-visit values. Ten and 17 passed the full rule. None of the 71 unmodified comparisons passed. We cannot translate a missing score into a stringent brightness limit.
+
+\textbf{Other tracks.}
+O, important in the conditional mass fit, gave fixed-position detector scores of $-0.44$ and $0.72$. Candidate n1 scored 3.56 in May and $-0.70$ in July, when only seven exposures were usable. Neither n9 nor the single covered visit for n4 supplied comparable evidence. The \href{https://github.com/fus3r/astronomy/blob/v1/preprints/331p/data/forecast.csv}{original forecast} for F6 on 22 January 2027 at 00:00 UTC is $(-4.79,+1.11)\arc$. Another well-exposed visit could test the proposed link and the westward residual. No observing time is implied.
+
+{\small\textbf{Provenance.}
+NASA/ESA Hubble programs 14192, 14475, 14798 and 15360 (PI M.~Drahus) and \href{https://www.stsci.edu/hst-program-info/download/hst/pdf/17540/}{17540} (PI D.~Jewitt) are available at \href{https://archive.stsci.edu/}{MAST}. See also \href{https://arxiv.org/abs/2210.01432}{Hui and Jewitt (2022)}, \href{https://www.hou.usra.edu/meetings/acm2023/pdf/2572.pdf}{Drahus, Waniak and Guzik (2023)} and our \code. Riad Darwish used his AI research harness, which includes the Astra, Sol, Opus and Fable families, for analysis, software and writing. This is a project-level credit. The author is responsible for this note.}
+\end{document}

@@ -36,7 +36,7 @@ def filtered(z, ok):
     return val, good
 
 
-def map_scores(stack, frames, e, n):
+def map_scores(stack, frames, e, n, noise=None):
     import gibimage
 
     ring = (np.abs(R - np.hypot(e, n)) <= .5) & (np.hypot(E - e, N - n) > .30)
@@ -46,7 +46,10 @@ def map_scores(stack, frames, e, n):
         z, ok, _ = gibimage.combine(stack[slc], frames.iloc[slc])
         val, good = filtered(z, ok)
         sample = val[good & ring]
-        maps[part] = np.where(good, (val - np.median(sample)) / gibimage.mad(sample), np.nan)
+        center, width = np.median(sample), gibimage.mad(sample)
+        if noise is not None:
+            noise[part] = (center, width)
+        maps[part] = np.where(good, (val - center) / width, np.nan)
     return maps
 
 

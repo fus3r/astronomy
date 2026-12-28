@@ -4,7 +4,7 @@ This repository collects astronomy preprints, measurements and Lean proofs by [R
 
 | Result | Main finding | Evidence |
 | --- | --- | --- |
-| 001 · [Asteroid 331P/Gibbs](preprints/331p/paper.pdf) | Six proposed tracks link three Hubble seasons. All four primary July predictions passed. Three matches are sensitive to omitting 2017. | [Tracks](preprints/331p/data/letters.csv) · [Position tests](preprints/331p/README.md) · [Keck note](preprints/331p/keck/RESULTS.md) |
+| 001 · [Asteroid 331P/Gibbs](preprints/331p/paper.pdf) | Six proposed tracks link three Hubble seasons. A later signal near the E–K prediction is promising. Masked pixels left the original 2024 test inconclusive. | [Hubble 2024](preprints/331p/hst2024/note.pdf) · [Position tests](preprints/331p/README.md) · [Keck note](preprints/331p/keck/RESULTS.md) |
 | 002 · [The binary 2014 WC510](preprints/wc510/paper.pdf) | Two orbits fit five Hubble visits. They predict very different changes in direction between two further visits. | [Forecast](preprints/wc510/data/plans/binary-september.md.txt) · [Proof](lean/DoubleOccultation.lean) |
 | 003 · [Gaia planet candidates](preprints/impostors/paper.pdf) | Of 2,114 systems, 636 disfavor a near-equal stellar pair on the published orbit and 87 are candidates for such a pair. The other 1,391 remain open. | [Catalog](preprints/impostors/data/catalog.csv) · [Proof](lean/TwoAnswers.lean) |
 
