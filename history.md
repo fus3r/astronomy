@@ -1,5 +1,9 @@
 # Release history
 
+## [v4](https://github.com/fus3r/astronomy/tree/v4) · 28 December 2026
+
+[Preprint 006](preprints/6993-return/paper.pdf) asks whether viewing geometry could have hidden a comparable 2020–21 tail. The [public record](https://github.com/fus3r/astronomy/blob/f8c5dd4a871420c136bcb77d7be8660071067ccf/preprints/6993-return/PLAN.md) fixed the on-track injections and 270 models after the earlier search. The subsequent tests let grain brightness vary freely. The five-date weights failed when we admitted daily releases. The new contrast includes an explicit allowance for the modeled earlier brightness.
+
 ## [v3](https://github.com/fus3r/astronomy/tree/v3) · 28 December 2026
 
 [Preprint 005](preprints/6993-arm/paper.pdf) tests spherical ejection in the 11 November Hubble visit. Replacing the first frame's translated sky map by individual maps invalidated the original filters in both families. The release includes the [failed check and correction](preprints/6993-arm/README.md#rebuild-the-hubble-measurement), [frame omissions](preprints/6993-arm/data/omissions.csv), trajectory checks and conditional proofs. The earlier diagnostic tables retain their original calibration.

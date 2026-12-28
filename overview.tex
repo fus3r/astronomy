@@ -1,19 +1,19 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[a4paper,margin=22mm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,booktabs}
 \usepackage[dvipsnames]{xcolor}
 \usepackage[colorlinks=true,urlcolor=MidnightBlue]{hyperref}
-\hypersetup{pdftitle={Astronomy. Overview of five preprints},pdfauthor={Riad Darwish}}
+\hypersetup{pdftitle={Astronomy. Overview of six preprints},pdfauthor={Riad Darwish}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
-\newcommand{\paper}[2]{\href{https://github.com/fus3r/astronomy/blob/v3/preprints/#1/paper.pdf}{#2}}
-\newcommand{\repo}[2]{\href{https://github.com/fus3r/astronomy/tree/v3/#1}{#2}}
+\newcommand{\paper}[2]{\href{https://github.com/fus3r/astronomy/blob/v4/preprints/#1/paper.pdf}{#2}}
+\newcommand{\repo}[2]{\href{https://github.com/fus3r/astronomy/tree/v4/#1}{#2}}
 \begin{document}
 \begin{center}
   {\LARGE Astronomy}\\[6pt]
   {\large Riad Darwish}\\[3pt]
-  28 December 2026 \quad Version 3\\[7pt]
+  28 December 2026 \quad Version 4\\[7pt]
   \repo{CONTENTS.md}{Manuscript map}\quad
   \repo{preprints}{Data and calculations}\quad
   \repo{lean}{Formal proofs}
@@ -25,9 +25,7 @@ Six candidate tracks emerge from 600 combinations of Hubble positions. All four 
 
 \subsection*{002\quad \paper{wc510}{Two orbits and two readings of the distant binary 2014 WC$_{510}$}}
 
-An orbit fitted to four Hubble visits predicted a fifth separation of 29.3 milliarcseconds. The measured value was 35.2. Two solutions remain. The 12.79-day solution predicts that the direction from the brighter to the fainter body turns by $175^\circ$ between the September 2026 visits. The 6.40-day solution predicts a turn of $5^\circ$.
-
-The archive lists March 2027 release dates for those images. The \repo{preprints/wc510/data/plans/binary-september.md.txt}{comparison} requires stable brightness order. A separate proof explains an ambiguity in the 2018 stellar occultation.
+The two solutions predict turns of $175^\circ$ and $5^\circ$ between the September 2026 Hubble visits. The \repo{preprints/wc510/data/plans/binary-september.md.txt}{comparison} requires stable brightness order. The archive lists March 2027 release dates for those images.
 
 \subsection*{003\quad \paper{impostors}{Planets or pairs of stars? An image test of 2,114 Gaia candidates}}
 
@@ -38,6 +36,9 @@ A model trained on Gaia and ZTF predicts changes in brightness on 454 dates. The
 
 \subsection*{005\quad \paper{6993-arm}{Can spherical ejecta explain the forward arm of asteroid (6993)?}}
 The arm exceeds the model bound for the tested optics and dynamics at zero extra error. With 45 optical profiles, the recorded contrast remains positive after any ten of the 36 exposures are dropped. Selection on these images prevents a statistical discovery claim.
+
+\subsection*{006\quad \paper{6993-return}{Did the dust tail recur one orbit earlier?}}
+The earlier tail should have switched sides. The measured ratio of earlier to 2026 signal in the same band is 0.018. All mixtures of 270 planned repeat models predict at least 0.129. \repo{preprints/6993-return/figures/sky.pdf}{Artificial tails} are visible on the earlier images. A weaker episode remains possible.
 
 \bigskip\hrule\medskip
 {\small These preprints await independent review. Riad Darwish used his AI research harness, which includes the Astra, Sol, Opus and Fable families. The repository records \repo{PROVENANCE.md}{data sources} and \repo{history.md}{revisions}.}

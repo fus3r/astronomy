@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,breaklinks=true]{hyperref}
+\hypersetup{pdftitle={Did the dust tail of active asteroid (6993) 1995 BJ4 recur one orbit earlier?},pdfauthor={Riad Darwish}}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovecaptionskip}{6pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\renewcommand{\topfraction}{.9}
+\renewcommand{\textfraction}{.08}
+\newtheorem{theorem}{Theorem}
+\newcommand{\repo}[2]{\href{https://github.com/fus3r/astronomy/tree/v4/preprints/6993-return/#1}{#2}}
+\newcommand{\plan}{\href{https://github.com/fus3r/astronomy/blob/f8c5dd4a871420c136bcb77d7be8660071067ccf/preprints/6993-return/PLAN.md}{public analysis plan}}
+\newcommand{\as}{^{\prime\prime}}
+\newcommand{\T}{^{\mathsf T}}
+\title{Did the dust tail of active asteroid\\(6993) 1995 BJ$_4$ recur one orbit earlier?}
+\author{Riad Darwish\thanks{Preprint, version 1. This work has not been peer reviewed.}}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Clark et al.\ reported no visible tail during the previous passage of active asteroid (6993). Could the viewing angle have hidden a comparable event? A tail model fitted to 2026 predicts that the earlier tail would have switched sides in projection. We measure both directions in 59 Zwicky Transient Facility images on 23 dates. The amplitude relative to a fixed template is 0.008, compared with 0.779 in 2026. Artificial tails placed on the predicted path are readily recovered. Within a common range of orbital phase in the $r$ band, the measured earlier-to-later response ratio is 0.018. Every nonnegative mixture of 270 specified repeat models predicts at least 0.129. We then let the brightness at each grain parameter vary separately. A signed combination of the two sets of images bounds what 107,604 model components can contribute. A comparable repeat requires a substantial error in that combination or a change in the physical model. We cannot exclude a weaker episode, a compact coma or activity at other phases.
+\end{abstract}
+
+\section{What does a missing tail tell us?}
+
+Clark et al.~\cite{clark} discovered activity on (6993) 1995 BJ$_4$. The earliest detection they reported was 25 June 2026, at true anomaly $319.1^\circ$. Their search found no visible activity in early 2021. They pointed out that the object might have become visibly active after the earlier observations ended. The distinction matters for interpreting possible sublimation on a large outer main-belt asteroid.
+
+We ask a narrower question. Suppose the object emitted the same distribution of optically effective dust at the same orbital phase, relative to the brightness of its center. Would the earlier images have shown it? Two effects work against a direct comparison. Radiation pressure moves some particles outside the fitted region. Near a change of viewing direction, even a long tail can project into the central few arcseconds.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/sky.pdf}
+\caption{ZTF $r$ images rotated to the predicted direction before averaging. The panels share a scale of $10^{-3}$ times the measured central flux per square arcsecond. Panel b adds a synthetic broad tail at the 2026 reference amplitude to the data in a. The display subtracts a constant estimated 12--19 arcseconds off axis, weights by the squared central signal and smooths by a Gaussian with $1.2\as$ standard deviation. Calculations below use individual frames. The difference in apparent length between b and c illustrates the effect of geometry.}
+\label{fig:sky}
+\end{figure}
+
+Figure~\ref{fig:sky} illustrates the test. The artificial tail in the earlier frames would be shorter and brighter close to the asteroid. Its direction on the sky also changes. We use both features in a comparison of the two observing seasons.
+
+\paragraph{Sequence of tests.} A \repo{data/plans/return-plan.md.txt}{local record} on 27 December specified the earlier search before measuring the outer light in those frames. Earlier reports, some photometry and images from other surveys were already known. The 2026 reference data helped select the model. The \plan{} on 28 December recorded the additional on-track injections and 270-component calculation after the first results were known. The free brightness tests in Sections~\ref{sec:free} and \ref{sec:daily} followed both comparisons. They are exploratory.
+
+\section{An eastward tail that turns west}
+
+We start with a single effective emission time of 3 May 2026 at 07:14 TDB. It comes from a fit to the transverse profiles of the 2026 tail. Other motions can fit those profiles. We take the \repo{data/sprayfits.csv}{fitted parameters} as inputs and test a range around them. This epoch summarizes a spatial profile. It need not mark the onset of activity.
+
+For heliocentric position and velocity $\boldsymbol r,\boldsymbol v$, we measure true anomaly from the instantaneous eccentricity vector. Interpolating JPL Horizons states and solving for the same anomaly, $-51.68^\circ$, places the earlier release on 1 November 2020. Following the radiation-pressure description of dust dynamics~\cite{fp}, we propagate grains with solar gravitational parameter $(1-\beta)GM_\odot$ and the parent with $GM_\odot$. We project the difference onto the tangent plane at the emission time of the observed light, including the distance change along the tail.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/dates.pdf}
+\caption{Projected direction east of north and separation along it. Colored points are selected frames in the two earlier windows. Circles show other candidates. Shading marks the transition excluded from the primary comparison. The apparent short tail in this interval makes activity hard to detect.}
+\label{fig:dates}
+\end{figure}
+
+Write $b=\beta/0.006$. The mean ejection velocity along the positive orbit normal is $-0.0203\,b^{1.1326}$ m/s. A transverse dispersion of $0.1338\,b^{0.1469}$ m/s multiplied by the flight time sets the physical width. The reference brightness per unit natural logarithm of $\beta$, relative to the flux inside $6\as$, is
+\[
+  I(\beta)=\frac{0.25\,b^{0.30}}{1+(\beta/0.075)^5}.
+\]
+We use 147 equally spaced nodes in $\log\beta$ from $10^{-5}$ to 0.24. At each exposure let $x$ point along the projected displacement at $\beta=0.006$ and $y$ across it. Convert $I$ to brightness per arcsecond by dividing by the numerical derivative $dx/d\log\beta$, with a floor of 0.1. We interpolate the along-track density, transverse center and width linearly in $x$ and set the density to zero beyond the nodes. This description ignores dynamics within the nucleus's gravitational field and changes in scattering along a trajectory.
+
+The earlier track rotates from position angles $66^\circ$--$77^\circ$ to $239^\circ$--$243^\circ$ (Figure~\ref{fig:dates}). There are 56 candidate images from 1 December through 12 February and 24 from 24 February through 31 March. The last exposure in the latter set is on 3 March. Six usable intervening frames on 19--20 February give an amplitude of 0.72 with nominal error 0.64. A rotated direction scores higher. The planned comparison omits this interval.
+
+\section{Measurement on the original frames}
+
+We use ZTF~\cite{bellm,masci} science cutouts from IRSA. The earlier archive yielded 286 of 287 requested images. The missing frame is from 20 November, outside both windows. The reference set comprises 68 images from June through August 2026. We refine the astrometry with Gaia positions, mask neighboring sources using Gaia and Pan-STARRS, estimate the stellar profile and subtract the fitted wings of the central source. The \repo{code/ztfphot.py}{central selection} checks coverage, signal, centroid, image width, reference stars, catalog proximity, detector margin and the ratio of profile to aperture flux. Within the two earlier windows 59 frames pass. The reference has 61.
+
+We use five radial intervals with boundaries $10,17,28,45,70,105$ arcseconds. The transverse half-width of the strip is the greater of $11\as$ and 3.8 times the stellar full width at half maximum. We mask catalog sources, clip residuals beyond 4.8 local noise units and require adequate spatial coverage. For the fitted cross section we use a Gaussian with variance equal to the sum of the projected dispersion squared and the square of half the stellar full width at half maximum.
+
+For each retained strip let $f$ be the residual image in sky noise units, $h$ the unit template scaled by the measured central aperture flux and pixel area, and $\Pi$ the least-squares projection onto a constant and two spatial gradients. Define
+\[
+  z=(1-\Pi)h,\qquad q=z\T f,\qquad m=z\T z .
+\]
+We reject strips retaining less than a quarter of the template power. For the original test we sum $q,m$ by exposure and fit an amplitude $a=\sum wq/\sum wm$. Starting at unit weights, we repeat five updates with $w=\min(1,3\sqrt m/|q-ma|)$. The nominal score is $S=a\sqrt{\sum wm}$. We resample UTC dates and calendar weeks separately, 4,000 times each. These intervals describe variation among the sampled groups. They omit common calibration and model errors.
+
+\begin{table}[t]
+\centering\small
+\caption{Original comparison. Intervals are central 95\% ranges over resampled dates. The final column gives the highest score among 33 comparison directions at least $20^\circ$ away.}
+\label{tab:sample}\medskip
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Window & Frames & Dates & Amplitude & Date range & $S$ & Rotated max.\\
+\midrule
+East & 45 & 19 & .0079 & $[-.0143,.0304]$ & .56 & 1.81\\
+West & 14 & 4 & .0114 & $[-.0371,.1645]$ & .17 & 3.73\\
+Pooled & 59 & 23 & .0081 & $[-.0139,.0300]$ & .58 & 2.05\\
+2026 & 61 & 34 & .7788 & $[.7386,.8126]$ & 58.78 & 1.95\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The repeat test failed.} Both earlier date ranges include zero (Table~\ref{tab:sample}). The pooled week range is $[-0.0059,0.0211]$. The westward prediction also loses to the direction away from the Sun, which gives $S=0.86$. Same-direction field stars give a pooled score of $-1.01$. Looser and tighter masking give amplitudes of 0.0070 and 0.0086. A positive estimate survives deleting any one date, but its magnitude is small compared with the sensitivity to background light.
+
+\section{What would a repeat look like?}
+
+\paragraph{Artificial tails.} We add light directly on the predicted path in the earlier frames. To avoid reproducing the fitted Gaussian exactly, we inject a projected Moffat profile with a stellar width increased by 5\%, a transverse dispersion increased by 12\% and a Moffat exponent of at least 2.2 before projection. We repeat the outer clipping and fit. We hold fixed the astrometry, central photometry, catalog masks and sky noise. The experiment adds no photon noise.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/checks.pdf}
+\caption{Left, the five on-track injection curves nearly coincide. Right, the smallest earlier-to-active response ratio across 54 smooth templates at each offset for each of two mean velocities. Open circles are the five offsets in the public plan. Daily sampling and zero mean motion were added later. The dashed line at right is the observed $r$ ratio.}
+\label{fig:checks}
+\end{figure}
+
+We shift the effective release by $-30,-12,0,12,30$ days and refit the corresponding track. At $+30$ days 48 earlier frames have sufficient age and coverage. The other cases retain 59. Adding the measured reference amplitude of 0.7788 increases the fitted amplitude by 0.6341--0.6514 (Figure~\ref{fig:checks}). At one fifth of this input the increase is 0.1268--0.1303. At one twentieth it is 0.0317--0.0326. Injections on three other orientations in the original search gave a wider range at low strength. These experiments show sensitivity to a comparable resolved tail. They do not set a universal detection limit.
+
+\paragraph{Common phase and filter.} To limit color and phase differences, we restrict the primary extension to ZTF $r$ and the true anomaly range $319.075^\circ$--$332.943^\circ$ covered by the active frames, using unrounded endpoints. This leaves 32 earlier frames on 13 dates and 31 active frames on 28 dates. The distributions of phase within that range differ. We now use the linear statistic $\sum q/\sum m$ at the nominal track, with masks and clipping fixed. The earlier and active measurements are $P=0.013571$ and $A=0.767303$. The nominal independent-pixel scales are 0.02283 and 0.01660.
+
+\paragraph{A transfer inequality.} At each of the five offsets combine three width factors $(0.5,1,2)$, three powers in the numerator of $I$ $(-0.2,0.3,0.8)$, three cutoff values $(0.04,0.075,0.15)$ and the two transverse profile families. Pass each through the actual fixed filters in both seasons. All 270 responses are positive in both sets. Let $\kappa$ be the smallest earlier-to-active ratio. Every nonnegative mixture repeated at equal strength then satisfies $P_{\rm model}\ge\kappa A_{\rm model}$ by summation. Hence at least one of the two absolute measurement or modeling errors must reach
+\[
+ \epsilon=\frac{\kappa A-P}{1+\kappa}.
+\]
+The bound uses the nominal filters even for a shifted input. The injection experiment instead refits the shifted filter.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Release offset (days) & $-30$ & $-12$ & 0 & $+12$ & $+30$ & All\\
+\midrule
+Minimum ratio $\kappa$ & .1293 & .1451 & .2631 & .2874 & .2457 & .1293\\
+Error floor $\epsilon$ & .0758 & .0854 & .1491 & .1607 & .1405 & .0758\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Deleting one date and recomputing the responses gives $\epsilon$ between 0.0553 and 0.1077. Applying the full-sample $\kappa$ to the 33 rotated measurements gives a maximum of 0.0449. The rotations lack the same physical transfer relation and share pixels. They serve as controls. With all original frames and bands the minimum ratio is 0.0871 and the error floor is 0.0549.
+
+\section{Removing the grain brightness law}\label{sec:free}
+
+The smallest smooth-template ratio could depend on the assumed law $I$. We therefore let each of the 147 nodes carry any nonnegative brightness, including an isolated spike. The five dates, three widths and two profiles give 4,410 columns. Each column represents the response of both apparitions to a unit coefficient at one node. The same geometry and linearly interpolated along-track density apply. Summing these columns for the 270 smooth laws reproduces the direct calculation to within $3\times10^{-13}$ in the strip numerator summed by frame.
+
+\begin{theorem}\label{th:repeat}
+Let $c_j,d_j$ be active and earlier nonnegative coefficients. For a proposed repetition at fraction $r$, suppose $d_j\ge r c_j$ for every $j$. For any signed linear combination of all the measurements, let $u_j,v_j$ be its active and earlier responses to component $j$. If
+\[
+  v_j\le\lambda h_j,\qquad u_j+r v_j\le r\lambda h_j
+\]
+for each $j$, the modeled contrast is at most $\lambda B$, where $B=\sum_j h_j d_j$. With $\lambda=0$ the contrast is nonpositive without a brightness bound.
+\end{theorem}
+\begin{proof}
+Write $c_j u_j+d_j v_j=c_j(u_j+r v_j)+(d_j-r c_j)v_j$. Both multipliers on the right are nonnegative. Substitution and summation give the result.
+\end{proof}
+
+For the measured strip vector $q$ we report $Z=w\T q/\sqrt{\sum_i w_i^2m_i}$. We include this normalization in $u_j,v_j$. The denominator describes the error scale for independent pixels with unit variance. Even without that assumption, a discrepancy $Z-\lambda B>0$ requires at least that much residual in this particular normalized direction. By Cauchy--Schwarz it is also a lower bound on the norm of the residual vector with entries divided by $\sqrt{m_i}$ on the retained strips. The norm in a space of 310 strips can be large even under noise alone. The direction is important.
+
+We design $w$ to distinguish a unit signal in 2026 and zero earlier from a repetition. In coordinates divided by $\sqrt m$ we project that ideal contrast target onto nonnegative combinations of the paired and earlier-only columns by nonnegative least squares. The residual gives the direction. On the five-date grid we mix in 0.001 times a bounded linear-program solution to obtain strict inequality margins, then round the raw weights to $10^{-10}$. The check uses the exact rational values of the stored binary floating-point responses and the rounded weights. It does not depend on solver optimality.
+
+At $r=1,1/2,1/4$ we obtain $Z=8.545,4.720,2.210$ respectively with $\lambda=0$. Rebuilding the full-repeat contrast after omitting each of the 41 dates gives a minimum of 7.481. The quarter-strength score lies within the range of rotated controls. We do not infer a lower limit on the amount of dust suppression from that test.
+
+\section{A denser grid breaks the first inequality}\label{sec:daily}
+
+We tested every integer release offset from $-30$ to $+30$ days and added a second velocity law with zero mean ejection speed. This gives 107,604 columns. The original weights now give positive responses to some repeats. Extending the zero-leakage conclusion to this family would be incorrect.
+
+We therefore add a coordinate to the model vectors equal to the earlier coefficient's integration weight divided by a scale $F$. This penalizes large total brightness in the design. We project the target extended by zero, take the measurement part of the residual and check the resulting weights on every column. For the brightness index $B$ we use $h_j=0.06908$, half that at the endpoints, approximating the spacing in $\log\beta$. The index of the reference law at its measured amplitude is about 1.30. It measures the normalization of a model distribution relative to the central light. It is neither a mass nor an independent observation of the total flux.
+
+We explored $F=1,3,10,30,100$ and report 100, which gave the smallest leakage coefficient in both tests. We determine a safe $\lambda$ by checking both inequalities of Theorem~\ref{th:repeat} on the stored grid. This gives the following lower bounds on the required error projection for any earlier brightness index $B$.
+\[
+ \begin{array}{ll}
+ r=1   & 7.727-0.00116\,B,\\
+ r=1/2 & 4.385-0.00100\,B .
+ \end{array}
+\]
+For example, even allowing $B=100$, the full repeat needs an error of at least 7.61 nominal units along the chosen direction. This is a sensitivity calculation. We have no measured upper bound of 100 on $B$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/scores.pdf}
+\caption{Daily grid. Left, the two observed contrasts (diamonds) and 33 off-axis directions for each. Right, we remove each date, design a new full-repeat contrast and subtract its individual allowance for $B=100$. Each point uses a new check of all 107,604 columns.}
+\label{fig:scores}
+\end{figure}
+
+The largest rotated score is 2.39 for the full repeat and 2.55 for the half repeat. Omitting any single date, rebuilding the full-repeat weights and paying the corresponding penalty at $B=100$ leaves at least 6.38 (Figure~\ref{fig:scores}). The smallest value comes from dropping 10 January 2021. For the 6,588 smooth laws on this larger grid the smallest earlier-to-active ratio is 0.1208.
+
+\section{Interpretation and limits}
+
+A geometrically foreshortened repeat of the specified 2026 event is a poor account of the earlier data. This conclusion is strongest for material that contributed to the resolved tail. The comparison allows changes in the total brightness of individual components only to the extent specified by $d_j\ge r c_j$. It does not require the same apparent direction on the two passages.
+
+The velocity field, emission grid, treatment of the point-spread function and normalization to a variable central source restrict the interpretation. The templates omit other velocity directions, size-dependent escape physics, phase-dependent scattering and arbitrary changes in time. The daily theorem applies to discrete columns. The positions between release days are untested. The image weights depend on central photometry, masks and measured noise. A real signal can affect those choices. Correlated errors, background structure, clipping and repeated choices on the same data preclude interpreting the directional scores as Gaussian discovery significances.
+
+In particular, a different size distribution between passages, a compact event or an episode after the observed windows might evade these tests. A transient impact and intermittent sublimation both remain possible. A future return observed over a broader phase range would test whether the resolved emission itself repeats.
+
+\section*{Reproduction and acknowledgments}
+
+The \repo{README.md}{archive} includes the cutout identifiers, calibrated measurements, projections, weights, \repo{replay.py}{image replay} and exact sign checks. The \href{https://github.com/fus3r/astronomy/blob/v4/lean/Recurrence.lean}{Lean proofs} cover the mixture and residual implications. The ephemerides, telescope calibration, input selection and numerical propagation require separate checks.
+
+Riad Darwish used his AI research harness, which includes the Astra, Sol, Opus and Fable families, for analysis, code and manuscript preparation. This is a project-level credit.
+
+We thank the Zwicky Transient Facility collaboration and Palomar Observatory. The analysis uses the \href{https://doi.org/10.26131/IRSA539}{ZTF Image Service} at NASA/IPAC IRSA, Gaia and Pan-STARRS catalog information, and JPL Horizons ephemerides. Observations and data processing are credited in the \href{https://github.com/fus3r/astronomy/blob/v4/PROVENANCE.md}{data notes}. No endorsement is implied.
+
+\begin{thebibliography}{9}
+\bibitem{clark} E.~M.~Clark et al., \emph{Discovery of Activity on Main-belt Asteroid 6993 (1995 BJ$_4$)}, \href{https://doi.org/10.3847/2041-8213/aeb92e}{ApJL (2026)}.
+\bibitem{fp} M.~L.~Finson and R.~F.~Probstein, \emph{A Theory of Dust Comets. I. Model and Equations}, \href{https://doi.org/10.1086/149761}{ApJ 154, 327 (1968)}.
+\bibitem{bellm} E.~C.~Bellm et al., \emph{The Zwicky Transient Facility. System Overview, Performance, and First Results}, \href{https://doi.org/10.1088/1538-3873/aaecbe}{PASP 131, 018002 (2019)}.
+\bibitem{masci} F.~J.~Masci et al., \emph{The Zwicky Transient Facility. Data Processing, Products, and Archive}, \href{https://doi.org/10.1088/1538-3873/aae8ac}{PASP 131, 018003 (2019)}.
+\end{thebibliography}
+\end{document}

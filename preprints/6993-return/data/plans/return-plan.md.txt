@@ -1,0 +1,26 @@
+# A prediction for the previous revolution of asteroid 6993
+
+December 27, 2026 UTC · [Forecast by exposure](return/flipforecast.csv) · [Code and reference run](return-code.sha256)
+
+This tests the hypothesis of comparable dust release at the same orbital phase. I have used earlier astrometric reports and photometry in the spin work and looked at a subset of earlier ATLAS and Catalina images in [the first recurrence search](../evidence/previous/README.md). I have inspected the public metadata of 287 ZTF science frames, obtained reference catalogs and checked that some previous-season cutouts are available. The outer light in those frames has yet to be measured here. No September–October 2026 ZTF outer pixels, optical images after December 24, 2026, or Webb observations enter this prediction.
+
+## Why look again
+
+The 2026 outer-tail fit over June, July, August and the autumn dates shows a systematic transverse displacement. A simple model with a normal velocity and modest size dependence of its dispersion fits about as well as solutions with much faster in-plane motion. The selected model, [row labelled vn power spread](dynamics/sprayfits.csv), has an effective release near May 3, 2026. Its mean component normal to the parent orbit in m/s is −0.0203 (β/0.006)^1.1326 with a dispersion of 0.1338 (β/0.006)^0.1469. This model is empirical. It leaves out duration, size-dependent escape delays and any grain forces other than gravity and radiation pressure.
+
+The true anomaly at that time is about −51.68°. [Using the earlier state vectors](return/returning.py) gives November 1, 2020, around 05:00 TDB for the same orbital phase. At first, the projected pressure-driven tail should point roughly east. Relative orbital motion then nearly cancels that separation in projection. The direction should rotate rapidly and emerge to the west. The sky direction toward which radiation pressure acts varies only slowly by comparison. A straight search away from the Sun would miss much of this.
+
+* **East** covers December 1, 2020 through February 12, 2021. There are 56 candidate images across 25 UTC dates. The track at β = 0.006 lies at 65.9–76.7°, measured east from north. At β = 0.075 the separation is 24.6–73.8″ along that track.
+* **West** covers February 24 through March 31, 2021. There are 24 frames on five dates through March 3. The direction is now 239.3–242.5°, with the latter separation 43.9–76.5″.
+* **Transition** includes 13 images on February 18–20. The separation at β = 0.075 shrinks to 5.4–11.8″. Earlier November and the much later July–November data test different parts of the distribution. These are exploratory.
+
+## Fixed analysis
+
+Use the [ZTF image cuts](precursor/ztfphot.py) from the 2026 work. Apply [fliptest.py](return/fliptest.py) after reduction. The template light per unit natural logarithm of β, relative to the measured 6″ core, is 0.25 (β/0.006)^0.30 divided by [1 + (β/0.075)^5]. The broad rise and suppression at small grain sizes approximate the [development data](dynamics/sprayflux.csv). The profile is normalized using the derivative of projected position with respect to ln β. A power-law wing injection tests sensitivity to profile mismatch. The prediction is conditioned on a surviving, optically similar dust population. A similar event could differ in strength, time or size distribution.
+
+Use 10–105″, in five intervals with independent sky planes, fitting the template in local sky noise units with a positive sign assigned to light along the prediction. Use weighted amplitudes with outlier weights bounded at the frame level. The score S is the amplitude divided by the nominal error scale. Interpret it by comparison with real controls. The 61 usable 2026 development frames on 34 dates give amplitude 0.779 [0.739, 0.813] and S = 58.78. The highest score for rotations of at least 20° is 1.95. A full-strength injection on three rotated tracks returns 0.79–0.82. [Reference summary](return/flipactivesummary.csv).
+
+The primary comparison pools east and west. Flag a repeat only if each block separately has positive amplitude with a 95% resampling interval by night above zero, the pooled night and week intervals both exclude zero, pooled S exceeds all rotations of at least 20°, and the west prediction beats a track always aligned away from the Sun in the west block. Require the target score to beat the same-angle comparison stars, a positive pooled result after removing each night, and consistent signs with both masking changes. Check the per-filter and per-distance results. Injections of 5%, 20% and 100% on three displaced orientations measure sensitivity. Explore effective dates shifted by 12 or 30 days in both directions. These variants cannot rescue a failed primary prediction. A repeat would require a second measurement and an artifact review. A failed test only limits specific recurring shapes.
+
+This is an internal, dated archival holdout. No contact or public registration.
+

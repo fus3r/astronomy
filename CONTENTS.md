@@ -1,6 +1,6 @@
 # Astronomy manuscript collection
 
-**Five preprints and two supplements** · [Overview PDF](overview.pdf) · [Verification](README.md#checking-a-result) · [Release history](history.md)
+**Six preprints and two supplements** · [Overview PDF](overview.pdf) · [Verification](README.md#checking-a-result) · [Release history](history.md)
 
 ## 001. Fragment dynamics
 
@@ -59,3 +59,11 @@ Two optical solutions predict 2,600 changes of magnitude at other stations. The 
 A comparison at equal projected elliptical radii constrains even hollow shells of ejected dust. With the sky retained and extra errors set to zero, the excess corresponds to 5.52% or 3.06% of the weighted light, depending on the optical family. Both figures use corrected detector weights after an earlier calibration check failed. The comparison was developed on the same Hubble images. A different viewing angle would test the interpretation.
 
 [Guide and citation](preprints/6993-arm/) · [TeX](preprints/6993-arm/paper.tex) · [Hubble reduction](preprints/6993-arm/detector.py) · [Grid checks](preprints/6993-arm/refined.py) · [Orbit](preprints/6993-arm/refined/) · [Proofs](lean/README.md)
+
+## 006. Recurrent activity
+
+### [Did the dust tail of active asteroid (6993) 1995 BJ4 recur one orbit earlier?](preprints/6993-return/paper.pdf)
+
+With the predicted reversal in direction taken into account, the earlier ZTF images should have revealed a similar resolved tail. We recover artificial tails added to the earlier images. In the shared range of orbital phase the observed r-band ratio falls below the prediction of any nonnegative mixture of 270 specified repeat models. The more flexible test measures how much the result depends on the earlier brightness. Weaker episodes, other geometries and compact activity remain possible.
+
+[Guide and citation](preprints/6993-return/) · [TeX](preprints/6993-return/paper.tex) · [Plan before extension](https://github.com/fus3r/astronomy/blob/f8c5dd4a871420c136bcb77d7be8660071067ccf/preprints/6993-return/PLAN.md) · [Recovery](preprints/6993-return/data/recovery.csv) · [Code](preprints/6993-return/replay.py) · [Proof](lean/Recurrence.lean)

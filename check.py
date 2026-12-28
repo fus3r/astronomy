@@ -171,8 +171,27 @@ def arm(data):
         print(f"005  Arm     {profiles} optical profiles, {count:,} omissions before first reversal at {first}")
 
 
+def recurrence(data):
+    frames = rows(data / "frames.csv")
+    active = [float(r["nu"]) for r in frames if r["block"] == "active"]
+    sample = [r for r in frames if r["band"] == "zr" and min(active) <= float(r["nu"]) <= max(active)]
+    def amplitude(group):
+        return sum(float(r["q"]) for r in group)/sum(float(r["m"]) for r in group)
+    prev, now = ([r for r in sample if (r["block"] == "active") == new] for new in (False, True))
+    check((len(frames), len(prev), len(now)) == (120, 32, 31), "Unexpected matched sample")
+    observed = amplitude(prev)/amplitude(now)
+    models = [r for r in rows(data / "models.csv") if r["sample"] == "r"]
+    minimum = min(float(r["earlier"])/float(r["active"]) for r in models)
+    check(len(models) == 270 and round(minimum, 5) == .12929 and round(observed, 5) == .01769,
+          "Dust response ratios changed")
+    drops = rows(data / "daily-drop.csv")
+    floor = min(float(r["score"])-100*float(r["penalty"]) for r in drops)
+    check(len(drops) == 41 and round(floor, 4) == 6.3826, "Daily contrast changed")
+    print(f"006  Return  r ratio {observed:.4f}, 270 repeat models at least {minimum:.4f}, 41 omissions")
+
+
 if __name__ == "__main__":
     inputs()
     for topic, test in (("331p", gibbs), ("wc510", wc510), ("impostors", gaia), ("6993-spin", spin),
-                        ("6993-arm", arm)):
+                        ("6993-arm", arm), ("6993-return", recurrence)):
         test(ROOT / "preprints" / topic / "data")

@@ -13,6 +13,7 @@ Riad Darwish used his AI harness, which includes the Astra, Sol, Opus and Fable 
 | [003 · Gaia](preprints/impostors/) | [Image widths](preprints/impostors/data/windows.npz), [spectral measurements](preprints/impostors/data/spectra.npz) and [orbital elements](preprints/impostors/data/orbits.csv.gz). | Calibration of widths, the published orbits, representativeness of the Keck sample and confirmation of each flag. |
 | [004 · 6993 rotation](preprints/6993-spin/) | [Relative changes](preprints/6993-spin/data/changes.csv), survey photometry and TESS and WISE fluxes. The [image replay](preprints/6993-spin/replay.py) can re-extract both spacecraft data sets. | Heterogeneous reporting, the original ephemerides, absolute calibration, scattering, spin stability and incomplete coverage of shapes. |
 | [005 · 6993 dust](preprints/6993-arm/) | [Detector coadds](preprints/6993-arm/data/measurement.npz), individual sky maps and optical responses. [Image replay](preprints/6993-arm/detector.py) starts at calibrated exposures. | Ephemerides, the two-body approximation, stellar and dust response models, selection of filters and the unknown sky. |
+| [006 · 6993 recurrence](preprints/6993-return/) | ZTF strip projections, synthetic tails and [response matrices](preprints/6993-return/data/). The [image replay](preprints/6993-return/replay.py) also starts from 354 archived cutouts. | Choice of the 2026 reference model, motion, the earlier brightness index, clipping, color and dependence of errors across images. |
 
 The [quick check](check.py) verifies the [data hashes](inputs.sha256) and selected table calculations. The [Lean library](lean/) verifies mathematical implications for the hypotheses stated in its declarations. None of these checks certifies novelty.
 
@@ -38,7 +39,7 @@ The [original Figure 3 data](preprints/wc510/data/recon/psjabb23df3.tar.gz), sta
 
 ### Gaia
 
-Papers 002, 003 and 004 use [European Space Agency Gaia](https://www.cosmos.esa.int/gaia) data processed by the [Gaia Data Processing and Analysis Consortium](https://www.cosmos.esa.int/web/gaia/dpac/consortium). National institutions, especially those participating in the Gaia Multilateral Agreement, fund DPAC. The archive is [Gaia DR4 at ESA](https://gea.esac.esa.int/archive/).
+Papers 002, 003, 004 and 006 use [European Space Agency Gaia](https://www.cosmos.esa.int/gaia) data processed by the [Gaia Data Processing and Analysis Consortium](https://www.cosmos.esa.int/web/gaia/dpac/consortium). National institutions, especially those participating in the Gaia Multilateral Agreement, fund DPAC. The archive is [Gaia DR4 at ESA](https://gea.esac.esa.int/archive/).
 
 - [The exoplanet catalog](https://arxiv.org/abs/2612.15775) provides the parent sample. The [Keck comparison](preprints/impostors/data/keck.csv) uses the spectral designations in Table 1 of [Petigura et al.](https://arxiv.org/abs/2612.37897). The present scores and flags are separate measurements.
 - The [response library](preprints/impostors/code/impostors/) and its reader are by Thomas Marquart, © 2026, distributed with the original [MIT license](preprints/impostors/code/impostors/LICENSE-Marquart). See [Marquart's method and release](https://arxiv.org/abs/2612.32202).
@@ -56,6 +57,14 @@ The [orientation records](preprints/6993-spin/data/spin-priors.csv) come from [S
 The 36 principal [WFC3/UVIS exposures](preprints/6993-arm/data/mast.csv) are from [Hubble program 18495](https://www.stsci.edu/hst-program-info/download/hst/list/18495/), led by J. Agarwal. NASA and ESA operate Hubble, and STScI supplies calibrated images through [MAST](https://mast.stsci.edu/). The manifest also records stellar calibration products. [Drizzled images](preprints/6993-arm/data/drz.csv) and [comparison exposures](preprints/6993-arm/data/comparison-data.csv) are listed separately. The [asteroid field table](preprints/6993-arm/data/sky-catalog.csv) lists nearby catalog sources. The Haumea check uses [Pan-STARRS DR2](https://catalogs.mast.stsci.edu/panstarrs/). The sky estimates include [ZodiSURF](https://doi.org/10.3847/1538-4357/ae4512). The [parent trajectory](preprints/6993-arm/orbit/spline.txt) uses a Hermite representation of a JPL Horizons table.
 
 The [reduction](preprints/6993-arm/detector.py) checks the fluxes, masks, positions and weighted sums for the target. It takes the optical profiles and starting filters as inputs. The [weight correction](preprints/6993-arm/adjust.py) and [exact grid tests](preprints/6993-arm/refined.py) use each exposure's own map. The secondary controls and selection experiments are archived as numerical tables. The authors of the observing programs supplied observations. No endorsement of these conclusions is implied.
+
+### Previous revolution of (6993) 1995 BJ4
+
+The [ZTF Image Service](https://doi.org/10.26131/IRSA539) at NASA/IPAC IRSA supplied the science cutouts in the [earlier](preprints/6993-return/data/oldinputs.csv) and [summer 2026](preprints/6993-return/data/summerinputs.csv) manifests. The [missing cutout](preprints/6993-return/data/oldmissing.csv) fell before the earlier comparison windows. The field tables include Gaia and Pan-STARRS measurements. The analysis uses JPL Horizons and the state vectors in preprint 004.
+
+We acknowledge the [Zwicky Transient Facility](https://www.ztf.caltech.edu/), Palomar Observatory and the processing team at IPAC. ZTF is supported by the U.S. National Science Foundation and its partner institutions. IRSA is operated by the California Institute of Technology under contract with NASA. The imaging survey and data system are described by [Bellm et al.](https://doi.org/10.1088/1538-3873/aaecbe) and [Masci et al.](https://doi.org/10.1088/1538-3873/aae8ac).
+
+The [initial plan and checksums](preprints/6993-return/data/plans/) refer to the local analysis. The initial comparison was known before the [public extension](https://github.com/fus3r/astronomy/blob/f8c5dd4a871420c136bcb77d7be8660071067ccf/preprints/6993-return/PLAN.md). The free-node and daily tests came later. [Clark et al.](https://arxiv.org/abs/2610.31910) reported the discovery and earlier visual nondetection.
 
 ## Plans and timestamps
 

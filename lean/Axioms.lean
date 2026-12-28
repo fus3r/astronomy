@@ -1,3 +1,4 @@
+import Recurrence
 import Sector
 import Foreground
 import Response
@@ -28,3 +29,6 @@ import ScanCross
 #print axioms Trail.Sector.sky_tenth
 #print axioms Trail.Sector.wide_no_sky
 #print axioms Trail.Sector.wide_sky_tenth
+#print axioms Recurrence.mixture
+#print axioms Recurrence.separation
+#print axioms Recurrence.leakage

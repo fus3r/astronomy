@@ -54,3 +54,9 @@ papers:
       - number: "Lemma 1"
         source: Foreground.lean
         declarations: [Trail.Foreground.frame]
+  - paper: ../preprints/6993-return/paper.pdf
+    family: "006"
+    theorems:
+      - number: 1
+        source: Recurrence.lean
+        declarations: [Recurrence.mixture, Recurrence.separation, Recurrence.leakage]

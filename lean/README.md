@@ -2,7 +2,7 @@
 
 [Manuscript map](../CONTENTS.md) · [Declaration catalogue](formalization.yaml) · [Axiom inspection](Axioms.lean)
 
-This library contains conditional results for four papers. The astrometry and classifications require separate numerical checks. The [331P](../preprints/331p/) paper is entirely empirical.
+This library contains conditional results for five papers. The astrometry and classifications require separate numerical checks. The [331P](../preprints/331p/) paper is entirely empirical.
 
 | Paper | Formal result | What must be established separately |
 | --- | --- | --- |
@@ -13,6 +13,7 @@ This library contains conditional results for four papers. The astrometry and cl
 | [004, Theorem 1](../preprints/6993-spin/paper.pdf) | [`Spin.transfer`](Spin.lean) bounds correlation when a prediction changes direction. | The pole and rate envelope, singular values and numerical [cell tests](../preprints/6993-spin/code/cap.py) for the two-peak family. |
 | [005, Theorem 1](../preprints/6993-arm/paper.pdf) | [Paired](Paired.lean) integrates a radial profile over three rows and mixtures. [Sector](Sector.lean) supplies the displaced shape bounds and numerical corollaries. | [Trajectory and spline calculations](../preprints/6993-arm/refined/), dynamics and the limiting argument for ideal shells. |
 | [005, detector and foreground](../preprints/6993-arm/) | [Grid](Grid.lean) covers bilinear displacements, [Response](Response.lean) links detector and source, [Foreground](Foreground.lean) treats quadratics and [Trail](Trail.lean) bounds the weighted fraction. | Integer image checks, calibration, registration, positivity of the foreground, error allowances and the choice of profiles. |
+| [006, Theorem 1](../preprints/6993-return/paper.pdf) | [Recurrence](Recurrence.lean) bounds the contrast of nonnegative mixtures, its error projection and leakage proportional to the earlier brightness. | The [five-date](../preprints/6993-return/code/witness.py) and [daily](../preprints/6993-return/code/brightness.py) column checks, dust model, sky calibration, masks and relation to real flux. |
 
 ## Building
 
