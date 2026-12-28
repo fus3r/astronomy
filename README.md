@@ -1,12 +1,13 @@
 # Astronomy
 
-This repository collects astronomy preprints, measurements and Lean proofs by [Riad Darwish](https://github.com/fus3r). The first three studies ask what we can learn about objects that a telescope barely resolves.
+This repository collects astronomy preprints, measurements and Lean proofs by [Riad Darwish](https://github.com/fus3r). The studies test predictions about small bodies and unresolved stars against public observations.
 
 | Result | Main finding | Evidence |
 | --- | --- | --- |
 | 001 · [Asteroid 331P/Gibbs](preprints/331p/paper.pdf) | Six proposed tracks link three Hubble seasons. A later signal near the E–K prediction is promising. Masked pixels left the original 2024 test inconclusive. | [Hubble 2024](preprints/331p/hst2024/note.pdf) · [Position tests](preprints/331p/README.md) · [Keck note](preprints/331p/keck/RESULTS.md) |
 | 002 · [The binary 2014 WC510](preprints/wc510/paper.pdf) | Two orbits fit five Hubble visits. They predict very different changes in direction between two further visits. | [Forecast](preprints/wc510/data/plans/binary-september.md.txt) · [Proof](lean/DoubleOccultation.lean) |
 | 003 · [Gaia planet candidates](preprints/impostors/paper.pdf) | Of 2,114 systems, 636 disfavor a near-equal stellar pair on the published orbit and 87 are candidates for such a pair. The other 1,391 remain open. | [Catalog](preprints/impostors/data/catalog.csv) · [Proof](lean/TwoAnswers.lean) |
+| 004 · [Spin of asteroid 6993](preprints/6993-spin/paper.pdf) | The retrograde prediction wins on average in both eras of the 454-date test. TESS and WISE favor the same direction. | [Public plan](preprints/6993-spin/PLAN.md) · [Results](preprints/6993-spin/) · [Proof](lean/Spin.lean) · [Forecast](preprints/6993-spin/data/forecast.csv) |
 
 These are preprints for independent review. The proposed identifications, orbital interpretations and candidate classifications remain open to revision. Each manuscript credits the observing teams and describes the tests that failed. Questions of priority remain open.
 
@@ -31,7 +32,7 @@ With Python 3.10 or later, run the following from the repository root. It needs 
 python3 check.py
 ```
 
-This checks data hashes and recomputes selected results from the tables. The [331P](preprints/331p/), [WC510](preprints/wc510/) and [Gaia](preprints/impostors/) guides give the longer numerical replays. The [proof build](lean/README.md) runs separately.
+This checks data hashes and recomputes selected results from the tables. Each paper has a guide to its longer numerical replay in the [manuscript map](CONTENTS.md). The [proof build](lean/README.md) runs separately.
 
 ## Versions and citations
 

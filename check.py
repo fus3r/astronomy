@@ -120,7 +120,29 @@ def gaia(data):
     print("003  Gaia    636 exclusions, 87 candidates, 1391 open, 111/112 comparisons among 22 stars")
 
 
+def spin(data):
+    changes = {(r["first"], r["last"]): int(r["centimag"]) / 100
+               for r in rows(data / "changes.csv")}
+    groups = {}
+    for r in rows(data / "predictions.csv"):
+        y = changes[(r["first"], r["last"])]
+        advantage = abs(y - float(r["pro"])) - abs(y - float(r["retro"]))
+        groups.setdefault((r["date"], r["site"], r["band"]), []).append(advantage)
+    dates = {}
+    for (date, _, _), values in groups.items():
+        dates.setdefault(date, []).append(sum(values)/len(values))
+    delta = [sum(v)/len(v) for v in dates.values()]
+    check((len(changes), len(delta), sum(x > 0 for x in delta)) == (2600, 454, 286),
+          "Unexpected MPC pairing or daily sign")
+    mean = sum(delta)/len(delta)
+    check(abs(mean - .0224827143) < 1e-9, "Unexpected MPC advantage")
+    wise = [r for r in rows(data / "wispinvis.csv") if r["b"] == "1"]
+    check(len(wise) == 18 and sum(float(r["retro"]) > float(r["pro"]) for r in wise) == 17,
+          "Unexpected W1 visit count")
+    print(f"004  Spin    {len(delta)} dates, {mean:.4f} mag advantage, 17/18 W1 visits and one tie")
+
+
 if __name__ == "__main__":
     inputs()
-    for topic, test in (("331p", gibbs), ("wc510", wc510), ("impostors", gaia)):
+    for topic, test in (("331p", gibbs), ("wc510", wc510), ("impostors", gaia), ("6993-spin", spin)):
         test(ROOT / "preprints" / topic / "data")

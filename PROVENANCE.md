@@ -11,6 +11,7 @@ Riad Darwish used his AI harness, which includes the Astra, Sol, Opus and Fable 
 | [001 · 331P](preprints/331p/) | [Signal maps](preprints/331p/data/maps/), selected peaks and orbit tables. [Rebuilding the maps](preprints/331p/rebuild_maps.py) is a separate step. | Calibration, frame centers, hand identification of published labels, selection of peaks and dynamics of release. |
 | [002 · WC510](preprints/wc510/) | [Detector cutouts](preprints/wc510/data/binary/), calibration stars, [occultation measurements](preprints/wc510/data/recon/) and [Gaia samples](preprints/wc510/data/epoch/). | The initial crop and selection, brightness order, shape assumptions, the range of orbits explored and the later images. |
 | [003 · Gaia](preprints/impostors/) | [Image widths](preprints/impostors/data/windows.npz), [spectral measurements](preprints/impostors/data/spectra.npz) and [orbital elements](preprints/impostors/data/orbits.csv.gz). | Calibration of widths, the published orbits, representativeness of the Keck sample and confirmation of each flag. |
+| [004 · 6993 rotation](preprints/6993-spin/) | [Relative changes](preprints/6993-spin/data/changes.csv), survey photometry and TESS and WISE fluxes. The [image replay](preprints/6993-spin/replay.py) can re-extract both spacecraft data sets. | Heterogeneous reporting, the original ephemerides, absolute calibration, scattering, spin stability and incomplete coverage of shapes. |
 
 The [quick check](check.py) verifies the [data hashes](inputs.sha256) and selected table calculations. The [Lean library](lean/) verifies mathematical implications for the hypotheses stated in its declarations. None of these checks certifies novelty.
 
@@ -36,10 +37,18 @@ The [original Figure 3 data](preprints/wc510/data/recon/psjabb23df3.tar.gz), sta
 
 ### Gaia
 
-Papers 002 and 003 use [European Space Agency Gaia](https://www.cosmos.esa.int/gaia) data processed by the [Gaia Data Processing and Analysis Consortium](https://www.cosmos.esa.int/web/gaia/dpac/consortium). National institutions, especially those participating in the Gaia Multilateral Agreement, fund DPAC. The archive is [Gaia DR4 at ESA](https://gea.esac.esa.int/archive/).
+Papers 002, 003 and 004 use [European Space Agency Gaia](https://www.cosmos.esa.int/gaia) data processed by the [Gaia Data Processing and Analysis Consortium](https://www.cosmos.esa.int/web/gaia/dpac/consortium). National institutions, especially those participating in the Gaia Multilateral Agreement, fund DPAC. The archive is [Gaia DR4 at ESA](https://gea.esac.esa.int/archive/).
 
 - [The exoplanet catalog](https://arxiv.org/abs/2612.15775) provides the parent sample. The [Keck comparison](preprints/impostors/data/keck.csv) uses the spectral designations in Table 1 of [Petigura et al.](https://arxiv.org/abs/2612.37897). The present scores and flags are separate measurements.
 - The [response library](preprints/impostors/code/impostors/) and its reader are by Thomas Marquart, © 2026, distributed with the original [MIT license](preprints/impostors/code/impostors/LICENSE-Marquart). See [Marquart's method and release](https://arxiv.org/abs/2612.32202).
+
+### Rotation of (6993) 1995 BJ4
+
+The [Minor Planet Center](https://minorplanetcenter.net/) and its contributing observatories supplied the CCD reports in preprint 004. The [time table](preprints/6993-spin/data/times.csv) preserves site, band and row number. Changes are derived values. [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) supplied the heliocentric vectors. The optical fit uses Gaia DR4 `sso_observation`, source −4284897366, and a subset of the fields from the [Fink](https://api.ztf.fink-portal.org/) ZTF Solar System Object service for 6993. The Zwicky Transient Facility is a public-private partnership based at Palomar Observatory. We thank the observing teams and the science data system at IPAC.
+
+[NASA's TESS mission](https://science.nasa.gov/mission/tess/) and the [Mikulski Archive for Space Telescopes](https://mast.stsci.edu/) supplied moving-target cutouts. NASA's Science Mission Directorate funds TESS. [NASA/IPAC IRSA](https://irsa.ipac.caltech.edu/Missions/wise.html) supplied single-exposure WISE and NEOWISE images and AllWISE catalog information. WISE is a joint project of UCLA and JPL/Caltech, funded by NASA. NEOWISE is a project of JPL/Caltech funded by NASA's Planetary Science Division. The [WISE manifests](preprints/6993-spin/data/wiinputs.csv) give the URLs and digests for the image replay. The authors of the observing programs are credited for the underlying data. No endorsement is implied.
+
+The [orientation records](preprints/6993-spin/data/spin-priors.csv) come from [SsODNet](https://ssp.imcce.fr/). The [catalog check](preprints/6993-spin/code/catalogs.py) reads the asteroid number in the two [Ďurech and Hanuš tables](https://doi.org/10.5281/zenodo.22812438). The spin study preserves [the local TESS plan](preprints/6993-spin/data/plans/) and [the public prediction record](https://github.com/fus3r/astronomy/tree/217184473745015877dfa2f1fac785b66fdacbc7/preprints/6993-spin) separately.
 
 ## Plans and timestamps
 

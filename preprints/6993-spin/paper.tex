@@ -1,0 +1,220 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,breaklinks=true]{hyperref}
+\hypersetup{pdftitle={Evidence for retrograde rotation of active asteroid (6993) 1995 BJ4},pdfauthor={Riad Darwish}}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovecaptionskip}{6pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\renewcommand{\topfraction}{.9}
+\renewcommand{\textfraction}{.08}
+\newtheorem{theorem}{Theorem}
+\newcommand{\repo}[2]{\href{https://github.com/fus3r/astronomy/tree/v2/preprints/6993-spin/#1}{#2}}
+\newcommand{\lock}{\href{https://github.com/fus3r/astronomy/tree/217184473745015877dfa2f1fac785b66fdacbc7/preprints/6993-spin/PLAN.md}{public test plan}}
+\title{Evidence for retrograde rotation of\\active asteroid (6993) 1995 BJ$_4$}
+\author{Riad Darwish\thanks{Preprint, version 1. This work has not been peer reviewed.}}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The period of asteroid (6993) is known to be close to 3.897 hours. Does it rotate in the same sense as it orbits the Sun? A retrograde model fitted to Gaia and ZTF predicts the changes in reported magnitude on 454 dates from 1996 to 2025 more accurately than a competing prograde fit. We posted the 2,600 predictions and decision rule before scoring the pairs. The retrograde model also fits the modulation in three reserved TESS sectors and 17 of 18 WISE visits in W1 better, with one infrared tie. A separate frequency search using only the reported differences recovers a period near 3.896995 hours. We derive a bound on the prograde fit across a continuous range of periods and near-polar axes. The conclusion depends on the assumed scattering and rotation models.
+\end{abstract}
+
+\section{An ambiguity in the orientation}
+A rotating elongated asteroid seen near its equator usually has two brightness maxima per turn. Measuring their separation precisely need not tell us which end passes first. The direction to the observer changes over an orbit. Opposite spins then change the apparent times of the maxima in opposite directions. A small change in period can undo much of this effect over a short arc. We ask whether it can do so across several decades.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/nights.pdf}
+\caption{Changes in brightness within the same night. Left, the running sum of the mean absolute errors of each alternative minus those of the retrograde prediction. The shaded interval ends before 2009. Right, mean advantages and central 95\% ranges from resampling months. Triples remove a linear trend and were examined after the main test.}
+\label{nights}
+\end{figure}
+
+\noindent
+The activity discovered by Clark et al.~\cite{clark} makes this object of particular interest. A spin direction matters to models of surface heating, escape and dust launch. We restrict the rotation tests to observations through 2025 to limit confusion with the debris seen in 2026.
+
+\paragraph{Previous results.}
+\v{D}urech et al.~\cite{durech} reported 3.89698 h from ATLAS. Carry et al.~\cite{carry} inferred the axis from changes in mean brightness. The two orientations in the \repo{data/spin-priors.csv}{SsODNet records} have ecliptic latitudes $-85.337^\circ$ and $+85.337^\circ$. Ground photometry during activity gave a synodic period of $3.8971\pm0.0002$ h \cite{husarik}. Sidereal and apparent periods can differ. The present claim concerns the sense of rotation. The period, approximate axis and activity were previously reported. Priority on the sense remains open.
+
+\section{Two optical solutions}
+We use 68 grouped Gaia DR4 transits and 448 Zwicky Transient Facility (ZTF) observations from Fink \cite{data}. The selection removes one of 69 Gaia transits with over 70\% of its astrometry rejected by the archive fit. Of 524 ZTF reports, three fail quality cuts and 73 usable reports in 2026 fall outside the fit. For ZTF we add 15 seconds to approximate the exposure center. We evaluate the heliocentric position at emission time by iteration. The directions to the Sun and the observer enter through their unit bisector. This approximation neglects detailed scattering and surface structure.
+
+Let $(x,y,z)$ denote the bisector in body coordinates with $z$ along the spin axis. In semiaxis units $(a,1,c)$ the rotational magnitude, up to a constant, is
+\[
+ m_{\rm rot}=-1.25\log_{10}\!\left((x/a)^2+y^2+(z/c)^2\right).
+\]
+We fit a constant sidereal frequency, phase, pole, two axis ratios, three photometric offsets and a common $H,G$ phase slope. We combine the quoted errors in quadrature with floors of 0.020 mag for Gaia and 0.036 for ZTF. A soft $L_1$ loss reduces the influence of large residuals. The \repo{code/ellspin.py}{multistart fit} gives the two solutions in Table~\ref{models}. The retrograde solution reaches a bound on thickness. Its exact dimensions and longitude are poorly constrained.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Sense & Period (h) & Longitude & Latitude & Median $|r|$ (mag)\\
+\midrule
+Retrograde & 3.8969950 & $279.3^\circ$ & $-86.1^\circ$ & 0.0277\\
+Prograde & 3.8963744 & $127.8^\circ$ & $+64.6^\circ$ & 0.0499\\
+\bottomrule
+\end{tabular}
+\caption{Parameters of the fixed templates. Extra period digits identify the predictions. They do not measure accuracy. The two fits differ in more than the sign of the pole.}
+\label{models}
+\end{table}
+
+\section{An archival prediction with public scoring rules}
+We froze both solutions, the \repo{data/predictions.csv}{pair predictions} and the \lock{} before computing the test scores. At that point the optical, TESS and WISE results were known. The Minor Planet Center (MPC) file was already on disk. We had seen its format, date coverage, counts and some individual entries. We had previously used ATLAS and Pan-STARRS measurements from that file. We excluded those stations and ZTF. The observations are archival and their dates overlap other surveys.
+
+For each remaining CCD record with a magnitude, we formed all pairs 15 minutes to six hours apart on the same UTC date at the same station and in the same reported band. A blank band is a category of its own. We use 1,938 distinct records from 40 sites, from 18 March 1996 to 10 November 2025. The observable is the later magnitude minus the earlier one. This cancels a constant offset. We predict only the rotational term. We average absolute errors within station, band and date, then over groups within each date and finally over dates. Shared observations make the 2,600 pairs dependent.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+Years & Pairs & Dates & Retro. & Pro. & Constant & Pro. minus retro.\\
+\midrule
+1996--2008 & 1,130 & 165 & .2914 & .3206 & .3192 & .0292 $[.0152,.0432]$\\
+2009--2025 & 1,470 & 289 & .1620 & .1807 & .2110 & .0186 $[.0123,.0254]$\\
+Pooled & 2,600 & 454 & .2090 & .2315 & .2503 & .0225 $[.0159,.0295]$\\
+\bottomrule
+\end{tabular}
+\caption{Mean absolute errors in magnitudes. Intervals use 10,000 resamples of observed calendar months, keeping the dates within each sampled month.}
+\label{scores}
+\end{table}
+
+The two advantages are positive in both eras and both pooled lower endpoints exceed zero, satisfying the posted rule. The pooled advantage over constant brightness is 0.0413 mag $[0.0343,0.0484]$. The retrograde solution beats the prograde one on 286 of 454 dates. Removing any one station leaves an advantage of 0.0210--0.0253 mag. Advancing each solution by an eighth of a turn raises the mean errors to 0.2850 and 0.2882 mag, respectively. Resampling measures repeatability under changes in month coverage. It misses common calibration errors and uncertainty in model selection.
+
+\paragraph{A systematic trend.}
+The reported changes average $+0.0634$ mag over pairs. The asymmetry could arise from sampling or photometric selection. In a subsequent check we take three times $t_i<t_j<t_k$ with all pairs eligible. We subtract the linear interpolation of the two outer magnitudes from the middle measurement. This removes any linear trend over the triple. Across 1,740 triples on 276 dates the retrograde advantage falls to 0.0111 mag $[0.0034,0.0192]$. It remains positive when we instead split the primary pairs at an hour or discard changes above 0.6 mag in absolute value. These tests use overlapping data.
+
+\section{Tests from space}
+\paragraph{TESS.}
+We developed the extraction in sector 43. A \repo{data/plans/spin-test.md}{local plan} recorded the method before the reserved light curves were measured. It has no independent timestamp. The Transiting Exoplanet Survey Satellite (TESS) observations in sectors 44, 45 and 92 give 16,189 usable cadences in four detector sequences on 72 observing days \cite{tess}.
+
+We subtract a local stellar background estimated from cadences when the target was displaced by 3.3--7.35 pixels. We fit a two-Gaussian response on the difference image and use spacecraft positions and light-time corrections from JPL Horizons \cite{jpl}. For each detector sequence we subtract weighted daily means from the flux and the templates. Weights include two rounds of downweighting against the flat baseline, common to both predictions. For a centered flux vector $y$, template $x$ and the resulting weighted inner product, a nonnegative amplitude removes
+\[
+  \max(0,\langle x,y\rangle)^2/\langle x,x\rangle
+\]
+from the residual sum of squares. We add the reductions over detector sequences and divide by the total squared residual about the daily means.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/tess.pdf}
+\caption{TESS measurements and optical predictions in the reserved sectors. We fold the observations and both predictions on the same phase from the subsequent two-peak fit to MPC pairs. The points and lines show weighted bin averages. Each prediction has one nonnegative amplitude per detector sequence. We scored individual cadences before folding.}
+\label{fold}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Sector & Cadences & Retrograde & Prograde & Difference (points)\\
+\midrule
+43, development & 2,300 & 24.4\% & 9.1\% & 15.3\\
+44 & 2,858 & 40.3\% & 12.7\% & 27.6\\
+45 & 3,177 & 39.8\% & 17.4\% & 22.4\\
+92 & 10,154 & 12.7\% & 9.4\% & 3.2\\
+\midrule
+Reserved & 16,189 & 31.3\% & 13.8\% & 17.6\\
+\bottomrule
+\end{tabular}
+\caption{Fraction of weighted TESS variation removed by the optical templates. Differences precede rounding. Sector 92 has most of the cadences and gives the smallest advantage.}
+\label{tess}
+\end{table}
+
+The middle 95\% of 4,000 day resamples gave a reserved advantage of 12.5--23.7 percentage points. Neither track displaced by four detector columns had appreciable power at the nominal phases. With a one-eighth turn shift the retrograde template removed 0.1\% and the prograde one 17.6\%. The shifted prograde result illustrates the role of phase. Each of five detector sequences favored the correct sense in separate injections of both templates into the cutouts. Those trials test the reduction with chosen signals.
+
+\paragraph{WISE and NEOWISE.}
+We fit the target at predicted positions on single exposures from 2010--2024, with field stars and a local sky \cite{wise}. We keep signed fluxes and remove an offset in units of formal error measured at displaced positions. We scale each template by the same phase and distance factor and fit one nonnegative normalization per visit, including for the reference curve with constant rotating area. The reported gain is the reduction of inverse-variance weighted squared residuals against that reference.
+
+At $3.4\,\mu$m (W1), 197 accepted measurements include 46 without a catalog detection of the target. Retrograde wins 17 visits. In the remaining visit both fitted signals and the reference have zero amplitude. The total gains are 148.6 versus 52.9, with a difference of 95.7 and a central 95\% range of 51.7--147.9 from 12,000 visit resamples. At $4.6\,\mu$m (W2), 191 observations give gains of 33.6 versus 3.1, with 11 visits favoring retrograde. The bands share observing times. Thermal emission, distance corrections and color can all affect this comparison.
+
+\section{Refitting the period and light curve}
+The tests so far compare two fixed models. We next fit the MPC differences alone. This analysis was designed after the result in Table~\ref{scores}. We know the approximate period and search the same local frequency range in both directions. Let $\ell$ be the ecliptic longitude of the direction bisector in turns, $t$ the emission time in days, $s=+1$ for prograde and $s=-1$ for retrograde. For a polar axis we write
+\[
+ \theta=2\pi\{f(t-t_0)-s\ell\},\qquad
+ m(\theta)=\sum_{k\in K}(a_k\cos k\theta+b_k\sin k\theta).
+\]
+Fit differences of $m$ by least squares with the previous date and group weights. Each direction chooses its own Fourier coefficients and frequency. The grid has 3,201 points on $24/3.897\pm0.01$ turns per day, with local refinement near the highest score. We clip the measured changes to $\pm0.6$ mag for three fits and keep all changes unchanged in a fourth. These choices do not affect Table~\ref{scores}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/period.pdf}
+\caption{Reduction in weighted squared changes relative to a constant for $K=\{2\}$. The peaks are separated by about 2.26 seconds in period. The multiple local maxima illustrate the risk of fitting just one starting frequency.}
+\label{frequency}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Period (h)} &\multicolumn{2}{c}{MPC reduction} &\multicolumn{2}{c}{TESS reduction}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+$K$ & Retro. & Pro. & Retro. & Pro. & Retro. & Pro.\\
+\midrule
+$2$ & 3.8969952 & 3.8963662 & 18.82\% & 12.82\% & 31.14\% & 12.16\%\\
+$2,4$ & 3.8969950 & 3.8963664 & 19.59\% & 12.97\% & 31.50\% & 12.03\%\\
+$1,2,3,4$ & 3.8969949 & 3.8963667 & 20.12\% & 13.64\% & 31.19\% & 11.26\%\\
+$2$, raw & 3.8969956 & 3.8963667 & 14.59\% & 10.43\% & 30.98\% & 11.34\%\\
+\bottomrule
+\end{tabular}
+\caption{Period, shape and phase learned from the observatory pairs. For TESS we convert magnitudes to flux, retain the fitted phase and allow the same amplitude adjustment as before. TESS was already inspected. This transfer is an additional check of coherence.}
+\label{alias}
+\end{table}
+
+\section{Between grid points and away from the pole}
+How much could the prograde score increase between samples or if the pole is tilted? We treat one model, $K=\{2\}$, with constant coefficients. Absorb the square roots of the weights into the design $X$ and observations, and normalize the response $y$ to unit length. The square root of the improvement fraction is the largest absolute inner product of $y$ with a unit prediction. At the center of a frequency cell its value is $\rho=\|P_X y\|$, for the orthogonal projection $P_X$ onto the column space.
+
+\begin{theorem}\label{transfer}
+Suppose $\sigma>0$ bounds the least singular value of $X$ from below. If a perturbed design $X'$ has $\|X'-X\|_{\rm op}\le E$, the absolute correlation of any nonzero prediction of $X'$ with $y$ is at most $\rho+E/\sigma$.
+\end{theorem}
+\begin{proof}
+For a unit vector of coefficients, write the predictions as $Av$ and $Bu$ with $u,v$ unit and $A\ge\sigma$. Set $c=\langle u,v\rangle$. Then
+\[
+ \|Av-Bu\|^2=A^2\|u-cv\|^2+(Ac-B)^2.
+\]
+It follows that $\|u-cv\|\le E/\sigma$. Project onto $y$ and use $|c|\le1$ and $|\langle v,y\rangle|\le\rho$.
+\end{proof}
+The \href{https://github.com/fus3r/astronomy/blob/v2/lean/Spin.lean}{Lean proof} checks this vector argument. The conversion from geometry to $E$ and the numerical evaluations below require separate checks.
+
+\paragraph{Effects of tilt and rate.}
+Write $b_i$ for the ecliptic latitude of the bisector. Rotate the polar axis through at most $\eta=10^\circ$ and put $h=\tan(\eta/2)$. In axes aligned with the tilt, a vector $(x,y,z)$ projects from $(x,y)$ to $(x\cos\eta-z\sin\eta,y)$ at the limiting tilt. Rescaling the new projection by $2/(1+\cos\eta)$ moves the tip by at most $h^2\sqrt{x^2+y^2}+2h|z|$. This gives a longitude change at most $\arcsin(h^2+2h|\tan b_i|)$. A common rotation of the reference axes is absorbed by the fitted coefficients.
+
+For frequency half-width $d$ and times centered at midspan, the angle of the double harmonic changes by at most
+\[
+ q_i=2\arcsin(h^2+2h|\tan b_i|)+4\pi d |t_i|.
+\]
+The two-dimensional unit vector moves at most this far. A row is a difference of two such vectors. The Frobenius norm therefore gives the allowance
+\[
+ E=\left(\sum_{(i,j)}w_{ij}(q_i+q_j)^2\right)^{1/2}.
+\]
+Centering times merely rotates the two columns at each frequency.
+
+\paragraph{Numerical check.}
+We start with 10,000 equal cells. We quarter a cell if either response fails the upper test. At successive levels 9,961, 99, 168 and 240 cells close, covering the whole interval. The \repo{code/cap.py}{calculation} adds $10^{-13}$ turns per day to $d$, adds $10^{-5}$ to $E$ and $10^{-6}$ to $\rho$, and subtracts $10^{-5}$ from $\sigma$. These are numerical allowances in binary64, without a machine proof of rounding. Conditional on the calculated bounds, every such prograde fit has reduction below $0.420^2=17.64\%$ with clipping and $0.3806^2<14.49\%$ without. The retrograde examples in Table~\ref{alias} exceed both bounds. The raw comparison has little margin. The cap excludes the prograde optical optimum in Table~\ref{models}, which was tested directly. It includes the northern orientation in the earlier two-pole catalog.
+
+\section{Interpretation}
+A southern spin pole gives the more consistent phase history across the optical, TESS and infrared measurements. The tests share geometry and the approximate period, so their scores should not be combined into a discovery probability. A more general shape, a pole outside the tested cap, varying phase behavior, clock offsets and secular changes of spin remain possible. A time series at a new viewing geometry would test phase coherence. There is no measurement here of a torque or of the cause of the dust emission.
+
+\paragraph{A prediction with opposite signs.}
+At 00:00 and 01:00 TDB on 21 December 2027 the two retrograde templates predict brightening by 0.259 and 0.206 mag over the hour. The two prograde templates predict fading by 0.169 and 0.091 mag. We selected this date from the \repo{data/forecast.csv}{geocentric forecasts} because the two families separate most in 2027 among the sampled hours with solar elongation at least $115^\circ$ at both ends. The predictions use the optical fits and the $K=\{2\}$ clipped fits. They describe only the rotating source. Check the actual site, timing, light from dust and comparison stars before interpreting a difference.
+
+\section*{Data and acknowledgements}
+The \repo{}{release} includes the error tables, observing times, extracted light curves, image identifiers and replay code. We thank the MPC observers, Gaia and DPAC, the ZTF and Fink teams, NASA's TESS mission and MAST, and the WISE, NEOWISE and IRSA teams. The \href{https://github.com/fus3r/astronomy/blob/v2/PROVENANCE.md}{data credits} describe the surveys and selection. We found no entry for 6993 in either spin table of \cite{survey}. That check does not establish priority.
+
+\paragraph{AI assistance.} Riad Darwish used his AI research harness, which includes the Astra, Sol, Opus and Fable families, for analysis, code and manuscript preparation. This is a project-level credit. The author is responsible for the results.
+
+\begin{thebibliography}{9}
+\bibitem{clark} E.~M.~Clark et al., \emph{Discovery of Activity on Main-belt Asteroid 6993 (1995 BJ$_4$)}, \href{https://doi.org/10.3847/2041-8213/aeb92e}{ApJL} (2026).
+\bibitem{durech} J.~\v{D}urech et al., \emph{Rotation Periods of Asteroids Determined With Bootstrap Convex Inversion From ATLAS Photometry}, \href{https://doi.org/10.3389/fspas.2022.809771}{Frontiers in Astronomy and Space Sciences} (2022).
+\bibitem{carry} B.~Carry et al., \emph{Combined spin orientation and phase function of asteroids}, \href{https://arxiv.org/abs/2403.20179}{A\&A 687, A38} (2024). See \href{https://ssp.imcce.fr/}{SsODNet} for the individual solutions.
+\bibitem{husarik} M.~Hus\'arik et al., \emph{Photometry of Active Asteroid (6993) 1995 BJ$_4$}, \href{https://doi.org/10.3847/2515-5172/aec25f}{RNAAS} (2026).
+\bibitem{data} \href{https://gea.esac.esa.int/archive/}{ESA Gaia Archive}, DR4 solar system observations. \href{https://api.ztf.fink-portal.org/}{Fink ZTF alerts}. \href{https://minorplanetcenter.net/}{Minor Planet Center}, optical observations of (6993).
+\bibitem{tess} \href{https://mast.stsci.edu/}{MAST}, TESS moving-target cutouts, sectors 43--45 and 92.
+\bibitem{wise} \href{https://irsa.ipac.caltech.edu/Missions/wise.html}{NASA/IPAC Infrared Science Archive}, WISE and NEOWISE single-exposure images.
+\bibitem{jpl} NASA Jet Propulsion Laboratory, \href{https://ssd.jpl.nasa.gov/horizons/}{Horizons} vectors for (6993), Earth and TESS.
+\bibitem{survey} J.~\v{D}urech and J.~Hanu\v{s}, \emph{Spins and shapes of asteroids reconstructed from photometry from surveys}, \href{https://arxiv.org/abs/2610.06082}{arXiv:2610.06082} (2026), \href{https://doi.org/10.5281/zenodo.22812438}{spin tables}.
+\end{thebibliography}
+\end{document}

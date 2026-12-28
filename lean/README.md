@@ -2,7 +2,7 @@
 
 [Manuscript map](../CONTENTS.md) · [Declaration catalogue](formalization.yaml) · [Axiom inspection](Axioms.lean)
 
-This library contains conditional results for two papers. The astrometry and classifications require separate numerical checks. The [331P](../preprints/331p/) paper is entirely empirical.
+This library contains conditional results for three papers. The astrometry and classifications require separate numerical checks. The [331P](../preprints/331p/) paper is entirely empirical.
 
 | Paper | Formal result | What must be established separately |
 | --- | --- | --- |
@@ -10,10 +10,11 @@ This library contains conditional results for two papers. The astrometry and cla
 | [002, Theorem 2](../preprints/wc510/paper.pdf) | [`exact_exchange` and `escape`](DoubleOccultation.lean) characterize exact equality and bound deviations. | Opaque bounded silhouettes and the separation assumptions in the statements. Equality on the entire shadow plane is stronger than agreement on the recorded chords. |
 | [002, Theorem 3](../preprints/wc510/paper.pdf) | [`Long.observed`](ScanLong.lean) and [`Cross.observed`](ScanCross.lean) bound the error required to hide either wide stellar pair. | The 54 width estimates and scan directions, constant motion and the allowed instrument response. [ScanBound](ScanBound.lean) and [ScanRows](ScanRows.lean) provide the inequalities. |
 | [003, Theorem 1](../preprints/impostors/paper.pdf) | [`TwoAnswers.twentieth` and `TwoAnswers.tenth`](TwoAnswers.lean) bound the possible excess image widths at two small astrometric amplitudes. | The companion's light ratio is at most the square of the mass ratio. The orbit and the measured image widths require observational checks. |
+| [004, Theorem 1](../preprints/6993-spin/paper.pdf) | [`Spin.transfer`](Spin.lean) bounds correlation when a prediction changes direction. | The pole and rate envelope, singular values and numerical [cell tests](../preprints/6993-spin/code/cap.py) for the two-peak family. |
 
 ## Building
 
-Use [elan](https://github.com/leanprover/elan) with the pinned [Lean toolchain](lean-toolchain) and [Lake manifest](lake-manifest.json). From this directory, fetch the compiled dependencies for the imported modules, build all four targets and inspect the axioms.
+Use [elan](https://github.com/leanprover/elan) with the pinned [Lean toolchain](lean-toolchain) and [Lake manifest](lake-manifest.json). From this directory, fetch the compiled dependencies for the imported modules, build the default targets and inspect the axioms.
 
 ```sh
 lake exe cache get $(sed -n 's/^import \(Mathlib.*\)/\1/p' *.lean | sort -u)

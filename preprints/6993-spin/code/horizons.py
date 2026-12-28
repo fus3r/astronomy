@@ -3,9 +3,9 @@ import io
 import numpy as np
 import requests
 
-def fetch(target, step, path):
+def fetch(target, step, path, start="1989-12-01", stop="2026-01-08"):
     options = dict(COMMAND=target, CENTER="500@10", EPHEM_TYPE="VECTORS",
-                   START_TIME="1989-12-01", STOP_TIME="2026-01-08", STEP_SIZE=f"{step} d",
+                   START_TIME=start, STOP_TIME=stop, STEP_SIZE=f"{step} d",
                    VEC_TABLE="2", OUT_UNITS="AU-D", REF_PLANE="FRAME", REF_SYSTEM="ICRF",
                    VEC_CORR="NONE", CSV_FORMAT="YES", OBJ_DATA="NO")
     params = {k: f"'{v}'" for k,v in options.items()}
@@ -23,3 +23,5 @@ def fetch(target, step, path):
 if __name__ == "__main__":
     fetch("6993;", 3, "long-6993.csv.gz")
     fetch("399", 2, "long-earth.csv.gz")
+    fetch("6993;", 3, "future-6993.csv.gz", "2026-12-01", "2032-12-01")
+    fetch("399", 2, "future-earth.csv.gz", "2026-12-01", "2032-12-01")

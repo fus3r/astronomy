@@ -24,3 +24,9 @@ papers:
       - number: 1
         source: TwoAnswers.lean
         declarations: [TwoAnswers.twentieth, TwoAnswers.tenth]
+  - paper: ../preprints/6993-spin/paper.pdf
+    family: "004"
+    theorems:
+      - number: 1
+        source: Spin.lean
+        declarations: [Spin.transfer]

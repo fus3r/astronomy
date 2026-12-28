@@ -1,5 +1,9 @@
 # Release history
 
+## [v2](https://github.com/fus3r/astronomy/tree/v2) · 28 December 2026
+
+[Preprint 004](preprints/6993-spin/paper.pdf) reports a spin-sense test for asteroid 6993. The [public predictions and rule](https://github.com/fus3r/astronomy/tree/217184473745015877dfa2f1fac785b66fdacbc7/preprints/6993-spin) preceded scoring the archival pairs. The frequency search, tilt bound and triple test followed. Earlier local TESS and WISE results had already been seen. The [future brightness changes](preprints/6993-spin/data/forecast.csv) include a test on 21 December 2027.
+
 ## [v1.2.1](https://github.com/fus3r/astronomy/tree/v1.2.1) · 28 December 2026
 
 The [13-visit comparison](preprints/331p/hst2024/README.md#did-the-earlier-visits-show-a-signal) applies the 2024 detector method to all earlier exposures. It marks the visits used in fitting each track. The observations close to the nucleus in February 2016 and the five exposures in June 2018 give positive scores for F6. This retrospective calculation leaves both the original test decision and the v1.2 manuscripts unchanged.

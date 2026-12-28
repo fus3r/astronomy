@@ -1,3 +1,4 @@
+import Spin
 import TwoAnswers
 import DoubleOccultation
 import ScanLong
@@ -10,3 +11,4 @@ import ScanCross
 #print axioms DoubleOccultation.escape
 #print axioms ScanBound.Data.Long.observed
 #print axioms ScanBound.Data.Cross.observed
+#print axioms Spin.transfer

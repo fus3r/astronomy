@@ -1,0 +1,4 @@
+id,num,name,model_name,model_id,t0,Wp,period,period_flag,period_type,method,shortbib,bibref,RA0,DEC0,err_RA0,err_DEC0,long,lat,err_long,err_lat,err_Wp,err_period
+256740,6993,1995 BJ4,Carry+2024,152844,2451545,,,,Sidereal,A-M,Carry+2024,2024A&A...687A..38C,101.546,-67.93,13.204,1.983,202.318,-85.337,13.204,1.983,,
+256741,6993,1995 BJ4,Carry+2024,152844,2451545,,,,Sidereal,A-M,Carry+2024,2024A&A...687A..38C,281.546,67.93,13.204,1.983,22.318,85.337,13.204,1.983,,
+256742,6993,1995 BJ4,Ďurech+2022a,152797,2451545,2217.1,3.89698,,synodic,LCI,Ďurech+2022a,2022FrASS...909771D,,,,,,,,,0.0341357,6e-05

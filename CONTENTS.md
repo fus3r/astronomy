@@ -1,6 +1,6 @@
 # Astronomy manuscript collection
 
-**Three preprints and two supplements in three result families** · [Overview PDF](overview.pdf) · [Verification](README.md#checking-a-result) · [Release history](history.md)
+**Four preprints and two supplements** · [Overview PDF](overview.pdf) · [Verification](README.md#checking-a-result) · [Release history](history.md)
 
 ## 001. Fragment dynamics
 
@@ -43,3 +43,11 @@ A near-equal pair of stars can mimic a small planetary wobble. We test whether t
 An early image score ordered 111 of 112 double-lined versus single-lined comparisons correctly among 22 reserved cool stars. The later decision rules used the revealed labels. Excluding a near-equal pair does not establish a planet.
 
 [Guide and citation](preprints/impostors/) · [TeX](preprints/impostors/paper.tex) · [Analysis](preprints/impostors/replay.py) · [Public catalog](preprints/impostors/data/catalog.csv) · [Keck comparison](preprints/impostors/data/keck.csv) · [Width bounds](lean/TwoAnswers.lean)
+
+## 004. Asteroid rotation
+
+### [Evidence for retrograde rotation of active asteroid (6993) 1995 BJ4](preprints/6993-spin/paper.pdf)
+
+Two optical solutions predict 2,600 changes of magnitude at other stations. The retrograde fit has a lower mean error both before 2009 and from 2009 through 2025. A separate period search using those changes alone recovers a similar phase history. The resulting two-peak model explains 31.1% of the weighted TESS variation in the three comparison sectors, versus 12.2% for the prograde model. The paper bounds the score of a restricted family of near-polar prograde solutions between sampled periods.
+
+[Guide and citation](preprints/6993-spin/) · [TeX](preprints/6993-spin/paper.tex) · [Test before scoring](https://github.com/fus3r/astronomy/tree/217184473745015877dfa2f1fac785b66fdacbc7/preprints/6993-spin) · [Scores](preprints/6993-spin/data/era.csv) · [Code](preprints/6993-spin/replay.py) · [Proof](lean/Spin.lean)
