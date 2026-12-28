@@ -1,3 +1,4 @@
+import Astronomy.BJ4
 import Recurrence
 import Sector
 import Foreground
@@ -32,3 +33,9 @@ import ScanCross
 #print axioms Recurrence.mixture
 #print axioms Recurrence.separation
 #print axioms Recurrence.leakage
+#print axioms Astronomy.BJ4.individualRadii
+#print axioms Astronomy.BJ4.impulseSign
+#print axioms Astronomy.BJ4.accelerationSign
+#print axioms Astronomy.BJ4.impulseFamily
+#print axioms Astronomy.BJ4.accelerationFamily
+#print axioms Astronomy.BJ4.retainedTail

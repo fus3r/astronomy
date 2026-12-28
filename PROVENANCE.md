@@ -14,6 +14,7 @@ Riad Darwish used his AI harness, which includes the Astra, Sol, Opus and Fable 
 | [004 · 6993 rotation](preprints/6993-spin/) | [Relative changes](preprints/6993-spin/data/changes.csv), survey photometry and TESS and WISE fluxes. The [image replay](preprints/6993-spin/replay.py) can re-extract both spacecraft data sets. | Heterogeneous reporting, the original ephemerides, absolute calibration, scattering, spin stability and incomplete coverage of shapes. |
 | [005 · 6993 dust](preprints/6993-arm/) | [Detector coadds](preprints/6993-arm/data/measurement.npz), individual sky maps and optical responses. [Image replay](preprints/6993-arm/detector.py) starts at calibrated exposures. | Ephemerides, the two-body approximation, stellar and dust response models, selection of filters and the unknown sky. |
 | [006 · 6993 recurrence](preprints/6993-return/) | ZTF strip projections, synthetic tails and [response matrices](preprints/6993-return/data/). The [image replay](preprints/6993-return/replay.py) also starts from 354 archived cutouts. | Choice of the 2026 reference model, motion, the earlier brightness index, clipping, color and dependence of errors across images. |
+| [007 · 6993 outer tail](preprints/6993-path/) | [Fixed predictions](preprints/6993-path/data/pathsztf.csv), projected light and daily scores. The [image replay](preprints/6993-path/replay.py) starts from 195 cutouts. | Choice of the training observations, core calibration and fitted parameters. The independent [trajectory check](preprints/6993-path/orbits.py) tests positions within those assumptions. |
 
 The [quick check](check.py) verifies the [data hashes](inputs.sha256) and selected table calculations. The [Lean library](lean/) verifies mathematical implications for the hypotheses stated in its declarations. None of these checks certifies novelty.
 
@@ -65,6 +66,12 @@ The [ZTF Image Service](https://doi.org/10.26131/IRSA539) at NASA/IPAC IRSA supp
 We acknowledge the [Zwicky Transient Facility](https://www.ztf.caltech.edu/), Palomar Observatory and the processing team at IPAC. ZTF is supported by the U.S. National Science Foundation and its partner institutions. IRSA is operated by the California Institute of Technology under contract with NASA. The imaging survey and data system are described by [Bellm et al.](https://doi.org/10.1088/1538-3873/aaecbe) and [Masci et al.](https://doi.org/10.1088/1538-3873/aae8ac).
 
 The [initial plan and checksums](preprints/6993-return/data/plans/) refer to the local analysis. The initial comparison was known before the [public extension](https://github.com/fus3r/astronomy/blob/f8c5dd4a871420c136bcb77d7be8660071067ccf/preprints/6993-return/PLAN.md). The free-node and daily tests came later. [Clark et al.](https://arxiv.org/abs/2610.31910) reported the discovery and earlier visual nondetection.
+
+### Outer dust path of (6993) 1995 BJ4
+
+The [cutouts](preprints/6993-path/data/ztfinputs.csv) are from the same ZTF archive credited above. The field catalogs use Gaia and Pan-STARRS measurements. The earlier training work used observations located through the [Comet-Asteroid Telescopic Catalog Hub](https://catch.astro.umd.edu/about), operated by the Small Bodies Node of NASA’s Planetary Data System at the University of Maryland. The [dynamical comparison](preprints/6993-path/orbits.py) uses the JPL Horizons state vectors in preprint 004. The measurement uses code and core photometry shared with 006. Some sky errors and exposures are common to these tests.
+
+The [local forecasts and hashes](preprints/6993-path/data/plans/) precede the outer measurement in the working record. The original filenames in those text files refer to that archive. The [daily scores](preprints/6993-path/data/direction.csv.gz) and [exact integer inputs](lean/Astronomy/Scores.lean) are the starting point for the deletion and resampling proofs. The later mixture checks start from the stored projections and inner products.
 
 ## Plans and timestamps
 

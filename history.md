@@ -1,5 +1,9 @@
 # Release history
 
+## [v5](https://github.com/fus3r/astronomy/tree/v5) · 28 December 2026
+
+[Preprint 007](preprints/6993-path/paper.pdf) tests trajectories for the distant dust of (6993). It includes limits on date deletions, a [test of arbitrary mixtures of two paths](preprints/6993-path/data/mixtures.csv), [direct integrations](preprints/6993-path/orbits.py) and a [geocentric forecast](preprints/6993-path/data/forecast.csv). The original path test had a local plan. The deletion, mixture and adjacent-sky checks followed inspection. These observations cannot establish the date of the release.
+
 ## [v4](https://github.com/fus3r/astronomy/tree/v4) · 28 December 2026
 
 [Preprint 006](preprints/6993-return/paper.pdf) asks whether viewing geometry could have hidden a comparable 2020–21 tail. The [public record](https://github.com/fus3r/astronomy/blob/f8c5dd4a871420c136bcb77d7be8660071067ccf/preprints/6993-return/PLAN.md) fixed the on-track injections and 270 models after the earlier search. The subsequent tests let grain brightness vary freely. The five-date weights failed when we admitted daily releases. The new contrast includes an explicit allowance for the modeled earlier brightness.

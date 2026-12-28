@@ -60,3 +60,12 @@ papers:
       - number: 1
         source: Recurrence.lean
         declarations: [Recurrence.mixture, Recurrence.separation, Recurrence.leakage]
+  - paper: ../preprints/6993-path/paper.pdf
+    family: "007"
+    theorems:
+      - number: 1
+        source: Astronomy/BJ4.lean
+        declarations: [Astronomy.BJ4.individualRadii, Astronomy.BJ4.impulseSign, Astronomy.BJ4.accelerationSign, Astronomy.BJ4.impulseFamily, Astronomy.BJ4.accelerationFamily]
+      - number: 2
+        source: Astronomy/BJ4.lean
+        declarations: [Astronomy.BJ4.retainedTail]

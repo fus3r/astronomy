@@ -1,6 +1,6 @@
 # Astronomy manuscript collection
 
-**Six preprints and two supplements** · [Overview PDF](overview.pdf) · [Verification](README.md#checking-a-result) · [Release history](history.md)
+**Seven preprints and two supplements** · [Overview PDF](overview.pdf) · [Verification](README.md#checking-a-result) · [Release history](history.md)
 
 ## 001. Fragment dynamics
 
@@ -67,3 +67,11 @@ A comparison at equal projected elliptical radii constrains even hollow shells o
 With the predicted reversal in direction taken into account, the earlier ZTF images should have revealed a similar resolved tail. We recover artificial tails added to the earlier images. In the shared range of orbital phase the observed r-band ratio falls below the prediction of any nonnegative mixture of 270 specified repeat models. The more flexible test measures how much the result depends on the earlier brightness. Weaker episodes, other geometries and compact activity remain possible.
 
 [Guide and citation](preprints/6993-return/) · [TeX](preprints/6993-return/paper.tex) · [Plan before extension](https://github.com/fus3r/astronomy/blob/f8c5dd4a871420c136bcb77d7be8660071067ccf/preprints/6993-return/PLAN.md) · [Recovery](preprints/6993-return/data/recovery.csv) · [Code](preprints/6993-return/replay.py) · [Proof](lean/Recurrence.lean)
+
+## 007. The shape of the outer tail
+
+### [How stable is the predicted dust path of (6993) 1995 BJ4?](preprints/6993-path/paper.pdf)
+
+A model in which smaller grains escape earlier follows the bend across 51 observing dates. A fast launch on a single date fits nearly as well. Against an earlier impulse model, all 56 signed comparisons survive the removal of any seven dates. Against a specified acceleration two deletions can reverse one sky control. A mixture test gives the two original paths an independent share of the light in each of 964 segments. It still leaves a residual that largely disappears when we allow a fast launch. The fixed models predict offsets of opposite sign on 2 February 2027.
+
+[Guide and citation](preprints/6993-path/) · [TeX](preprints/6993-path/paper.tex) · [Image](preprints/6993-path/paths.pdf) · [Mixtures](preprints/6993-path/cone.py) · [Replay](preprints/6993-path/replay.py) · [Proof](lean/Astronomy/BJ4.lean) · [Predictions](preprints/6993-path/data/forecast.csv)

@@ -190,8 +190,38 @@ def recurrence(data):
     print(f"006  Return  r ratio {observed:.4f}, 270 repeat models at least {minimum:.4f}, 41 omissions")
 
 
+def outer_tail(data):
+    import gzip
+    from decimal import Decimal
+    with gzip.open(data / "direction.csv.gz", "rt", encoding="utf-8") as f:
+        daily = list(csv.DictReader(f))
+    for label, nominal, family in (("kick", 23, 7), ("square", 11, 1)):
+        sample = [r for r in daily if r["comparator"] == label]
+        base = {r["night"]: Decimal(r["D"]) for r in sample if r["case"] == "base"}
+        margins = {}
+        for r in sample:
+            value = Decimal(r["D"])
+            if r["case"] in {"sky", "injected"}:
+                value = base[r["night"]] - value
+            margins.setdefault((r["case"], int(r["off"])), []).append(value)
+        def radius(values):
+            remaining = sum(values)
+            for i, x in enumerate(sorted(values, reverse=True)):
+                remaining -= x
+                if remaining <= 0:
+                    return i
+        check(len(base) == 51 and len(margins) == 56 and radius(base.values()) == nominal
+              and min(map(radius, margins.values())) == family, "Changed path comparison")
+    pred = [r for r in rows(data / "forecast.csv")
+            if r["day"] == "2027-02-02" and float(r["beta_L"]) == .065]
+    check(len(pred) == 1 and round(float(pred[0]["F_minus_L"]), 2) == -1.13,
+          "Changed path forecast")
+    print("007  Path    51 dates, 112 signed comparisons, joint deletion limits 7 and 1")
+
+
 if __name__ == "__main__":
     inputs()
     for topic, test in (("331p", gibbs), ("wc510", wc510), ("impostors", gaia), ("6993-spin", spin),
-                        ("6993-arm", arm), ("6993-return", recurrence)):
+                        ("6993-arm", arm), ("6993-return", recurrence),
+                        ("6993-path", outer_tail)):
         test(ROOT / "preprints" / topic / "data")

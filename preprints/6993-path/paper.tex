@@ -1,0 +1,285 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,breaklinks=true]{hyperref}
+\hypersetup{pdftitle={How stable is the predicted dust path of (6993) 1995 BJ4?},pdfauthor={Riad Darwish}}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovecaptionskip}{6pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\colorlet{ink}{black}\colorlet{slate}{black}\colorlet{guide}{black!14}\colorlet{sea}{MidnightBlue}\colorlet{rust}{BrickRed}
+\input{figures.tex}
+\title{\vspace{-9mm}How stable is the predicted dust path\\ of (6993) 1995 BJ$_4$?}
+\author{Riad Darwish\thanks{Preprint, version 1. This work has not been peer reviewed.}}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Does the bend in the faint tail of asteroid (6993) record when different grains escaped? A model with a size-dependent release date predicts the outer light on 51 observing dates better than two earlier tracks. Even allowing an arbitrary mixture of those tracks in each of 964 segments leaves a positive residual along the predicted bend. The data do not distinguish a common release date with fast in-plane motion from a varying date. We give exact bounds in Lean on how many missing dates can change the original comparisons and report where a local sky check fails. The images constrain the path more strongly than the release history.
+\end{abstract}
+
+\section{Introduction}
+
+Clark et al.~\cite{clark} reported activity on this known asteroid. Here the question is whether measurements made closer to the asteroid and with other cameras predict the transverse position of its distant dust. The fits used inner profiles and outer measurements located through the \href{https://catch.astro.umd.edu/about}{Comet-Asteroid Telescopic Catalog Hub (CATCH)}. The test used previously unmeasured outer pixels in archival Zwicky Transient Facility (ZTF) exposures~\cite{masci}. Inner and outer regions sometimes share exposures. We recorded the comparison rules locally before measuring that outer light. This retrospective test has no external registration and may share sky and instrument errors with the fit. The tests of deletions, mixtures and local sky followed inspection.
+
+The training calculation combined 1,538 near profiles and 1,100 more distant segments on 90 dates. Write $b=\beta/0.006$, where $\beta$ is the ratio of radiation pressure to gravity, and $t$ in days from 30 April 2026, 00:00 TDB. Velocities are in m/s with the positive normal along the orbital angular momentum. The variable-date fit $L$ sets $t=2.418-2.824(b-1)$ and normal velocity $-0.01676\, b^{1.405}$. The original impulse $K$ uses $t=3.323$ and $-0.02033\, b^{1.131}$. The acceleration model $Q$ uses $t=0.274$ and a constant normal acceleration giving a velocity change of $-0.009501\, b^2$ per 100 days. $K$ and $Q$ were fitted before the distant CATCH measurements.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.91\linewidth]{paths.pdf}
+\caption{Top, star-masked detector light relative to the zero-velocity reference path. Smoothing widths are 0.113 million km and $0.85''$. The color scale clips the weighted signal in nominal noise units. Below, mean predictions using the same projected distance bins. The fast launch $F$ nearly follows $L$. The stack includes a wider range of $\beta$ than the path test and serves only for display.}
+\label{fig:map}
+\end{figure}
+
+A second fit $F$ uses $t=3.267$ and mean radial, transverse and normal velocities $(0.2662\,b^{2.2},-0.06657\,b^{2.2},-0.01493\,b^{1.466})$. At $b=10$, $L$ places escape about 23 days before 30 April. $F$ instead requires about 43 m/s of directed in-plane motion near 3 May. Its exponent 2.2 reached the fitting limit. These descriptions give very similar images (Fig.~\ref{fig:map}). The same position can correspond to different $\beta$ in different models. We select segments by the reference $K$ value throughout.
+
+\begin{figure}[!tb]
+\centering
+\begin{tikzpicture}[x=1.49mm,y=.88mm,font=\small]
+\foreach \x/\lab in {0/1 Aug,31/1 Sep,61/1 Oct,86/26 Oct}{
+  \draw[guide] (\x,-22)--(\x,23);
+  \node[anchor=north,text=slate] at (\x,-23) {\lab};
+}
+\foreach \y/\lab in {0/0,10/10,20/20,-16/0,-8/8}{
+  \draw[guide] (0,\y)--(86,\y);
+  \node[anchor=east,text=slate] at (-1,\y) {\lab};
+}
+\foreach \x/\d in \datesKick {\draw[sea,line width=1.95pt] (\x,0)--(\x,\d);}
+\foreach \x/\d in \datesSquare {\draw[rust,line width=1.95pt] (\x,-16)--(\x,{-16+\d});}
+\draw[slate,thin] (0,0)--(86,0) (0,-16)--(86,-16);
+\node[anchor=west,text=sea,fill=white,inner sep=2pt] at (1,18) {\textbf{Against the impulse} \ $L-K$};
+\node[anchor=west,text=rust,fill=white,inner sep=2pt] at (1,-7) {\textbf{Against acceleration} \ $L-Q$};
+\end{tikzpicture}
+\caption{Each bar gives one date's contribution to the paired score, on a common scale. Positive values favor $L$. Gaps include unobserved dates. The largest contributions against the impulse are concentrated in September and October 2026.}
+\label{fig:1}
+\end{figure}
+
+\begin{table}[!tb]
+\centering
+\caption{The archive orders the second contrast as $Q-L$. We reverse its sign throughout. The intervals use 8,000 resamples of whole dates with replacement. These scores have no calibrated conversion to a detection significance.}
+\label{tab:1}
+\medskip
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Fixed contrast & Sum $D$ & 95\% date interval & Positive dates & Lowest after one cut\\
+\midrule
+$L-K$ & 173.43 & $[106.26,246.17]$ & $41/51$ & 151.74\\
+$L-Q$ & 59.33 & $[24.54,96.30]$ & $33/51$ & 51.59\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All forecasts use the same camera footprints. The input archive contains 195 cutouts. The two principal comparisons retain 143 tiles from 116 exposures. The observed deflection is most informative where the competing centers diverge and the dust is still bright enough to measure. We test the position of the light and its radial extent separately.
+
+\clearpage
+\section{The path test and sharp omission counts}
+
+For each of 964 segments from 116 exposures on 51 dates we project the sky-subtracted native pixels onto each unit template. Let $s$ be this projection and $w$ the template norm before normalization. For competitor $C\in\{K,Q\}$, date $i$ contributes
+\[
+  d_i=\sum_{j\text{ on }i}\frac{w_{L,j}+w_{C,j}}2\,(s_{L,j}-s_{C,j}),\qquad D=\sum_i d_i .
+\]
+The primary sample spans August--October 2026. After stellar calibration we mask pixels above 4.8 in absolute background units and sources within the larger of $3.2''$ and 1.5 stellar full widths at half maximum (FWHM). A cross section must retain at least 60 pixels and 20\% of its nominal length. The sky fit spans $\pm117''$ around $K$. All curves use the same Gaussian width, combining half the stellar FWHM and the predicted spread around $K$ in quadrature. The nominal comparison keeps $0.012\le\beta<0.112$ and more than 30\% template coverage for both tracks. It removes a sky plane. Seven variations tighten or loosen the masks, fit a quadratic sky, shift the center by $\pm0.18$ arcsec or scale the width by $0.78$ or $1.40$.
+
+For each competitor we form 56 rows $x$. Eight hold the nominal and varied $d_i$ values. Another 24 hold $d_i-d_i^{\rm sky}$ for transverse translations by $\pm34,\pm38,\ldots,\pm78$ arcsec. The final 24 subtract translated scores after injecting $C$ at 40\% of template intensity into the masked data. A positive row sum satisfies the corresponding comparison. Masks and weights stay fixed within a row. A deletion removes the same date from the target and its translated control.
+
+Both contrasts met the planned criteria (Table~\ref{tab:1}). In secondary comparisons $Q$ beat $K$ by $113.81$ with a date interval of $[39.10,192.68]$. Against the original steady push model, $L$ gained $94.46$ $[47.09,150.38]$ and $Q$ gained $34.93$ $[-25.88,103.58]$. The following theorem treats the fixed signed conditions. The resampling intervals are separate.
+
+\begin{theorem}[Sharp omission counts]\label{thm:1}
+The nominal sum remains positive after any 23 deletions against $K$ and any 11 against $Q$. All 56 sums remain positive simultaneously through seven deletions against $K$ and one against $Q$. Each guarantee fails for at least one choice of one more date.
+\end{theorem}
+
+\begin{proof}
+For a row $x$ and nonnegative cap $t$, deleting at most $k$ terms leaves a sum of at least
+\[
+ B_k(t)=\sum_{i=1}^{51}\min(x_i,t)-kt.
+\]
+Indeed each deleted capped value costs at most $t$, and each retained term dominates its cap. Taking $t$ equal to the $(k+1)$st largest term when positive makes the bound tight by deleting the $k$ largest terms. The four critical rows give the following bounds and explicit reversals.
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Contrast & Critical row & $k$ & Minimum at $k$ & Sum after $k+1$\\
+\midrule
+$L-K$ & Nominal & 23 & $1.28014$ & $-0.50950$\\
+$L-Q$ & Nominal & 11 & $1.69769$ & $-1.22564$\\
+$L-K$ & Sky at $+70''$ & 7 & $8.88592$ & $-2.01521$\\
+$L-Q$ & Sky at $-70''$ & 1 & $3.29092$ & $-4.10713$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The remaining rows meet their respective family bound. The seven reduction variants have deletion limits from 17 to 31 for $K$ and 8 to 13 for $Q$. For the injected controls these ranges are 16 to 34 and 12 to 26, respectively. The file \texttt{radii.csv} gives every cap test's residual and one reversing date set per row. The Lean proof checks the cap inequality and the negative witnesses on integers obtained by multiplying the printed daily scores by $10^{20}$, exactly.
+\end{proof}
+
+\paragraph{The weakest comparison.} On the full sample $L-Q$ beats its $-70''$ blank by $12.54030$. Dropping 22 August and 3 October reverses this inequality. For the $+70''$ blank against $K$, one reversing set comprises 17, 23 and 24 September plus 3, 6, 8, 18 and 19 October. These are deliberately unfavorable deletions. The original measurements retain all dates.
+
+\section{The lower tail after any seven omissions}
+
+\begin{figure}[!tb]
+\centering
+\begin{tikzpicture}[x=.39mm,y=.86mm,font=\small]
+\foreach \x/\lab in {0/Impulse $K$,202/Acceleration $Q$}{
+ \begin{scope}[xshift=\x*.39mm]
+ \foreach \y in {0,10,20,30}{
+  \draw[guide] (-84,\y)--(84,\y);
+  \node[anchor=east,text=slate] at (-84,\y) {\y};
+ }
+ \foreach \t in {-78,-34,34,78}{
+  \node[anchor=north,text=slate] at (\t,-1) {$\t$};
+ }
+ \node[anchor=south,text=ink] at (0,35) {\textbf{\lab}};
+ \end{scope}
+}
+\foreach \x/\y in \injectedKick {\draw[rust,thick] (\x,\y) circle [radius=1.48pt];}
+\foreach \x/\y in \injectedSquare {\draw[rust,thick] ({\x+202},\y) circle [radius=1.48pt];}
+\foreach \x/\y in \skyKick {\fill[sea] (\x,\y) circle [radius=1.55pt];}
+\foreach \x/\y in \skySquare {\fill[sea] ({\x+202},\y) circle [radius=1.55pt];}
+\end{tikzpicture}
+\caption{The horizontal axis gives the shift in arcseconds. The vertical axis gives the largest number of arbitrary date deletions preserving a positive margin. Filled dots use blank sky. Open circles add a synthetic competitor. The untested center is empty.}
+\label{fig:2}
+\end{figure}
+
+\begin{theorem}[Finite resampling bound]\label{thm:2}
+Retain any $m\ge44$ of the 51 dates in the nominal impulse comparison. Among all $m^m$ ordered samples of size $m$ with replacement from these dates, fewer than one in $10\,000$ have a nonpositive sum.
+\end{theorem}
+
+\begin{proof}
+For a signed daily score $d$ put $a=\lfloor4d\rfloor$ and define
+\[
+ u=\max(90-a,0),\qquad v=\max(90+a,0),\qquad
+ w(d)=13^u12^v,\qquad A=156^{90}.
+\]
+For $|a|\le90$ this gives $w(d)/A=(12/13)^a$. Thus smaller scores acquire larger weights, while the integer powers permit exact arithmetic. The truncations keep the exponents nonnegative even beyond the measured range.
+ For a sample with sum at most zero, $\sum a\le0$, hence $\sum u\ge90m$ and $\sum(u+v)\ge180m$. Since $13\ge12$, the product of its weights is at least $A^m$. For a retained set $T$, the total product weight over all ordered samples is $\bigl(\sum_{i\in T}w(d_i)\bigr)^m$ by distributivity.
+
+Let $M$ be the sum of weights over all 51 dates. Direct integer comparison gives $100M\le81\cdot44 A$ (the ratio $M/(44A)$ is about $0.809533$). All weights are positive. If $N$ counts nonpositive samples, the preceding inequalities give
+\[
+  \frac{N}{m^m}\le
+  \left(\frac{\sum_{i\in T}w(d_i)}{mA}\right)^m
+  \le \left(\frac{M}{44 A}\right)^m
+  \le (81/100)^{44} < 10^{-4} .\qedhere
+\]
+\end{proof}
+
+\paragraph{Interpretation.} The bound concerns the empirical distribution of the recorded date scores. It is conditional on the observations, template pair and data reduction. It supplies neither a false-alarm probability under empty sky nor a guarantee for future images. Dependence across nights and biases common to all images can persist. The omission and counting arguments were developed after inspecting the original results.
+
+\paragraph{Formal verification.} See \texttt{BJ4.lean} in the \texttt{lean/Astronomy} directory for the data-specific claims. Two supporting files prove the general deletion bound and weighted counting identity. The kernel checks the integer comparisons without enumerating the $m^m$ samples.
+
+\section{Extent of the light}
+
+The trajectory comparison uses a different selection from the brightness measurement. For the latter we allow $0.012\le\beta<0.19$. We pool segments whose lower boundary lies between two and four million km in projection along the negative velocity on the sky, using the geometry of each exposure. A segment can extend beyond a nominal boundary. The primary score and fitted amplitude for $L$ are
+\[
+ S=\frac{\sum_j w_js_j}{\sqrt{\sum_j w_j^2}},\qquad
+ \widehat A=\frac{\sum_j w_js_j}{\sum_j w_j^2}.
+\]
+The modeled light per unit natural logarithm of angular distance is $0.22\min(b,16)^{0.27}$ times the core aperture light. The amplitude measures a multiple of that template.
+
+\begin{table}[!tb]
+\centering
+\caption{The intervals resample dates 5,000 times. All listed estimates remain positive after any single omission. The 24 blank positions for each method overlap. The original requirement was a positive lower endpoint, a positive estimate after each omission and a score above every blank.}
+\label{tab:2}
+\medskip
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Million km & Sky & Dates & $\widehat A$ and 95\% interval & $S$ & Highest blank\\
+\midrule
+2--4 & Plane & 48 & $0.430\ [0.283,0.592]$ & 8.46 & 2.959\\
+     & Flanks & 48 & $0.290\ [0.194,0.384]$ & 4.42 & 1.275\\
+\addlinespace
+2--3 & Plane & 48 & $0.425\ [0.261,0.600]$ & 7.01 & 3.098\\
+     & Flanks & 48 & $0.311\ [0.174,0.433]$ & 3.98 & 1.644\\
+\addlinespace
+3--4 & Plane & 40 & $0.443\ [0.124,0.779]$ & 4.74 & 1.871\\
+     & Flanks & 40 & $0.239\ [0.003,0.462]$ & $\mathbf{1.98}$ & $\mathbf{2.090}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{A local sky check.} After inspection, we also measured short sections within 1.5 predicted profile widths of the center and subtracted the mean of two flanking strips at 3--6 widths. The estimate weights the measured difference by the predicted difference and the pixel counts. For this method the 24 shifts range from $\pm12''$ to $\pm78''$ in $6''$ steps. The pooled signal persists. At 3--4 million km one shifted blank scores higher, and narrowing the central strip to 1.1 widths gives $0.063$ with interval $[-0.164,0.281]$.
+
+\section{Can two simpler paths supply the light?}
+
+A mixture can fit where neither of its components wins alone. We therefore ask a stronger question after inspection. Can the two paths $T$ and $Q$ account for the component of light that follows $L$ if their intensities change independently in every segment? We try $T=K$, a refit $K'$ to the same training set as $L$, and $F$. The refit uses $t=-3.865$ and normal velocity $-0.01016\,b^{1.706}$. Its paired difference $K'-L$ is $-17.74$ with interval $[-49.89,8.84]$. The difference $F-L$ is $+2.79$ with interval $[-9.90,15.89]$.
+
+Write $\ell_j,u_j,q_j$ for the three unit templates after fitting the sky in segment $j$. For each segment, project $\ell_j$ onto the nonnegative span of $u_j,q_j$. Increase both coefficients slightly and round upward on a $10^{-10}$ grid. For the residual $e_j=\ell_j-x_ju_j-y_jq_j$ we verify
+\[
+  \langle e_j,u_j\rangle\le0,\qquad \langle e_j,q_j\rangle\le0.
+\]
+Indeed, if $a=\ell_j\cdot u_j$, $b'=\ell_j\cdot q_j$ and $h=u_j\cdot q_j$, the two checks are $a\le x_j+h y_j$ and $b'\le h x_j+y_j$. Hence for any nonnegative $c_j,d_j$, the score of $c_ju_j+d_jq_j$ along $e_j$ is nonpositive. For measured data $z_j$ define
+\[
+ R = \frac{\sum_j w_{L,j}\langle e_j,z_j\rangle}
+               {\sqrt{\sum_j w_{L,j}^2\lVert e_j\rVert^2}} .
+\]
+When positive, $R$ bounds from below the Euclidean norm of the concatenated residuals of any such mixture by Cauchy--Schwarz. This is a bound on a projection in the recorded coordinates. Repeated or correlated errors can accumulate in it.
+
+\begin{table}[!htb]
+\centering
+\caption{Exploratory residual scores. The intervals use 8,000 date resamples. The omission column covers all single-date deletions. The final two columns give maxima over 24 translated skies and the same skies with either component injected separately at 40\% intensity with Moffat wings.}
+\label{tab:mix}
+\small\medskip
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Mixture & $R$ & 95\% interval & Omission & Sky & Injected\\
+\midrule
+$K+Q$  & 5.774 & $[3.51,8.14]$  & $[5.22,6.06]$ & 2.095 & 2.364\\
+$K'+Q$ & 2.936 & $[0.76,5.04]$  & $[2.49,3.25]$ & 2.324 & 2.459\\
+$F+Q$  & 1.103 & $[-0.82,3.13]$ & $[0.65,1.47]$ & 1.257 & 1.429\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The nominal projection inequalities, positive definiteness of all 2,892 three-template Gram matrices and respective lower bounds $5.77$, $2.93$ and $1.10$ are checked with rational arithmetic on the stored binary64 inputs. Changing the reduction seven ways gives $5.15$--$6.10$ for $K+Q$ but $0.36$--$1.85$ for $F+Q$. The latter fails to clear the translated sky maximum even in the nominal reduction. A more flexible velocity law can remove most of the discrepancy. Neither test establishes a particular escape date or excludes a physical class of forces. Template widths, background errors, unmodeled shifts and the choice of families matter. The controls overlap, and $R$ has no calibrated conversion to significance.
+
+\section{A test at a later viewing angle}
+
+We checked the trajectory interpolation by solving directly for the pressure ratio that places a grain at each nominal along-track coordinate. Write $\mathbf r$ for the heliocentric parent position and $\mathbf d$ for the grain's displacement from it. We integrate
+\[
+  \ddot{\mathbf d}=(1-\beta)\mathbf g(\mathbf r+\mathbf d)-\mathbf g(\mathbf r)
+       +\mathbf a_Q,\qquad
+  \mathbf g(\mathbf r)=-GM_\odot\,\mathbf r/\lVert\mathbf r\rVert^3 ,
+\]
+where the extra acceleration vanishes except in $Q$. The initial displacement is zero and the relative velocity follows the specified model. We use a Hermite interpolation of the parent ephemeris, correct for differential light time and project onto the tangent plane. Across all 964 segment centers the largest absolute transverse difference from the stored predictions is $0.0190''$ for $F$ and below $0.0001''$ for each other track tested ($K,Q,K',L$). This checks the arithmetic within the assumed dynamics.
+
+\begin{table}[!htb]
+\centering
+\caption{Geocentric predictions at 00:00 TDB. The along-track axis points toward the $L$ prediction at $\beta=0.040$. Positive offsets increase position angle east of north. We choose $\beta_L=0.065$ and solve for $\beta_F$ at the same along-track coordinate $x$. Elongation is measured at the parent.}
+\small\medskip
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Date & Elongation & $x$ (arcmin) & $y_L$ (arcsec) & $y_F$ (arcsec) & $F-L$ (arcsec)\\
+\midrule
+29 Dec 2026 & $127.3^\circ$ & 43.62 & $-6.97$ & $-6.68$ & $+0.29$\\
+19 Jan 2027 & $107.1^\circ$ & 43.34 & $-2.50$ & $-2.91$ & $-0.42$\\
+2 Feb 2027 & $95.0^\circ$ & 46.08 & $+0.50$ & $-0.63$ & $-1.13$\\
+23 Feb 2027 & $78.5^\circ$ & 54.32 & $+3.64$ & $+1.53$ & $-2.11$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On 2 February the predicted centers fall on opposite sides of the reference axis. Later in February the separation grows while the solar elongation decreases. The offsets are small relative to the field size. Any comparison needs independent astrometry, adequate sky coverage and a detectable tail at the chosen distance. Neither visibility nor a telescope observation is assured. These forecasts use fixed parameters and omit uncertainty in the fits and departures from the assumed force law.
+
+\section*{Provenance and acknowledgements}
+
+\paragraph{AI assistance.} Riad Darwish used his AI research harness, which includes the Astra, Sol, Opus and Fable families, for analysis, code and manuscript preparation. This is a project-level credit.
+
+
+The \href{https://github.com/fus3r/astronomy/tree/v5/preprints/6993-path}{public data and code} include the local plans, forecast tables, image links and projections. Run \texttt{python3 check.py} in the paper directory to rebuild the daily scores and Lean inputs. The separate \texttt{replay.py} starts with 195 ZTF cutouts and the fixed forecasts. Its inputs include the core measurements and camera metadata. It tests the predictions without refitting the training data. The Lean results begin at the serialized daily scores.
+
+We thank the Zwicky Transient Facility, Palomar Observatory and the processing team at IPAC. Images are from the \href{https://doi.org/10.26131/IRSA539}{ZTF Image Service} at NASA/IPAC IRSA. The field calibration uses Gaia and Pan-STARRS measurements. The original prediction calculation used NASA/JPL Horizons.
+
+\begin{thebibliography}{9}
+\bibitem{clark}
+E.~M.~Clark et al., \emph{Discovery of Activity on Main-belt Asteroid 6993 (1995 BJ$_4$)}, \href{https://doi.org/10.3847/2041-8213/aeb92e}{ApJL (2026)}.
+\bibitem{masci}
+F.~J.~Masci et al., \emph{The Zwicky Transient Facility. Data Processing, Products, and Archive}, \href{https://doi.org/10.1088/1538-3873/aae8ac}{PASP 131, 018003}, 2019.
+\end{thebibliography}
+\end{document}

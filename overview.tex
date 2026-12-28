@@ -1,19 +1,19 @@
-\documentclass[11pt]{article}
-\usepackage[a4paper,margin=22mm]{geometry}
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=21mm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,booktabs}
 \usepackage[dvipsnames]{xcolor}
 \usepackage[colorlinks=true,urlcolor=MidnightBlue]{hyperref}
-\hypersetup{pdftitle={Astronomy. Overview of six preprints},pdfauthor={Riad Darwish}}
+\hypersetup{pdftitle={Astronomy. Overview of seven preprints},pdfauthor={Riad Darwish}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
-\newcommand{\paper}[2]{\href{https://github.com/fus3r/astronomy/blob/v4/preprints/#1/paper.pdf}{#2}}
-\newcommand{\repo}[2]{\href{https://github.com/fus3r/astronomy/tree/v4/#1}{#2}}
+\newcommand{\paper}[2]{\href{https://github.com/fus3r/astronomy/blob/v5/preprints/#1/paper.pdf}{#2}}
+\newcommand{\repo}[2]{\href{https://github.com/fus3r/astronomy/tree/v5/#1}{#2}}
 \begin{document}
 \begin{center}
   {\LARGE Astronomy}\\[6pt]
   {\large Riad Darwish}\\[3pt]
-  28 December 2026 \quad Version 4\\[7pt]
+  28 December 2026 \quad Version 5\\[7pt]
   \repo{CONTENTS.md}{Manuscript map}\quad
   \repo{preprints}{Data and calculations}\quad
   \repo{lean}{Formal proofs}
@@ -39,6 +39,9 @@ The arm exceeds the model bound for the tested optics and dynamics at zero extra
 
 \subsection*{006\quad \paper{6993-return}{Did the dust tail recur one orbit earlier?}}
 The earlier tail should have switched sides. The measured ratio of earlier to 2026 signal in the same band is 0.018. All mixtures of 270 planned repeat models predict at least 0.129. \repo{preprints/6993-return/figures/sky.pdf}{Artificial tails} are visible on the earlier images. A weaker episode remains possible.
+
+\subsection*{007\quad \paper{6993-path}{What bends the outer tail of asteroid (6993)?}}
+The \repo{preprints/6993-path/paths.pdf}{outer light} follows both a varying release date and a fast launch on a single date. The two paths predict offsets of opposite sign on \repo{preprints/6993-path/data/forecast.csv}{2 February 2027}. A separate check with local sky weakens the case for light in the outermost interval.
 
 \bigskip\hrule\medskip
 {\small These preprints await independent review. Riad Darwish used his AI research harness, which includes the Astra, Sol, Opus and Fable families. The repository records \repo{PROVENANCE.md}{data sources} and \repo{history.md}{revisions}.}
