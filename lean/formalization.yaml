@@ -1,0 +1,26 @@
+# Index for this collection. The working directory for all targets is lean/.
+toolchain: leanprover/lean4:v4.34.1
+manifest: lake-manifest.json
+audit: Axioms.lean
+papers:
+  - paper: ../preprints/wc510/paper.pdf
+    family: "002"
+    theorems:
+      - number: 1
+        source: DoubleOccultation.lean
+        declarations: [DoubleOccultation.interchange]
+      - number: 2
+        source: DoubleOccultation.lean
+        declarations: [DoubleOccultation.exact_exchange, DoubleOccultation.escape]
+      - number: 3
+        source: ScanLong.lean
+        declarations: [ScanBound.Data.Long.observed]
+      - number: 3
+        source: ScanCross.lean
+        declarations: [ScanBound.Data.Cross.observed]
+  - paper: ../preprints/impostors/paper.pdf
+    family: "003"
+    theorems:
+      - number: 1
+        source: TwoAnswers.lean
+        declarations: [TwoAnswers.twentieth, TwoAnswers.tenth]

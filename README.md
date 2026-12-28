@@ -1,0 +1,38 @@
+# Astronomy
+
+This repository collects astronomy preprints, measurements and Lean proofs by [Riad Darwish](https://github.com/fus3r). The first three studies ask what we can learn about objects that a telescope barely resolves.
+
+| Result | Main finding | Evidence |
+| --- | --- | --- |
+| 001 · [Asteroid 331P/Gibbs](preprints/331p/paper.pdf) | Six proposed tracks link three Hubble seasons. All four primary July predictions passed. Three matches are sensitive to omitting 2017. | [Tracks](preprints/331p/data/letters.csv) · [Position tests](preprints/331p/README.md) |
+| 002 · [The binary 2014 WC510](preprints/wc510/paper.pdf) | Two orbits fit five Hubble visits. They predict very different changes in direction between two further visits. | [Forecast](preprints/wc510/data/plans/binary-september.md.txt) · [Proof](lean/DoubleOccultation.lean) |
+| 003 · [Gaia planet candidates](preprints/impostors/paper.pdf) | Of 2,114 systems, 636 disfavor a near-equal stellar pair on the published orbit and 87 are candidates for such a pair. The other 1,391 remain open. | [Catalog](preprints/impostors/data/catalog.csv) · [Proof](lean/TwoAnswers.lean) |
+
+These are preprints for independent review. The proposed identifications, orbital interpretations and candidate classifications remain open to revision. Each manuscript credits the observing teams and describes the tests that failed. Questions of priority remain open.
+
+## Navigating the collection
+
+- Read the [overview](overview.pdf) for a one-page guide or the [manuscript map](CONTENTS.md) for abstracts and links.
+- Each directory in [`preprints/`](preprints/) contains a PDF, LaTeX source, a BibTeX citation, data, analysis code and instructions to repeat the calculation.
+- The [Lean library](lean/README.md) lists the mathematical results, assumptions and corresponding papers. Its [catalogue](lean/formalization.yaml) identifies the declarations.
+- See [data and credits](PROVENANCE.md) for the observation programs and the starting point of each replay. The [history](history.md) records releases and corrections.
+
+## How the results were produced
+
+I used my AI research harness, which includes the Astra, Sol, Opus and Fable families, to explore public archives, develop analyses, test predictions and prepare these manuscripts. The credit applies to the project as a whole. I have no reliable breakdown of individual results by family.
+
+The collection distinguishes predictions recorded before inspecting a measurement from checks chosen afterward. The original plans have local timestamps. A public version records what was released on that date. A successful replay demonstrates reproducibility from the supplied inputs. Independent observations are still needed to test the physical interpretations.
+
+## Checking a result
+
+With Python 3.10 or later, run the following from the repository root. It needs no third-party libraries or network access.
+
+```sh
+python3 check.py
+```
+
+This checks data hashes and recomputes selected results from the tables. The [331P](preprints/331p/), [WC510](preprints/wc510/) and [Gaia](preprints/impostors/) guides give the longer numerical replays. The [proof build](lean/README.md) runs separately.
+
+## Versions and citations
+
+Please cite the individual preprint and version you used. Corrections are made in new commits and recorded in the [history](history.md). Earlier releases remain available by tag. If you find an error or earlier work we missed, please [open an issue](https://github.com/fus3r/astronomy/issues) with the paper, version and relevant evidence.

@@ -1,0 +1,231 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,breaklinks=true]{hyperref}
+\hypersetup{pdftitle={Two orbits and two readings of the distant binary 2014 WC510},pdfauthor={Riad Darwish}}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovecaptionskip}{6pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newcommand{\WC}{2014~WC$_{510}$}
+\title{Two orbits and two readings of\\ the distant binary \WC}
+\author{Riad Darwish\thanks{Preprint, version 1. This work has not been peer reviewed.}}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+(523764) \WC\ is a pair of icy bodies beyond Neptune, discovered when it crossed a star in 2018. We measure the pair in five public Hubble visits. An orbit fitted to four visits predicted the fifth before we opened it. We expected 29.3 mas at $286.7^\circ$ and measured 35.2 mas at $282.1^\circ$, with an error near 5 mas. Two orbits fit every measurement. Their periods are 12.79 and 6.40 days and their masses about 7.7 and $5.9\times10^{18}$ kg. The shorter one requires the two bodies to have exchanged brightness between 2024 and 2025. The 2018 event has its own ambiguity. We prove that for equal, nonoverlapping silhouettes and equally bright stars, exchanging the separation of the bodies with the separation of the stars leaves every light curve unchanged. The exchanged reading fits the recorded light curves as well as the published one and suits both orbits. Under our response and motion assumptions the Gaia image widths disfavor the published 38 mas stellar pair. They lean toward the 17 mas pair of the exchanged one, but that signal missed the detection threshold we had set in advance. Two further Hubble visits scheduled for release in March 2027 can discriminate between these solutions if the brightness order is stable.
+\end{abstract}
+
+\section{Introduction}
+
+Leiva et al.~\cite{leiva} observed the occultation of 1 December 2018 with twelve stations of the RECON network. Three groups of dips led them to two bodies about 181 and 138 km across, $349\pm26$ km apart, crossing a star that is itself double. The two stars would be $38\pm1$ mas apart at position angle $73\pm1^\circ$. The authors noted that later Gaia releases might test this. Hubble imaged two sources in March 2024 (program 17524). Program 18005~\cite{hst} then set out to learn whether the system is a wide pair seen nearly edge-on or a triple.
+
+The images, the light curves and the question belong to those teams. This is an independent analysis of the public data. We propose two testable orbit families. The observing teams may have independent solutions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/visits.pdf}
+\caption{Hubble WFC3/UVIS F350LP, median of five or six exposures per visit, aligned on the fitted center of light. North is up and east is left. The last visit was kept closed until the forecast had been saved.}
+\label{fig:1}
+\end{figure}
+
+\section{Astrometry of five Hubble visits}
+
+We fit two copies of an empirical stellar image to the unresampled detector pixels. The stellar image comes from calibration stars observed in the same small aperture. It has separate terms for focus, color and elongation.
+
+\begin{table}[t]
+\centering
+\caption{Position of the fainter body relative to the brighter one. The fits adopt 1.5 mas per coordinate for the first four visits and 5 mas for the last. These are the final values, made with 55 calibration frames. The forecast used an earlier set of 42.}
+\label{tab:1}
+\medskip
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Date & East (mas) & North (mas) & Separation & Angle & Fainter by (mag)\\
+\midrule
+6 March 2024 & $+108.4$ & $+39.4$ & 115.4 & $70.0^\circ$ & 0.260\\
+4 November 2025 & $-111.1$ & $-38.5$ & 117.5 & $250.9^\circ$ & 0.230\\
+18 November 2025 & $-111.8$ & $-31.4$ & 116.1 & $254.3^\circ$ & 0.232\\
+24 December 2025 & $-91.2$ & $-40.9$ & 100.0 & $245.9^\circ$ & 0.236\\
+28 December 2025 & $\pm34.8$ & $\mp7.2$ & 35.6 & $101.7^\circ$ or $281.7^\circ$ & unresolved\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Checks on the method.} Proudfoot et al.~\cite{proudfoot} published six Hubble positions of other binaries in the same filter. We recover all six. The closest pair, 34 mas apart, comes back at 30.5 mas and $5^\circ$ away in angle. We also added artificial companions to seven calibration stars. At 35 mas the median position error is 3.6 mas, and 90\% of trials fall within 6.2 mas. With no companion added, the fit can still split a star by up to 23 mas, with a score of at most 32. The reserved visit scores 218.
+
+\paragraph{The forecast.} We fitted the first four visits, saved the prediction and its acceptance rules, and only then downloaded the fifth visit. The observing program's scheduling notes had already mentioned unresolved visits without saying which.
+
+\begin{table}[t]
+\centering
+\caption{All three rules were met. The prediction of the leading orbit was 29.3 mas at $286.7^\circ$. The two halves of the visit disagree on which end is brighter, so only the axis is used.}
+\label{tab:2}
+\medskip
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Fixed beforehand & Measured\\
+\midrule
+Length and axis & 15--45 mas within $20^\circ$ of $287^\circ$ & 35.2 mas at $282.1^\circ$\\
+Improvement over a single source & at least 25 & 213.5\\
+Agreement of the two halves & within 15 mas and $25^\circ$ & 1.3 mas and $5.1^\circ$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Two orbits}
+
+A single visit cannot say which of two similar bodies is which. We therefore fitted every assignment. Table~\ref{tab:3} lists the best orbit of each period when the Hubble positions and the 2018 light curves are fitted together.
+
+\begin{table}[t]
+\centering
+\caption{Medians and central 95\% ranges within each solution, for a uniform prior on eccentricity. The first two use the exchanged reading of the 2018 event described in Section~\ref{event} and the third the published one. The ranges do not include the choice between solutions. Density assumes two spheres with the sizes allowed by the light curves.}
+\label{tab:3}
+\medskip
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & 12.79 days & 6.40 days & 6.40 days, as published\\
+\midrule
+Semimajor axis (km) & $2520\,[2480,2561]$ & $1447\,[1380,1517]$ & $1416\,[1358,1477]$\\
+Eccentricity & $0.018\,[0.002,0.057]$ & $0.75\,[0.69,0.82]$ & $0.79\,[0.72,0.85]$\\
+Mass ($10^{18}$ kg) & $7.75\,[7.38,8.14]$ & $5.87\,[5.08,6.76]$ & $5.50\,[4.85,6.24]$\\
+Density (g\,cm$^{-3}$) & $1.6\,[1.0,2.6]$ & $0.9\,[0.6,1.6]$ & $1.2\,[0.7,2.2]$\\
+Closest approach (km) & $2472$ & $360$ & $302$\\
+Best loss & 0.27 & 0.43 & 3.8\\
+Brightness exchanged in 2024 & no & yes & yes\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/orbits.pdf}
+\caption{Left, separation in late 2025 for the two leading orbits, with the four visits of that season. Right, the forecast for the two closed visits of September 2026. Arrows run from the brighter to the fainter body. By 26 September the two orbits point in nearly opposite directions.}
+\label{fig:2}
+\end{figure}
+
+\paragraph{Which period?} The four resolved visits give the same brightness difference to within 0.03 mag. The 6.40-day orbit needs that difference to have had the opposite sign in March 2024, a swing of 0.49 mag. If the difference varies by no more than 0.10 mag, the 12.79-day orbit gets more than 99\% of the weight under each of the three eccentricity priors we tried. If any variation is allowed, the answer depends on the prior. The weight of the longer period is then 0.95, 0.45 or 0.02 for priors favoring round, uniform or highly eccentric orbits. We regard the longer period as the simpler explanation. It is not established.
+
+\paragraph{Shape.} The 6.40-day orbit brings the bodies within about 360 km. Flattened bodies would make such an orbit turn. Allowing a combined quadrupole of up to 2000 km$^2$ hardly changes the 12.79-day fit. It moves the 6.40-day solutions, and other orbits of that period then fit. Neither orbit needs a third body.
+
+\section{Two readings of the 2018 occultation}\label{event}
+
+At a fixed distance, the shadow of body $b$ in the light of star $s$ falls at $b-s$. Two bodies and two stars cast four shadows. Take the first shadow as origin, let $u$ be the separation of the bodies and $v$ the separation of the shadows cast by the two stars. The shadows sit at $0,\ u,\ v$ and $u+v$, which is symmetric in $u$ and $v$. Let $A$ and $B$ be the silhouettes, equal to one inside and zero outside, and let the first star give a fraction $p$ of the light. The blocked light at $x$ is
+\[
+ D_{u,v}(x)=p\max\{A(x),B(x-u)\}+(1-p)\max\{A(x-v),B(x-v-u)\}.
+\]
+
+\begin{theorem}[Exchange]\label{thm:1}
+Suppose $A=B$, $p=\tfrac12$, and that neither $u$ nor $v$ makes the two silhouettes overlap. Then $D_{u,v}=D_{v,u}$ everywhere. Every station on any path, with any exposure time, records identical light curves for the two readings.
+\end{theorem}
+
+\begin{proof}
+Without overlap each maximum is a sum, and
+$D_{u,v}(x)-D_{v,u}(x)=C(x-u)-C(x-v)$ with $C=pB-(1-p)A$. Equal silhouettes and equal stars give $C=0$.
+\end{proof}
+
+\begin{theorem}[Only then]\label{thm:2}
+Let the silhouettes be bounded and nonempty, let $u\ne v$, $p<1$, and suppose there is no overlap in either reading. If $D_{u,v}=D_{v,u}$ everywhere, then $p=\tfrac12$ and $A=B$. If the two fields differ by at most $\varepsilon$, then $|C(x)|\le m\varepsilon$, where $m$ is the number of steps of $u-v$ needed to leave both silhouettes from $x$.
+\end{theorem}
+
+\begin{proof}
+By the identity above, $C(x)$ and $C(x+u-v)$ differ by at most $\varepsilon$. Step by $u-v$ until both silhouettes are left behind, where $C=0$. With $\varepsilon=0$ this gives $pB=(1-p)A$ everywhere. At a point where $A=1$ this forces $B=1$ and $p=\tfrac12$, and then $A=B$.
+\end{proof}
+
+Both theorems are checked in Lean. Twelve stations sample only a few lines through the pattern, so unequal bodies and stars can still give nearly equal fits.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/occultation.pdf}
+\caption{Left, the four shadows in the published reading and after the exchange. The fourth, dashed, fell where no station was watching. Right, the support of the 2018 light curves for each way of assigning the three groups, relative to the best. Filled points are five sets of assumptions about shapes, noise and timing. Open circles use the published error bars rescaled by the scatter outside the event. M5 and M6 are the readings of Leiva et al., and P3 is the third possible placement of the unseen shadow.}
+\label{fig:3}
+\end{figure}
+
+\paragraph{What the light curves say.} We refitted all twelve stations, including those that saw nothing. Under five sets of assumptions, the exchanged reading T5 and the published reading M5 differ by a factor of 1.6 to 2.0 in support. That is no preference. Rescaling the noise by the scatter outside the event raises the factor to 10 in favor of T5. With any single station left out, neither is favored by more than a factor of 2.5. Leiva et al. compared ten models. This exchange is not among them.
+
+\paragraph{What the orbit says.} In the exchanged reading the two bodies were 38 mas, or about 840 km, apart on the sky at the event. Both leading orbits agree with that. The published reading needs a third orbit of 6.40 days, eccentricity near 0.79 and a fit worse by 3.5 in loss. It remains possible.
+
+\section{Gaia images of the occulted star}
+
+The two readings need different stars, 38 mas apart at $73^\circ$ or about 17 mas apart at $7^\circ$. Placing the unseen shadow in the third way needs 35 mas at $100^\circ$. Gaia DR4 publishes the image samples of this star from 54 usable passes. A close pair broadens the image when Gaia scans along the pair. Marquart~\cite{marquart} has used the same effect to measure known binaries.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/gaia.pdf}
+\caption{Left, excess image width of the occulted star against scan direction. The curves are predictions for the three possible stellar pairs with only a constant offset fitted. Right, the fitted cosine and sine terms for the star and for 218 comparison stars of similar brightness and color. Two comparison stars lie outside the frame. Diamonds are the three predictions.}
+\label{fig:4}
+\end{figure}
+
+\paragraph{The planned test failed.} We fixed the threshold on the comparison stars before opening the target. The amplitude had to exceed 99\% of them. It is 39.8 mas$^2$ along $4.1^\circ$, close to the 36 mas$^2$ along $7^\circ$ expected for the short pair. But 11 of 218 comparison stars have larger amplitudes, a rank of 5.5\%. This is not a detection of the short pair.
+
+\paragraph{Test of the wider stellar pairs.} Artificial wide pairs added to the comparison stars come back at the right place in at least 98\% of cases. The target lies on the opposite side of the diagram. The same data give a stronger statement that allows for motion.
+
+\begin{theorem}[Error needed to hide a wide pair]\label{thm:3}
+Take the 54 measured widths and scan directions. Let the stars be at least 35 mas apart at a position angle between $63.5^\circ$ and $82.0^\circ$, each with at least 20\% of the light. Allow any constant relative motion and relative parallax, a separate offset for each telescope, and a response factor between 0.90 and 1.15 that may differ in every pass. Then the errors of the 54 widths have a root mean square of at least 25 mas$^2$. The same holds for at least 30 mas between $87.2^\circ$ and $112.0^\circ$.
+\end{theorem}
+
+The proof is a list of 54 weights, checked in exact arithmetic and in Lean. The scatter about a simple fit is 16 mas$^2$. Two of 218 comparison stars show errors of the kind needed to hide the first pair, and one of 217 for the second. If the stars could also accelerate freely, the bound would weaken to 14 and 15 mas$^2$ and decide nothing. That freedom is not physical. At the star's parallax of 0.57 mas, a bound pair 38 mas apart accelerates by about 0.01 mas\,yr$^{-2}$, and an unbound one not at all. The wide pairs therefore need errors as rare as those of the two stars in 218.
+
+\paragraph{A second reduction.} We repeated the measurement with the response library of Marquart in place of the comparison stars, using rules saved beforehand. The axis is $2.6^\circ$ and the amplitude $78\pm32$ mas$^2$. It ranks 16th of 219, again short of the 1\% threshold. The two wide pairs predict at least $+115$ and $+97$ mas$^2$ along their own axes, even for a light ratio of one to four. We find $-60\pm30$ and $-75\pm29$. This uses the same pixels, so it checks the method and adds no new evidence.
+
+\paragraph{Four more fields.} The comparison stars gave a high rank to stars of any direction and width. After seeing the result we therefore asked how often a field star resembles the short pair in width, amplitude and direction at once. We measured 757 stars in four other fields with the same cuts. Two catalog entries in the western field share every pass and count once. Of the 757, 33 reach the amplitude of the occulted star, 4.4\%, much as in the first field. None lies as close to the prediction, and neither does any of the first 218. When the short pair is added artificially to the same stars, 29 to 31\% come as close. So the match is unusual among field stars. We chose this comparison after the fact, and it does not turn the failed test into a detection.
+
+\section{Predictions for September 2026}
+
+Hubble observed \WC\ again on 18 and 26 September 2026. The archive lists public release dates of 19 and 26 March 2027. Our forecasts use only observation times from public metadata for those two visits.
+
+\begin{table}[t]
+\centering
+\caption{Forecasts for the direction from the brighter to the fainter body. The change of direction needs the same body to stay brighter for one week. It does not depend on which was brighter in 2024.}
+\label{tab:4}
+\medskip
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Middle of visit (UTC) & 12.79 days & 6.40 days\\
+\midrule
+18 September 2026, 22:06 & 73.8 [70.3, 77.4] mas at $241.5^\circ$ & 77.5 [71.5, 83.1] mas at $242.4^\circ$\\
+26 September 2026, 00:47 & 97.0 [91.4, 101.8] mas at $66.7^\circ$ & 102.3 [99.9, 104.7] mas at $247.2^\circ$\\
+Change of direction & $175^\circ$ & $5^\circ$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A turn near $175^\circ$ would favor the longer period and a turn near $5^\circ$ would favor the shorter one. An unsigned axis is ambiguous modulo $180^\circ$. We require the sign of the dot product between directed separations to survive changes of point spread function, split visits and exposure omissions. If the brightness order cannot be followed, the test is inconclusive. A stable discrepant result would prompt a search for additional orbit families or components.
+
+\section{Limitations}
+
+The search over orbits is numerical and may have missed solutions. Other periods, near 7.1, 14.5 and 19 days, fit the Hubble positions alone almost as well. They are disfavored only once the 2018 event is included. The bodies are treated as circles or ellipses with sharp edges. The occulted star is treated as exactly two stars. The star coordinates in Table 8 of Leiva et al. fit the light curves only with the opposite sign of separation, as drawn in their Figure 6. The axis is unaffected. The Hubble positions, the light curves and the Gaia widths each carry calibration errors that we have estimated from comparison objects rather than from theory.
+
+\section*{Provenance and acknowledgements}
+
+The \href{https://archive.stsci.edu/}{Mikulski Archive for Space Telescopes} at the Space Telescope Science Institute (STScI) provided NASA/ESA Hubble Space Telescope observations. The Association of Universities for Research in Astronomy operates STScI under NASA contract NAS5--26555. We used programs 17524 and 18005 for the target, 17206 for comparison binaries and 14 calibration programs listed in \texttt{standards.csv}. The 2018 RECON light curves are the figure data of Leiva et al.~\cite{leiva}, under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. We used JPL Horizons ephemerides.
+
+This research uses data from the European Space Agency's \href{https://www.cosmos.esa.int/gaia}{Gaia} mission. The \href{https://www.cosmos.esa.int/web/gaia/dpac/consortium}{Gaia Data Processing and Analysis Consortium} (DPAC) processed these data with funding from national institutions, particularly those participating in the Gaia Multilateral Agreement. The \href{https://github.com/fus3r/astronomy/tree/v1/preprints/wc510}{data and code} include the tests, timings and forecasts. Lean checks conditional statements about the occultation and scan geometry.
+
+\paragraph{AI assistance.} Riad Darwish used his AI research harness, which includes the Astra, Sol, Opus and Fable families, for analysis, code and manuscript preparation. This is a project-level credit. Model contributions have not been attributed to individual results. The author is responsible for this preprint.
+
+\begin{thebibliography}{9}
+\bibitem{leiva}
+R.~Leiva et al., \emph{Stellar occultation by (523764) 2014 WC$_{510}$ reveals a close binary TNO}, Planet. Sci. J. \textbf{1} (2020), \href{https://doi.org/10.3847/PSJ/abb23d}{48}.
+
+\bibitem{hst}
+Hubble Space Telescope, \href{https://www.stsci.edu/hst-program-info/download/hst/pdf/18005/}{program 18005}, with the 2024 image from \href{https://www.stsci.edu/hst-program-info/program/?program=17524}{program 17524}.
+
+\bibitem{proudfoot}
+B.~Proudfoot et al., \href{https://arxiv.org/abs/2603.05394}{arXiv:2603.05394}, 2026, Table A1.
+
+\bibitem{marquart}
+T.~Marquart, \emph{It takes two to broaden: close pairs in Gaia DR4 epoch images}, \href{https://arxiv.org/abs/2612.32202}{arXiv:2612.32202}, 2026.
+\end{thebibliography}
+\end{document}

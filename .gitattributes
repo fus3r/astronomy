@@ -1,0 +1,13 @@
+# Use LF for source files.
+* text=auto eol=lf
+*.gz binary
+*.pdf binary
+*.png binary
+*.npz binary
+*.zip binary
+*.fits binary
+
+# Preserve archived data and source checksums across clones.
+preprints/*/data/** -text -whitespace
+# Keep the upstream MIT distribution byte-for-byte.
+preprints/impostors/code/impostors/** -text -whitespace

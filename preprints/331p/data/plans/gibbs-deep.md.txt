@@ -1,0 +1,19 @@
+# One date, one plane, and fragments too faint for any single date
+
+27 December 2026, 23:36 UTC. Written before any July 2018 strip was read. Nine of its 20 files had been downloaded. The nine visits from December 2015 to June 2018 have all been opened. The thresholds below were chosen while looking at those nine visits.
+
+**Plane.** I noticed that the fitted velocities of A, I–P–S, R and E–K have out-of-plane parts in one ratio to the radial parts. Their release dates also agree. With one date for all, 19 June 2011, the plane costs 6.0 in chi-square for 2 conditions. For the three fastest bodies the common date costs 0.0 for 2 conditions and the plane costs 2.3 for 1 ([gibfamily.py](gibbs/gibfamily.py)). The plane is tilted by 16.4 degrees to the orbit of 331P. Its normal points to ecliptic longitude 5.6 and latitude 73.0 degrees, or the opposite way.
+
+**Faint fragments.** With date and plane fixed, a fragment has two unknown velocity components. [gibdeep.py](gibbs/gibdeep.py) adds the signal of all nine visits along each such orbit, with the primary and the nine known tracks hidden. The images show 11 sources above 6, one of which is L and one O at the wrong date. When the images of 2015, 2017 and 2018 are moved against each other at random the mean is 0.45 (100 trials, at most 2). With the date and plane varied ([gibscan.py](gibbs/gibscan.py), [gibfine.py](gibbs/gibfine.py)) the hidden sources alone peak at 19 June 2011 and at the plane of the four bright bodies.
+
+A finer grid gives eleven new members above 6, N1 to N4 and N7 to N13, in [deep-members.csv](gibbs/deep-members.csv). About one of them may be false. The same search at other dates joins O to sources in 2015 and 2018 and joins H of 2015 to Q of 2017.
+
+## July 2018
+
+[gibgroup.py](gibbs/gibgroup.py) reads the signal at the exact predicted places of the eleven new members in idnt54 and idnt55, without searching around them, and adds it up. The reference is the same pattern moved as a whole to 3,000 random places on the same strips.
+
+* **Main test.** The group signal exceeds 99% of the moved patterns. I will then call the faint family confirmed as a group. If it does not, I will say so and call the members candidates.
+* **Letters.** O and H=Q are listed separately. Each is confirmed if its signal at the predicted place exceeds 2.33.
+* Single new members will not be called confirmed on their own. July is about 0.8 magnitudes shallower than December 2015.
+
+The tests of the [five](gibbs-links.md) and the [sixth](gibbs-links-6.md) stand unchanged.

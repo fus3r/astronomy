@@ -1,0 +1,23 @@
+# WC510 prediction for 28 December 2025
+
+27 December 2026 at 18:33 UTC. [Plan](binary-plan.md) · [First measurements](binary-four.md) · [Calibration check](binary-benchmark.md) · [Inputs](binary/ini4-main-visits.csv) · [Orbits](binary/ini4-main-forecast.csv) · [Sensitivity](binary/ini4-main-sensitivity.csv). I have the times of visit 05 and have read the observing program, including a note mentioning several non-detections without specifying visits. The files for visit 05 have yet to be retrieved. I have yet to inspect the detailed occultation geometry.
+
+## Primary forecast
+
+Track the brighter component as the same object. The secondary carried 0.789, 0.810, 0.809 and 0.806 times the primary flux in the four usable visits. I used a stellar response with independent terms for concentration, spectral class and elongation in detector axes. The 42 usable reference frames come from the first downloaded and pre-existing stellar files in the exact aperture. Keep this initial model even when more references arrive. The three broad-frame pairs confirm the order of magnitude of the separations but are in a different part of the detector. I used only the small-aperture frames in the primary orbit fit.
+
+* The leading single Kepler orbit has a 12.782 day period, 2,554 km relative semimajor axis, eccentricity 0.038, mass 8.08 × 10¹⁸ kg and inclination 98.38° to the reference sky plane. Four average positions constrain seven fitted parameters. The idealized residual norm is 0.64 mas. A circular solution also fits, as does a reflected orientation. The projection calculations include the different directions to the observer and light time.
+* For **visit 05** the leading solution predicts −28.1 mas east, +8.4 mas north, or 29.3 mas at 286.7° east of north. The circular solution predicts 32.2 mas at 283.2°. The other low-residual branch predicts 18.3 mas at 309.5°. The brightest and faintest images may be indistinguishable as individual peaks. The sign of an unresolved elongation can be ambiguous.
+* Count **both a length of 15 to 45 mas and a position angle within 20° of 287° modulo 180°** as agreement with the leading prediction. Separately require a robust loss improvement of at least 25 over the single-source fit, exceeding the largest of the eight initial single-star groups (19.16). Repeat with each three-image half. Require the two half estimates to be within 15 mas and 25° of each other, modulo an exchange. Retain the assessment even for a weak or failed measurement. A recovered separation over 75 mas would contradict the entire central prediction. Other periods near 13.6, 16.5 and 53 days and alternate brightness labelings need separate assessment.
+* Use the automatic center locator and joint grid search, all six small images, initial response `ini4`, solar spectral term, ratio 0.8, large search grid. Report results for all of the preset brightness ratios. A noisy or uncalibrated direction is inconclusive. The [34 mas control](binary/iffc08-ini4-groups.csv) yielded 30.3 mas at 273.1° for the fixed 0.8 ratio. It satisfies the earlier criterion. Additional stellar images, image simulations, wide images and alternate PSF reductions are robustness checks.
+
+## Sensitivity
+
+I perturbed each coordinate of each visit with independent 0.75, 1.5 and 3.0 mas Gaussian scatter. For each of 4,096 draws per scale, I refit from the same 14 local starts, retaining a broad illustrative 1.12–15.68 × 10¹⁸ kg mass range and pericenter above 170 km. The branches in the table are the best of these starts (0), the best at 12.5–13.0 days (1) and the best circular solution in that interval (2). The values measure sensitivity to this noise model. They are neither posterior probabilities nor a global exclusion of other orbits.
+
+At 1.5 mas per coordinate 87% of the best solutions stay in this period interval. At 3 mas this falls to 57%. In the interval, the central 95% of the 1.5 mas trials give lengths 14.4–50.8 mas and periods 12.748–12.816 days. These tests are conditional on labels. Permuting which object is brighter over the four visits greatly increases the number of aliases.
+
+## Earlier occultation
+
+At **12 UTC on 1 December 2018** the leading orbit gives −101 mas east, −36 mas north, about 2,300 km on the sky. The corresponding view of the orbit would be very nearly edge-on (91.2°). The seven-year extrapolation depends strongly on period and orientation. At 1.5 mas the calculated 2018 separation spans 7 to 136 mas in the central 95% of branch 1. The published account of a close pair already suggests tension with the point estimate. Compare the December 2018 observations at their actual times against all allowed orientations. A disagreement with the single best period cannot prove multiplicity.
+

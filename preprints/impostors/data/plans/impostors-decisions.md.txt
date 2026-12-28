@@ -1,0 +1,47 @@
+# Which Gaia planet candidates are pairs, and which are not
+
+27 December 2026, before any star of the [survey list](impostors/survey-list.csv) was scored from complete images. The [survey plan](impostors-survey.md) fixed the 2,114 stars. This file fixes how each one will be labelled, how the labels will be checked, and what will be reported. Local file, no external timestamp.
+
+## What has been seen
+
+The Keck labels of [C1–C24](impostors/cool-validation.csv) are open and were used to choose the limits below. The 77 Keck targets are therefore training data here. An earlier run scored 114 survey stars from the Uppsala mirror with the older strong rule. I know its totals by group and the four strong D stars. Those 114 are reported separately from the fresh stars. I have not scored, plotted or opened any other survey star. I have seen the catalogue columns, including the published dark-companion probability.
+
+## Two possible answers
+
+For all 2,114 stars I combined the published photocentre orbit with the mean dwarf mass and brightness relation. Every star has only two kinds of solution. The companion is dark, and the image does not broaden. Or the companion is a star nearly equal to the first, and the image broadens with a gain of at least 0.95 for 99% of the stars, before errors in the mass. The lowest value for any star is 0.62. No star has a normal faint stellar companion as a solution. A limit at 0.4 sits in the gap.
+
+This argument assumes that the orbit is real, that both stars are dwarfs, and that no third star contributes light.
+
+## Labels
+
+The code is [gedecide.py](impostors/gedecide.py). A star is covered when it has at least 12 groups of days and an effective weight of at least 4 groups. In this order:
+
+| Label | Rule |
+|---|---|
+| twin | covered, gain above 0.4, at least 3 standard errors from zero, positive after removing any one group of days, and gain − 3σ not above 1.5 |
+| other | the same, but gain − 3σ above 1.5, too large for the published orbit |
+| cleared | gain + 3σ below 0.4, and one of two safeguards |
+| cleared+ | the same with both safeguards |
+| suspect | not strong, but the images broaden from transit to transit by more than 0.6 of a twin's amount (lower 97.5% limit) where a twin would give at least 80 mas² |
+| undecided | the rest |
+
+Safeguard 1 asks whether errors in the published orbit could hide a pair. I draw 200 orbits from the published errors, make a pair follow each one, and require the fixed estimator to return at least 0.5 in 95% of them. Safeguard 2 ignores the phase and direction of the orbit. The broadening shared by the detectors of each transit must be under half of a twin's (upper 97.5% limit).
+
+Cleared means that a luminous twin is excluded. It does not confirm a planet. The orbit could be wrong, or the companion could be dark and heavier than the catalogue says if a third star dilutes the motion.
+
+## Checks
+
+1. **Known answers.** Among the fresh survey stars, those with a known planetary system in the catalogue should not be pairs, and those the catalogue marks SB2 should be. I expect at most two known systems labelled twin, at least half of the covered ones cleared, and no SB2 star cleared. Report the area under the ROC curve for the gain divided by the larger of its error and 0.1.
+2. **Scrambled orbits.** Give each star ten orbits with its own period, shape and scale but a random phase and direction. The rate of twin labels bounds the rate of chance alignments. It overstates it, because real pairs also broaden on wrong orbits.
+3. **Injected pairs.** Add a pair to each cleared star on five orbits drawn from the published errors. Report how often it would still be called cleared. This is the rate of false clearance, apart from errors in the catalogue that its uncertainties do not describe.
+4. **Random stars.** Score the 240 comparison stars with orbits taken from survey stars of similar brightness. The mirror files lack the processing flags.
+
+A named pair must also have a gain above 0.4 in both telescopes where both are measurable, and stay above 3σ in the extended regression. I will list any strong star that fails this as provisional.
+
+## What will be reported
+
+Counts for every label in each group, with fresh and previously seen stars apart. The fraction of pairs is computed in the wide subset, where a twin would broaden the images by at least 100 mas². That limit depends on the scale, the orbit and the scan times, so it does not favour either answer. Give the fraction labelled twin, and as an upper bound the fraction that is not cleared. Split it by the published dark probability, the strict and gold flags, and colour at BP−RP = 1.8.
+
+I expect the fraction of pairs to fall with the published dark probability, to be below one in ten in the gold sample, and to be higher for the red stars. The survey selects large, bright systems. Its fractions do not describe the whole catalogue.
+
+If a rule has to change after the scores are open, the change will be listed as such and both versions reported.

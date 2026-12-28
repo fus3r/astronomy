@@ -1,0 +1,11 @@
+# Release history
+
+## [v1](https://github.com/fus3r/astronomy/tree/v1) · 28 December 2026
+
+Initial public release of [three preprints](CONTENTS.md), their numerical analyses, the [overview](overview.pdf) and a [shared Lean library](lean/README.md).
+
+- **001 · 331P/Gibbs.** We release six proposed tracks, the July outcomes and the January and February 2027 predictions. Before release we repeated two controls. The 200 source shifts now use the same E/K error rule and reduced χ² limit as the real fits. The mean count changed from 0.16 to 0.18 and the maximum from three to four. Matching the velocity grids changed the mean number of peaks above 6 from 0.30 to 0.35 per shifted search. Neither change altered the proposed tracks. The season omissions were added after track selection.
+- **002 · 2014 WC510.** This version records the predictions for September 2026 observations before their scheduled public release, including the brightness-order ambiguity. Two Gaia tests of the shorter stellar separation missed the stated threshold.
+- **003 · Gaia.** The public catalog distinguishes 87 stronger pair candidates from 16 provisional flags. Both remain subject to follow-up. The manuscript states inclusive bounds matching the Lean declarations.
+
+Each directory contains a citation to this version. Future revisions will identify the affected claims and retain earlier versions.

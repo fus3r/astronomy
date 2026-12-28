@@ -1,0 +1,24 @@
+# Formal proofs
+
+[Manuscript map](../CONTENTS.md) · [Declaration catalogue](formalization.yaml) · [Axiom inspection](Axioms.lean)
+
+This library contains conditional results for two papers. The astrometry and classifications require separate numerical checks. The [331P](../preprints/331p/) paper is entirely empirical.
+
+| Paper | Formal result | What must be established separately |
+| --- | --- | --- |
+| [002, Theorem 1](../preprints/wc510/paper.pdf) | [`DoubleOccultation.interchange`](DoubleOccultation.lean) preserves the light curve when the projected separations are exchanged. | Equal stellar light, identical silhouettes, no overlap at the specified displacements and fixed geometry. |
+| [002, Theorem 2](../preprints/wc510/paper.pdf) | [`exact_exchange` and `escape`](DoubleOccultation.lean) characterize exact equality and bound deviations. | Opaque bounded silhouettes and the separation assumptions in the statements. Equality on the entire shadow plane is stronger than agreement on the recorded chords. |
+| [002, Theorem 3](../preprints/wc510/paper.pdf) | [`Long.observed`](ScanLong.lean) and [`Cross.observed`](ScanCross.lean) bound the error required to hide either wide stellar pair. | The 54 width estimates and scan directions, constant motion and the allowed instrument response. [ScanBound](ScanBound.lean) and [ScanRows](ScanRows.lean) provide the inequalities. |
+| [003, Theorem 1](../preprints/impostors/paper.pdf) | [`TwoAnswers.twentieth` and `TwoAnswers.tenth`](TwoAnswers.lean) bound the possible excess image widths at two small astrometric amplitudes. | The companion's light ratio is at most the square of the mass ratio. The orbit and the measured image widths require observational checks. |
+
+## Building
+
+Use [elan](https://github.com/leanprover/elan) with the pinned [Lean toolchain](lean-toolchain) and [Lake manifest](lake-manifest.json). From this directory, fetch the compiled dependencies for the imported modules, build all four targets and inspect the axioms.
+
+```sh
+lake exe cache get $(sed -n 's/^import \(Mathlib.*\)/\1/p' *.lean | sort -u)
+lake build
+lake env lean Axioms.lean
+```
+
+The named results use `propext`, `Classical.choice` and `Quot.sound`. The [WC510 replay](../preprints/wc510/replay.py) in `gaia` mode separately regenerates both numerical Lean inputs and compares the files byte for byte.

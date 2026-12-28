@@ -1,0 +1,24 @@
+# Which double star did WC510 pass?
+
+27 December 2026 19:00 UTC. I have seen Gaia DR3, the [RECON observations](recon-plan.md), our [Hubble orbit](binary-recovery.md), and the [documentation](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_image.html) for the new Gaia DR4 images. I have not retrieved DR4 for this field or identified a DR4 solution for the target. ESA [announced the release on 2 December](https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond). DR4 includes observations in DR3, so we must distinguish new measurements from reanalysis of overlapping data. The DR3 image harmonic angle at 177.53° has an ordinary amplitude for the field, and fails our [DR3 test](recon-gaia.md).
+
+## Predictions before retrieval
+
+The [six possible assignments](recon/weights-circle.csv) imply three stellar doubles. The directions are east of celestial north, modulo 180°. Shadow displacements and star positions have opposite signs. The unsigned directions do not depend on the sign convention. Under the static-pair approximation the following are predictions for any epoch of Gaia observation.
+
+| Stellar class | Separation in mas | Axis | Assignments | Approximate excess variance along axis in mas² |
+|---|---:|---:|---|---:|
+| Long, northeast | 38 | 73° | M5, M6 | 350–365 |
+| Short, north | 16–18 | 6–8° | T5, T3 | 60–80 |
+| Long, southeast | 34–35 | 99–101° | T6, P3 | 255–305 |
+
+The excess variance along a scan at angle θ is the square of the projected separation times p(1−p) for narrow sources with flux fractions p and 1−p. The harmonic in twice the angle has half the listed amplitude. Use the actual pixel response to calibrate any measured variance or width statistic, since truncating the image or weighting samples changes the relation.
+
+The closest fit with the same component brighter on the four resolved Hubble dates has a period of 12.790 days, e ≈ 0.012, and an orbital radius of about 2,515 km. Its two excellent [fits](recon/joint6-best.csv) correspond to T5 and T6. These assignments differ in their stellar axes and lengths. T5 has about 13 times the [integrated light-curve weight](recon/evidence-circle.csv) of T6, conditional on the three previously identified groups and common circular priors. A second family with a brightness reversal in 2024, about 6.397–6.399 days and e near 0.75, works with the other four. T3 and T5 predict a similar stellar axis, so establishing the short stellar separation would still leave competing orbits. A detection near 38 mas at 73° would contradict this interpretation of the 12.790-day fit. Treat a displacement inconsistent with all three as a possible failure of the model.
+
+## Test
+
+1. Find the Gaia DR4 counterpart by position with proper motion and check the catalog flags. Retain the sources near DR3 3318035546681086336 in the match table. Inspect any published pair solution separately from our image analysis. Determine which CCD samples and scans are available. If possible reserve the target samples while building the estimator on neighbors.
+2. Use nearby isolated sources matched in magnitude, color, window type, and detector path to calibrate differences in the one-dimensional point response across observations. Measure the excess width versus scan angle. Use the angle definition supplied with the images. Estimate the two harmonic components with an intercept, using independent transits or scan groups for uncertainty. Allow an unknown mean response. Check that the inferred angle is stable across independent transit subsets. Keep the primary analysis in the astrometric field.
+3. Insert doubles with the predicted separations and angles into nearby real profiles with comparable noise. Compare against identically processed controls and include the angle search. A strong identification requires recovery of the injected scale, an excess above 99% of matched controls and a measured axis within 15° of the predicted one. Quantify separation errors and compare the hypotheses in the two-component plane. A weak signal cannot by itself demonstrate a short pair. A useful upper bound requires demonstrated sensitivity to the long alternatives. Check sensitivity to stellar motion between Gaia and December 2018, selection of reference sources and to the parameterization of the response.
+4. The DR3 position and parallax alone do not prove that the two stars are gravitationally bound. Check foreground neighbors, motion, color and blending. Report if the data cannot separate the classes. Preserve all code and the data provenance.

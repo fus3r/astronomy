@@ -1,0 +1,32 @@
+# A second test from Gaia's spectra
+
+27 December 2026. This fixes the spectral measurement promised in the [spectra plan](impostors-spectra.md) and how it will be compared with the [image labels](impostors-decisions.md). It was written after developing the code on the Keck stars and before downloading or opening a spectrum of any survey star.
+
+## Prior work
+
+Marcussen and Albrecht (2023) recommended line widths against orbital phase to find impostors from the ground. The student project [GAIA-FP](https://github.com/omaraabdul10-coder/GAIA-FP) (registered October 2026) planned a phase-locked test on Gaia's DR4 line widths. I found no published result from epoch spectra. The idea is theirs. What is added here is a measurement from the epoch spectra themselves, a term for the missing slit, and the comparison with an independent image test.
+
+## Measurement
+
+The code is [rvstest.py](impostors/rvstest.py). For each transit I fit the spectrum with the star's mean spectrum, its first and second derivatives and a smooth continuum. The second derivative gives the change of line width. I then split the mean spectrum into two equal copies at the separation predicted by the published orbit, pass that through the same fit, and regress the measured widths on the result. A gain near 1 means that the lines widen as an equal pair would. The regression also fits telescope, detector row and a linear drift. Errors come from leaving out one day at a time.
+
+Gaia's spectrograph has no slit. A pair separated by 1 mas along the scan is also shifted by 0.148 km/s in its spectrum. Astrometry does not say which node is ascending, so this term can add to the Doppler shift or subtract from it. I fit both signs and keep the better fit, for every star alike. The Doppler term alone is saved as well.
+
+| Label | Rule |
+|---|---|
+| twin | at least 12 transits on 8 days, gain above 0.3 and at least 4 standard errors from zero |
+| cleared | gain + 3σ below 0.4 for both signs, and either orbit errors could not hide a pair (as in the image rule) or the width changes on any orbit are under half of a twin's |
+| undecided | the rest |
+
+## Keck stars
+
+These were open and are training data. The spectra call five twins. Four are double-lined at Keck (C1, C2, C17, C21). The fifth, C20, is single-lined at Keck. On the night of that observation the published orbit gives a separation of 2.2 km/s, too small to split the lines, while Gaia's 36 transits widen with phase (gain 0.45 ± 0.06). I treat C20 as a candidate pair and leave its Keck label unchanged. The spectra clear 23 stars, none of them double-lined at Keck. Twelve of the 16 double-lined stars are undecided, mostly because they are faint.
+
+## Comparison with the images
+
+1. The expected error was computed from brightness, colour, number of transits and orbit ([list](impostors/rvs-power.csv)). Download all survey stars with an expected error below 0.2, then every star the images call twin, suspect or other.
+2. Among stars where both tests give a definite answer, count agreements and name every conflict. I expect at least 95% agreement.
+3. For image twins that are too faint one by one, average the gain of the Doppler term alone, with no choice of sign. If they are pairs the mean should be well above zero and near the image gain. The same average for image-cleared stars should be near zero.
+4. The four strong stars found earlier in the D group (Gaia-ASOI-00027, 00623, 00839 and 00894) have expected errors of 0.3 to 0.9. Give each value and their weighted mean. One of them alone will probably not be decisive.
+
+A final label is twin if either test says twin and the other does not say cleared, and cleared in the reverse case. If they contradict each other the star is a conflict. The images and the spectra come from the same spacecraft and share the scan directions and dates. They use different detectors and different physics, light along the scan against velocity along the line of sight.

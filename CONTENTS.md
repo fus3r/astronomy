@@ -1,0 +1,33 @@
+# Astronomy manuscript collection
+
+**Three manuscripts in three result families** · [Overview PDF](overview.pdf) · [Verification](README.md#checking-a-result) · [Release history](history.md)
+
+## 001. Fragment dynamics
+
+### [Linking the fragments of active asteroid 331P/Gibbs across three Hubble seasons](preprints/331p/paper.pdf)
+
+Hubble recorded many faint sources along the debris trail of 331P. We test which sources could be repeated appearances of the same fragment. Six of 600 candidate tracks have reduced χ² below two. Four proposed associations would merge five of the 19 published labels. All four primary predictions pass a local test on July 2018 images, while only two of five pass in a shorter June visit. A retrospective refit with one season omitted finds the proposed source nearest in 15 of 18 cases. The three misses all occur when 2017 is omitted.
+
+A constrained search finds ten further candidates. The July evidence applies to a group selected earlier. A mass estimate depends on assuming a common release date. The paper gives relative positions to test in 2027.
+
+[Guide and citation](preprints/331p/) · [TeX](preprints/331p/paper.tex) · [Map reconstruction](preprints/331p/rebuild_maps.py) · [Analysis](preprints/331p/replay.py) · [Season omissions](preprints/331p/data/omit-season.csv) · [Predictions](preprints/331p/data/forecast.csv)
+
+## 002. Trans-Neptunian binaries
+
+### [Two orbits and two readings of the distant binary 2014 WC510](preprints/wc510/paper.pdf)
+
+An orbit fitted to four public Hubble visits predicted a fifth separation of 29.3 milliarcseconds at 286.7°. The measurement was 35.2 milliarcseconds at 282.1°. Two solutions with periods of 12.79 and 6.40 days remain viable. For the 2018 occultation we show when interchanging the projected separations of the two bodies and the two stars leaves the light curves invariant. Gaia image widths disfavor a wider stellar pair under the fitted model. The narrower pair missed the detection criterion in both reductions.
+
+The two candidate orbits predict turns of about 175° and 5° between September 2026 visits. The comparison needs a reliable direction from the brighter to the fainter component. The archive schedules the images for release in March 2027.
+
+[Guide and citation](preprints/wc510/) · [TeX](preprints/wc510/paper.tex) · [Analysis](preprints/wc510/replay.py) · [Fifth visit](preprints/wc510/data/binary/reveal-ini4-status.csv) · [Forecast](preprints/wc510/data/plans/binary-september.md.txt) · [Exchange proof](lean/DoubleOccultation.lean) · [Scan bounds](lean/README.md)
+
+## 003. Astrometric planet candidates
+
+### [Planets or pairs of stars? An image test of 2,114 Gaia candidates](preprints/impostors/paper.pdf)
+
+A near-equal pair of stars can mimic a small planetary wobble. We test whether the image width and spectral line widths vary as a stellar pair on the published orbit would predict. We find 636 systems inconsistent with such a pair under the adopted model, 87 candidates for follow-up and 1,391 open cases. The open group includes 16 provisional flags with weak spectral support.
+
+An early image score ordered 111 of 112 double-lined versus single-lined comparisons correctly among 22 reserved cool stars. The later decision rules used the revealed labels. Excluding a near-equal pair does not establish a planet.
+
+[Guide and citation](preprints/impostors/) · [TeX](preprints/impostors/paper.tex) · [Analysis](preprints/impostors/replay.py) · [Public catalog](preprints/impostors/data/catalog.csv) · [Keck comparison](preprints/impostors/data/keck.csv) · [Width bounds](lean/TwoAnswers.lean)

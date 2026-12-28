@@ -1,0 +1,32 @@
+# Five faint fragments of 331P on single orbits, and the test for them
+
+27 December 2026, 23:20 UTC. This records the associations and predictions that the [family plan](gibbs-family.md) requires before the July 2018 strip is searched. Local file, no external timestamp.
+
+## What has been seen
+
+I searched the strips of 25 December 2015 (icxa01), 13 February 2016 (id3f01), 13 February and 8 March 2017 (idaq01, idaq02) and 17 and 26 May 2018 (idnt04, idnta2, idnta3). I have not searched 28 December 2015 (icxa02), 2 June 2018 (idnt06) or 3 July 2018 (idnt54, idnt55). The B and C cutouts of July were used earlier for those two fragments. The [discovery paper](https://arxiv.org/abs/2111.09900) says that its fragment S, just beside A, is visible again on 3 July, so F2 below is not a blind target there. Its Figure 2 has been seen by the agent that wrote the family plan. The May 2024 field misses F5 by about 10 pixels and the others by more, so it cannot test these orbits.
+
+## The five fragments
+
+A source had to appear in December 2015, in both 2017 visits and in at least two of the three May 2018 visits, all on one orbit released from the primary at one time. That is four free numbers against ten or twelve measured ones. February 2016 was left out of the fits. The code is [gibseek.py](gibbs/gibseek.py), [giblink.py](gibbs/giblink.py), [gibchain.py](gibbs/gibchain.py) and [gibpredict.py](gibbs/gibpredict.py).
+
+| Fragment | Place along the trail, A = 1 (2015, 2017, 2018) | Release, 95% range | Speed (cm/s) |
+|---|---|---|---|
+| F1 | 0.82, 0.81, 0.93 | 29 April to 22 June 2011 | 5.0 |
+| F2 | 1.07, 1.09, 1.00 | 18 to 21 June 2011 | 12.5 |
+| F3 | 1.48, 1.46, 1.60 | 23 June to 13 August 2011 | 8.9 |
+| F4 | 0.55, 0.75, 0.66 | 27 March to 1 April 2012 | 6.9 |
+| F5 | −0.31, −0.26, −0.60 | 18 to 20 June 2011 | 14.5 |
+
+The same method gives 12 to 17 June 2011 for A and 18 March to 7 June 2011 for B. Hui and Jewitt found mid-June and April to May. Ranges use 0.012 arcsec per coordinate and ignore the gravity of the other fragments and errors in the orbit of the primary.
+
+With December 2015 positions moved at random along the trail, chains of unlabelled sources appear 0.6 to 1.3 times per trial and never as often as in the data (0 of 300 trials, then 0 of 100 with sharper positions). F4 is the weakest. Its 2018 source is seen in two visits of three.
+
+## Predictions and rule
+
+The predicted places are in [track-predictions.csv](gibbs/track-predictions.csv). The test is [gibtest.py](gibbs/gibtest.py). For each fragment it takes the highest signal within 0.08 arcsec of the predicted place and compares it with 3,000 random places on the same strip, away from the known fragments. A fragment passes if it exceeds 99% of them.
+
+1. **July 2018**, idnt54 and idnt55 combined, is the main test. Chance gives 0.05 passes. F1, F3, F4 and F5 are the blind targets. I will call the set confirmed if at least two of these four pass, and unconfirmed otherwise. Two or more by chance has a probability of 0.0006. A, B and C are positive controls.
+2. **December 28, 2015**, icxa02, tests the 2015 sources on another date and at another place on the detector. **June 2, 2018**, idnt06, does the same for 2018. Both have fewer exposures. I will report each fragment.
+
+The July images were taken when 331P was farther away. The discovery paper says few fragments can be seen then, so a failure there is possible even for real fragments. July follows the last used date by six weeks. It tests whether the sources are real and moving as predicted. It adds little to the case for the link across 2016 and 2017, which rests on the fits, the chance trials and February 2016.

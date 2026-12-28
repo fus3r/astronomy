@@ -1,0 +1,47 @@
+# Data and credits
+
+[Manuscript map](CONTENTS.md) · [Release history](history.md)
+
+Riad Darwish used his AI harness, which includes the Astra, Sol, Opus and Fable families, for analysis, software and writing. The attribution is collective. No model-specific contribution is inferred for an individual manuscript. The observing teams and cited authors supplied the underlying observations and prior results. Inclusion here does not imply their endorsement.
+
+## What can be reproduced?
+
+| Paper | Starting point for the offline replay | What it leaves open |
+| --- | --- | --- |
+| [001 · 331P](preprints/331p/) | [Signal maps](preprints/331p/data/maps/), selected peaks and orbit tables. [Rebuilding the maps](preprints/331p/rebuild_maps.py) is a separate step. | Calibration, frame centers, hand identification of published labels, selection of peaks and dynamics of release. |
+| [002 · WC510](preprints/wc510/) | [Detector cutouts](preprints/wc510/data/binary/), calibration stars, [occultation measurements](preprints/wc510/data/recon/) and [Gaia samples](preprints/wc510/data/epoch/). | The initial crop and selection, brightness order, shape assumptions, the range of orbits explored and the later images. |
+| [003 · Gaia](preprints/impostors/) | [Image widths](preprints/impostors/data/windows.npz), [spectral measurements](preprints/impostors/data/spectra.npz) and [orbital elements](preprints/impostors/data/orbits.csv.gz). | Calibration of widths, the published orbits, representativeness of the Keck sample and confirmation of each flag. |
+
+The [quick check](check.py) verifies the [data hashes](inputs.sha256) and selected table calculations. The [Lean library](lean/) verifies mathematical implications for the hypotheses stated in its declarations. None of these checks certifies novelty.
+
+## Observations
+
+### Hubble Space Telescope
+
+The [Mikulski Archive for Space Telescopes](https://archive.stsci.edu/) at the Space Telescope Science Institute (STScI) provided NASA/ESA Hubble Space Telescope observations. The Association of Universities for Research in Astronomy operates STScI under NASA contract NAS5–26555.
+
+- **331P/Gibbs** uses [165 WFC3/UVIS F350LP exposures](preprints/331p/data/exposures.csv) across programs 14192, 14475, 14798 and 15360, PI Michał Drahus. Each archive product is identified by its observation ID followed by `_flc.fits`. The last two columns contain adopted primary coordinates in degrees. [Frame geometry](preprints/331p/data/per-frame.csv) includes other rows used in preparing the analysis. Only the listed exposures enter the eleven maps. We re-extracted the strips from cached ranges of the calibrated FITS files and recovered every finite map value at the stored half precision, with the same missing cells. [Jewitt et al.](https://arxiv.org/abs/2111.09900) supply the labels, [Hui and Jewitt](https://arxiv.org/abs/2210.01432) analyzed the bright fragments and [Drahus et al.](https://www.hou.usra.edu/meetings/acm2023/pdf/2572.pdf) reported related work on launch histories.
+- **2014 WC510** uses [public exposures](preprints/wc510/data/binary/selection.csv) from programs 17524 and 18005, and 17206 for comparison objects. The [55 standard-star exposures](preprints/wc510/data/binary/standards.csv) come from programs 13575, 14018, 14021, 14883, 15582, 16030, 16415, 16579, 17015, 17361, 17681, 17906, 17960 and 18316. The observation table marks the visit used as an internal test. The additional September 2026 visits appear only as [public archive metadata](preprints/wc510/data/binary/prop.csv) and predictions. This release contains no images from either exclusive-access visit.
+
+Both papers use ephemerides from NASA/JPL's [Horizons system](https://ssd.jpl.nasa.gov/horizons/). The 331P vector tables use the ICRF frame and the heliocentric conventions given in [gibstate.py](preprints/331p/code/gibstate.py).
+
+### RECON occultation
+
+The [original Figure 3 data](preprints/wc510/data/recon/psjabb23df3.tar.gz), station information and derived light curves are credited to R. Leiva et al., [Stellar Occultation by the Resonant Trans-Neptunian Object (523764) 2014 WC510 Reveals a Close Binary TNO](https://doi.org/10.3847/PSJ/abb23d), *The Planetary Science Journal* **1**, 48 (2020). The paper is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original archive is preserved. The extracted tables, geometric projections, fitted quantities and model comparisons are transformations for this analysis.
+
+### Gaia
+
+Papers 002 and 003 use [European Space Agency Gaia](https://www.cosmos.esa.int/gaia) data processed by the [Gaia Data Processing and Analysis Consortium](https://www.cosmos.esa.int/web/gaia/dpac/consortium). National institutions, especially those participating in the Gaia Multilateral Agreement, fund DPAC. The archive is [Gaia DR4 at ESA](https://gea.esac.esa.int/archive/).
+
+- [The exoplanet catalog](https://arxiv.org/abs/2612.15775) provides the parent sample. The [Keck comparison](preprints/impostors/data/keck.csv) uses the spectral designations in Table 1 of [Petigura et al.](https://arxiv.org/abs/2612.37897). The present scores and flags are separate measurements.
+- The [response library](preprints/impostors/code/impostors/) and its reader are by Thomas Marquart, © 2026, distributed with the original [MIT license](preprints/impostors/code/impostors/LICENSE-Marquart). See [Marquart's method and release](https://arxiv.org/abs/2612.32202).
+
+## Plans and timestamps
+
+[331P](preprints/331p/data/plans/), [WC510](preprints/wc510/data/plans/) and [Gaia](preprints/impostors/data/plans/) contain copies of local records from the analysis. Each original Markdown record is stored with an added `.txt` extension to retain its exact contents and original paths. Links inside those records refer to the working archive. The paper guides link to the public equivalents. The local hashes cover the original files, including intermediates outside this release. In three 331P test scripts an absolute local path was replaced with a relative path. The current [input manifest](inputs.sha256) covers the released data.
+
+A local time or checksum cannot establish when someone first saw an observation. The relevant papers state the prior access and separate subsequent diagnostics. The public history records forecasts for future comparisons.
+
+## Reuse
+
+Third-party data and software retain their original terms. No blanket license is granted for the collection. Cite the individual preprint and the original observations when using a result.

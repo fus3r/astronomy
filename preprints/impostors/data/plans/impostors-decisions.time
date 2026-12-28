@@ -1,0 +1,4 @@
+2026-12-27T22:19:45Z frozen
+
+Loader fix, 2026-12-27T22:21:37Z, before any survey result existed: fullscore.py now reads table rows by column, because slicing the FITS table lost the pixel arrays. The labels and tests are unchanged. New hash:
+2393f423c1009f49894f6a617c1a237798c3ae49ca60ace380266e88171742b2  impostors/fullscore.py

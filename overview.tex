@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Astronomy. Overview of three preprints},pdfauthor={Riad Darwish}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\paper}[2]{\href{https://github.com/fus3r/astronomy/blob/v1/preprints/#1/paper.pdf}{#2}}
+\newcommand{\repo}[2]{\href{https://github.com/fus3r/astronomy/tree/v1/#1}{#2}}
+\begin{document}
+\begin{center}
+  {\LARGE Astronomy}\\[6pt]
+  {\large Riad Darwish}\\[3pt]
+  28 December 2026 \quad Version 1\\[7pt]
+  \repo{CONTENTS.md}{Manuscript map}\quad
+  \repo{preprints}{Data and calculations}\quad
+  \repo{lean}{Formal proofs}
+\end{center}
+
+How much can we learn about two objects when their images overlap? These three preprints use motion, brightness and the shape of the recorded light to distinguish competing explanations. Each title links to the manuscript.
+
+\subsection*{001\quad \paper{331p}{Linking the fragments of asteroid 331P/Gibbs}}
+
+Hubble saw faint points along a trail of debris over three observing seasons. A search of 600 possible tracks yields six proposed matches. If the identifications hold, the 19 published labels describe at most 14 different bodies.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Primary predictions for 3 July 2018 & G & J & F & R\\
+\midrule
+Peak score within 0.08 arcsec & 4.41 & 3.54 & 4.87 & 4.12\\
+Local threshold & 3.4 & 3.4 & 3.4 & 3.4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All four passed. July followed the last fitted positions by only six weeks. When we omitted the 2017 data, three of the six tracks missed their proposed nearest source. The \repo{preprints/331p/data/forecast.csv}{2027 positions} offer a longer test.
+
+\subsection*{002\quad \paper{wc510}{Two orbits and two readings of the distant binary 2014 WC$_{510}$}}
+
+An orbit fitted to four Hubble visits predicted a fifth separation of 29.3 milliarcseconds. The measured value was 35.2. Two solutions remain. The 12.79-day solution predicts that the direction from the brighter to the fainter body turns by $175^\circ$ between the September 2026 visits. The 6.40-day solution predicts a turn of $5^\circ$.
+
+The archive lists March 2027 release dates for those images. The \repo{preprints/wc510/data/plans/binary-september.md.txt}{comparison} requires stable brightness order. A separate proof explains an ambiguity in the 2018 stellar occultation.
+
+\subsection*{003\quad \paper{impostors}{Planets or pairs of stars? An image test of 2,114 Gaia candidates}}
+
+Two stars of nearly equal brightness can mimic the small wobble of a planet host. Images and spectra disfavor that explanation for 636 systems under the published orbits. The \repo{preprints/impostors/data/catalog.csv}{catalog} flags 87 possible pairs for follow-up and leaves 1,391 systems open. A stellar-pair exclusion alone cannot establish a planet.
+
+\bigskip\hrule\medskip
+{\small These preprints await independent review. Riad Darwish used his AI research harness, which includes the Astra, Sol, Opus and Fable families. The repository records \repo{PROVENANCE.md}{data sources} and \repo{history.md}{revisions}.}
+\end{document}

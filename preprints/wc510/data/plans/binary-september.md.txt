@@ -1,0 +1,20 @@
+# Predicting the two September 2026 visits to 2014 WC510
+
+27 December 2026 19:45 UTC. No target samples from Gaia DR4 have been opened. I have seen photometric and astrometric catalog values, all five usable HST visits in the [earlier study](binary-recovery.md), the failed-guiding visit, and the published 2018 light curves. Both September 2026 Hubble visits under program [18005](https://www.stsci.edu/hst-program-info/download/hst/pdf/18005/) have observation times in the public archive. Their images are under exclusive access. I used the [metadata](binary/prop.csv) and [geocentric ephemerides](binary/ephemtest-0.txt) alone for these predictions.
+
+## The discriminant
+
+Identify the brighter and fainter image independently in each September visit. Measure the position angle from brighter to fainter east of north, in addition to the angular separation. Keep the two individual flux ratios and their errors. Check whether the sign of the dot product of the two displacement vectors is stable to changing the PSF, half-visit splits and removal of individual exposures. A positive dot product favors the shorter-period families if the identity of the brighter component is unchanged within that week. A negative product favors the longer-period families under the same condition. This check does not require the same component to have been brighter in 2024. Reversing the brightness order between these two visits reverses the conclusion. If a direction is unreliable, report unsigned angles and use both alternatives.
+
+| Visit midpoint in UTC | 12.790 d, T5 | 6.397 d, T3 |
+|---|---|---|
+| 18 Sep 2026, 22:06 | 73.8 mas [70.3, 77.4] at 241.5° | 77.5 mas [71.5, 83.1] at 242.4° |
+| 26 Sep 2026, 00:47 | 97.0 mas [91.4, 101.8] at 66.7° | 102.3 mas [99.9, 104.7] at 247.2° |
+
+The two predicted **changes in direction** are about 175° and 5°. Both sets of absolute directions refer to the component identified as brighter on 24 December 2025. A joint sign flip shifts both angles by 180° and leaves the change invariant. The intervals are central 95% ranges of the latent separation conditional on each fit. They do not include measurement error in the new visits. Compare the measured vectors with predicted vectors convolved with their instrumental errors, first with a shared sign and then with independent signs. Report all predictions and any failure of both families. The [full table](recon/blind.csv) includes six favored local solutions, their signed components, the fitted orientation mask for the original epochs and the archive release times indicated in the metadata (19 and 26 March 2027). No retrieval of reserved data is part of this test.
+
+## How these forecasts were made
+
+These are forecasts on known dates from previously unexamined images, conditional on a two-body Kepler orbit and circular silhouettes in the 2018 occultation. They use a uniform eccentricity prior and log-uniform period and mass. Published brightness and albedo priors apply to the total projected area. No assumption of equal albedo was used to match the silhouettes to the resolved fluxes. The centers of the three shadow groups came from the published analysis. Within the six assignments, the [comparison of solutions](recon/modes-sensitivity.csv) is sensitive to the eccentricity distribution and how much the *signed* contrast is allowed to vary. Treat the [joint intervals](recon/modes-parameters.csv) as local to each orbit. They do not describe the uncertainty across different periods.
+
+The earlier [test on the 28 December 2025 visit](binary-forecast.md) preceded opening those images. Here the two main alternatives and their expected discrimination are recorded before either additional visit becomes public. This file and its [local checksums](binary-september.sha256) permit comparison with later reanalyses. They do not establish external priority.

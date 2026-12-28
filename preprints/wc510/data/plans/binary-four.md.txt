@@ -1,0 +1,16 @@
+# WC510 first measurements and predictions for the remaining exposures
+
+27 December 2026, 18:15 UTC. [Initial plan](binary-plan.md) and [scale correction](binary-scale.md). I have inspected the first three small images per visit through 04. This uses a circular Moffat response in native pixels with width and shape free per exposure. Both components use the same profile. The predictions below are for additional frames in the same Hubble orbit, not independent nights. The [ephemerides](binary/ephem.csv) are geocentric from [Horizons](https://ssd.jpl.nasa.gov/horizons/) using observation times derived from public metadata, including the times of the reserved visit.
+
+| Visit | East (mas) | North (mas) | Separation (mas) | PA east of north | Secondary minus primary (mag) |
+|---|---:|---:|---:|---:|---:|
+| 2024 March 6 | +107.01 | +41.66 | 114.83 | 68.73° | 0.263 |
+| 2025 November 4 | −109.83 | −39.75 | 116.80 | 250.11° | 0.255 |
+| 2025 November 10 | — | — | — | — | — |
+| 2025 November 18 | −110.82 | −34.14 | 115.97 | 252.88° | 0.216 |
+| 2025 December 24 | −91.46 | −41.97 | 100.63 | 245.35° | 0.226 |
+
+Test the remaining small images with the same code. Expect means within 4 mas of each relative position in each coordinate and within 0.1 mag of the brightness differences for all four usable visits. Require the offset to follow the moving system over a substantial fraction of the visit, distinguishing this from an unrelated field source, which would move tens of pixels. Check large images separately. Attempt recovery of the failed visit only if an intact source is present. Document the field even if the acquisition failed.
+
+For the orbit calculation, fit these four directions and separations at their light-time corrected dates with arbitrary elliptical orbits, allowing mirrored projections and period aliases. Include the changes in line of sight. Check both the brighter-to-fainter labeling and reversals. First consider the four mid-visit averages. If useful, also fit the intra-visit motion with allowance for correlated astrometry errors. Prefer actual stellar calibrations and injections over scatter about the fitted track. Do not select among aliases by their fit to visit 05 or the detailed occultation before the forecast. Recheck that the narrow companion limits of each proposed interpretation are consistent with the residuals in all frames.
+

@@ -1,0 +1,86 @@
+"""Verify the released data and recompute selected paper results with Python 3.10+."""
+from collections import Counter
+import csv
+from hashlib import sha256
+import json
+from math import sqrt
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+
+def check(ok, message):
+    if not ok:
+        raise SystemExit(message)
+
+
+def rows(path):
+    with path.open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def inputs():
+    entries = (ROOT / "inputs.sha256").read_text().splitlines()
+    for entry in entries:
+        digest, name = entry.split("  ", 1)
+        check(sha256((ROOT / name).read_bytes()).hexdigest() == digest, f"Data differ: {name}")
+    print(f"Verified {len(entries)} input hashes")
+
+
+def gibbs(data):
+    fits = rows(data / "letters.csv")
+    matches = [r for r in fits if float(r["chi2"]) / int(r["dof"]) < 2]
+    check(len(fits) == 600 and len(matches) == 6, "Unexpected number of triples")
+    for season in ("l15", "l17", "l18"):
+        check(len({r[season] for r in matches}) == 6, f"Overlapping tracks in {season}")
+    by_id = {r["fragment"]: r for r in rows(data / "test-july.csv")}
+    scores = [float(by_id[k]["sn"]) for k in ("F1", "F3", "F4", "F5")]
+    check(all(s > 3.4 for s in scores), "July primary prediction below the reported threshold")
+    june = rows(data / "test-june.csv")
+    passed = sum(float(r["sn"]) > 3.66 for r in june if r["fragment"].startswith("F"))
+    omitted = rows(data / "omit-season.csv")
+    missed = [r["season"] for r in omitted if int(r["rank"]) != 1]
+    check(passed == 2 and len(omitted) == 18 and missed == ["2017"] * 3, "June or season results changed")
+    shifts = [int(x.split()[0]) for x in (data / "shifted-links.txt").read_text().splitlines()]
+    check((len(shifts), sum(shifts), max(shifts)) == (200, 36, 4), "Shifted associations differ")
+    faint = rows(data / "group-july.csv")
+    z = [float(r["z"]) for r in faint if r["name"].startswith("N") and r["z"]]
+    check(len(z) == 10 and round(sum(z) / sqrt(len(z)), 2) == 3.14, "July group changed")
+    peaks = json.loads((data / "final-null.json").read_text())
+    check(len(peaks) == 60 and sum(v > 6 for run in peaks for v in run) == 21, "Shifted peaks differ")
+    print("001  331P    6/600 tracks, 4/4 July predictions, 2/5 June, 15/18 nearest in season refits")
+
+
+def wc510(data):
+    fifth = rows(data / "binary/reveal-ini4-status.csv")[0]
+    sep, pa, gain, ds, dp = [float(fifth[k]) for k in ("sep", "pa", "score", "ds", "dp")]
+    error = abs((pa - 287 + 90) % 180 - 90)
+    check(15 <= sep <= 45 and error <= 20 and gain >= 25 and ds <= 15 and dp <= 25, "Fifth visit failed")
+    periods = {r["model"]: float(r["period"]) for r in rows(data / "recon/modes-parameters.csv")
+               if r["prior"] == "uniform"}
+    check([round(periods[k], 2) for k in ("T5", "T3")] == [12.79, 6.40], "Period families changed")
+    forecast = {(r["model"], r["visit"]): float(r["pa"]) for r in rows(data / "recon/blind.csv")}
+    turns = [abs((forecast[k, "ifm612"] - forecast[k, "ifm606"] + 180) % 360 - 180)
+             for k in ("T5", "T3")]
+    check(list(map(round, turns)) == [175, 5], "September direction forecast changed")
+    print(f"002  WC510   fifth visit {sep:.1f} mas at {pa:.1f} degrees, periods {periods['T5']:.2f} and {periods['T3']:.2f} days")
+
+
+def gaia(data):
+    catalog = rows(data / "catalog.csv")
+    counts = Counter(r["status"] for r in catalog)
+    check(len({r["source_id"] for r in catalog}) == len(catalog) == 2114, "Catalog size or ID changed")
+    check(counts == dict(candidate=87, cleared=636, provisional=16, undecided=1373, conflict=1, unmeasured=1),
+          f"Unexpected catalog counts: {counts}")
+    kept = [r for r in rows(data / "keck.csv") if r["held_out"] == "True"]
+    double = [float(r["blind_score"]) for r in kept if r["keck"] == "double"]
+    single = [float(r["blind_score"]) for r in kept if r["keck"] == "single"]
+    right = sum(a > b for a in double for b in single)
+    check((len(kept), len(double), len(single), right) == (22, 14, 8, 111), "Keck comparison changed")
+    print("003  Gaia    636 exclusions, 87 candidates, 1391 open, 111/112 comparisons among 22 stars")
+
+
+if __name__ == "__main__":
+    inputs()
+    for topic, test in (("331p", gibbs), ("wc510", wc510), ("impostors", gaia)):
+        test(ROOT / "preprints" / topic / "data")

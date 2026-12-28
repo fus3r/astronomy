@@ -1,0 +1,12 @@
+# The occulted star again, with a different response library
+
+27 December 2026. The [first Gaia measurement](epoch-controls.md) of the star occulted by 2014 WC510 used 218 neighbours to define the shape of a single star. It gave an amplitude of 39.8 mas² along 4.1°, close to the predicted short pair, and ranked 12th of 219. The fixed threshold of 1% was missed, and that outcome stands. All of those numbers are known.
+
+This is a repeat on the same pixels with a reference that uses none of the neighbours: the empirical line spread functions of [Marquart](https://arxiv.org/abs/2612.32202), read through the extraction code of the [planet-candidate study](impostors/geprofile.py). It checks whether the direction and size depend on how the reference was built. It is not an independent observation.
+
+Fixed before running it:
+
+* Same star, same 218 neighbours. Same Fourier pair (1,3) for the width. Windows are selected by the planet-study cuts, except that the flux limits are lowered to admit a star of magnitude 15.4.
+* Regress the width on cos 2θ and sin 2θ of the scan angle with the planet-study nuisance terms (telescope, detector strip and row, date, pixel phase, position in the window). Errors from leaving out groups of days.
+* Statistics: the amplitude A and its rank among all analysable stars, the axis, and the projection on the axes of the two wide alternatives (38 mas at 73° and 34.8 mas at 100°), which would give about 179 and 150 mas².
+* A rank below 1% with an axis within 15° of 7° would count as agreement with a detection in this second reduction. It would not undo the first miss. The wide alternatives are contradicted if the projection is more than five standard errors below the smallest value either would give with a light ratio of 0.25 to 1.

@@ -1,0 +1,17 @@
+# Outcome of the July 2018 tests of 331P
+
+Run on 27 December 2026 at 23:42:47 UTC, when the last strip file had arrived. The plans are [five links](gibbs-links.md), [sixth body](gibbs-links-6.md) and [faint family](gibbs-deep.md). The code and predictions were hashed before any July strip was read, and the scripts check those hashes before they run.
+
+| Frozen test | Rule | Outcome |
+| --- | --- | --- |
+| Five links | At least two of F1, F3, F4 and F5 above 99% of random places (3.38) | **Met by all four:** 4.4, 3.5, 4.9 and 4.1 |
+| Sixth body, E = K | Same rule, reported separately | **Met.** 6.2 |
+| Eleven faint members as a group | Summed signal above 99% of moved patterns (1.8) | **Met.** 3.14, p = 0.001, ten members inside the images |
+| O | Signal at the predicted place above 2.33 | **Met.** 2.5 |
+| H = Q | Same | **Not met.** 1.6 |
+
+F2 also has a signal of 9.4 there. It lies 0.2 arcsec from A, whose light contributes, and the discovery paper already reports it on this date. It is not counted.
+
+July follows the last date used by one month to six weeks. The test shows that the sources of 2018 are real and move as predicted. The links across 2016 and 2017 rest on the orbit fits, the chance trials and December 28, 2015.
+
+**A correction made before the July images were read.** The mass of 331P was first computed with a fitter that took six fixed steps. It did not always converge. [gibmass3.py](gibbs/gibmass3.py) replaces it.

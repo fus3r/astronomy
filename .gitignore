@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+.lake/
+.venv/
+.ruff_cache/
+*.aux
+*.out
+*.log
+*.synctex.gz
+*.synctex

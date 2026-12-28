@@ -1,0 +1,13 @@
+# Following 331P's fainter fragments
+
+27 December 2026 21:15 UTC. [Jewitt et al.](https://arxiv.org/abs/2111.09900) Figure 2 and Table 2 identify 19 fragments A–S. The accompanying discussion describes unverified correspondences between dates. The orbit analysis by [Hui and Jewitt](https://arxiv.org/abs/2210.01432) uses A, B and C. Before looking in the full strip, I've seen the published figure for every illustrated date and analyzed the 2024 field, the older primary locator stamps and the B and C regions in December 2015, February 2017 and May 17 2018. Two additional peaks in the first two stacks are consistent with the positions of D and L as labeled in the figure. Fragment identification is an open problem. A detection on a single date cannot establish identity or an ejection pathway.
+
+## Scope
+
+Measure relative positions on the calibrated exposures along a strip covering the field of the published figure, extending it a little if possible. Track A, B and C as positive controls. Use the same WFC3 F350LP archive described in the [February test](gibbs-february.md). Use the 2018 July 3 idnt54 and idnt55 images as a check for additional fragments. The B and C cutouts on that date may be used for work on those two known fragments only. Reserve the rest of the July strip, including the positions of any candidate companions of A. The published illustration and the broad appearance and direction of the trail are already known. This is a holdout for our own measurements and linking procedure.
+
+## Association and tests
+
+Compare two or more peaks across separated dates, require independent support in split images and consider other pairings. Use a linearized orbit about the primary to filter trajectories, then compare conditional release times, velocities and uncertainties. Compare unrelated maxima, detector artifacts and trails, and include a check against false tracks. Use 2015 December through 2018 June to predict July positions. Save the list of associations and prediction regions before inspecting that strip. Measure B and C first to estimate the local error budget. Treat the other fragments separately when reporting the predictive success rate. Sparse epochs can lead to competing trajectories and ambiguous release times. Report failures, especially where there is confusion from the dust trail.
+
+An instantaneous zero-distance fit is a way to link positions. The [mutual gravity test](gibbs-gravity.md) explains why this can give misleading ejection histories. Distinguish a measurement, a track, a plausible physical solution and a unique physical explanation.

@@ -1,0 +1,172 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,breaklinks=true]{hyperref}
+\hypersetup{pdftitle={Linking the fragments of active asteroid 331P/Gibbs across three Hubble seasons},pdfauthor={Riad Darwish}}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovecaptionskip}{6pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\input{numbers}
+% The primitive \input can end a table row.
+\newcommand{\rows}[1]{\csname @@input\endcsname #1.tex }
+\title{Linking the fragments of active asteroid\\331P/Gibbs across three Hubble seasons}
+\author{Riad Darwish\thanks{Preprint, version 1. This work has not been peer reviewed.}}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Did Hubble see the same debris from 331P/Gibbs under different names? We fit 600 possible links between selected sources in 2015, 2017 and 2018. Six disjoint tracks stand out. Four would identify repeat appearances among the 19 published labels. If correct, those labels describe at most 14 distinct bodies. In July 2018 images set aside for a position test, all four primary predictions exceed the local threshold. Only two of five pass in a shorter June visit. A retrospective check that omits one season recovers the proposed nearest source in 15 of 18 cases, with three misses in 2017. A search along a common launch plane yields ten further candidates. The July images support an earlier list as a group. No individual faint candidate is confirmed by that test. For seven selected tracks, imposing a common launch gives a mass near $\nMass\times10^{11}$~kg. Different release times can mimic the inferred gravitational delay. We give positions for January and February 2027 to test these interpretations.
+
+\end{abstract}
+
+\section{Introduction}
+
+Jewitt et al.~\cite{jewitt} analyzed Hubble images from December 2015 to July 2018. They measured a 3.26-hour spin and assigned 19 labels to fragments along a debris trail. They gave each fragment a letter when they first noticed it and wrote that firm links between the dates ``await a detailed dynamical study''. Their size, a radius of 0.8~km, assumes that the surface reflects 5\% of the light. Their density of 1,600~kg/m$^3$ is the least that holds such a fast spinner together without strength. Together they give $\nOldMass\times10^{12}$~kg. Neither the reflectivity nor the mass has been measured.
+
+Hui and Jewitt~\cite{hui} traced the three brightest fragments. A left on 15 or 16 June 2011 at 8.5~cm/s, or left B a few days earlier. They noted that the launch velocities lie close to the orbital plane. Two studies of the dust dated its release to 1~July~\cite{moreno} and 7~July 2011~\cite{stevenson}, with errors of 11 and 20 days. Drahus, Waniak and Guzik~\cite{drahus} reported evidence for fragments ejected between observations and announced a dynamical analysis of these same three seasons. Their abstract gives no table of matches or fitted masses. We do not claim priority for this interpretation. We give specific associations, tests and a reproducible calculation.
+
+\section{Linking the fragments}
+
+We use 165 calibrated WFC3/UVIS exposures from eleven visits. After aligning the images on the primary we mapped the signal of point sources along the trail. The initial candidate list was selected by eye from the published figure and peaks in those maps. We use 10 sources from December 2015, 10 from February and March 2017 and 6 from May 2018. Some sources have no published letter. We require a peak with score above 4 within 0.13~arcsec of a selected position. Each of the $\nTriples$ triples has a release date and three velocity components. The fit propagates linearized motion relative to 331P, using a weak velocity penalty with scale 20~cm/s. The reported $\chi^2$ omits this penalty. Coordinate errors are 0.012~arcsec, or 0.020~arcsec for triples involving E or K.
+
+Six disjoint triples have reduced $\chi^2<2$, the highest rounding to \nSixWorst. The next gives \nNext. These are exploratory cuts. For a comparison we moved each 2015 source by 0.3 to 3~arcsec in either direction along the trail and randomly reversed its transverse offset. Over 200 trials with the same errors and cut, the mean number of disjoint matches was 0.18 and the maximum was four. These controls condition on the chosen peaks and models. They do not measure how often the full selection procedure produces spurious tracks.
+
+We propose G~=~M, I~=~P~=~S, F~=~N and E~=~K. Two more triples link J and R to previously unlabelled peaks. The four proposed identifications merge five labels. That would leave at most 14 bodies among the 19 labels, without limiting the total number of fragments.
+
+\paragraph{Omitting one season.} After selecting the six triples, we refitted each on just two seasons and ranked the omitted sources by root mean square angular residual. The proposed source ranks first in six of six cases for 2015, three of six for 2017 and six of six for 2018. In 2017 the predictions miss K, P and N by 2.84, 1.62 and 2.18~arcsec, respectively. Even a first rank can be poor in absolute terms. For J the nearest 2018 source is 3.14~arcsec away. This check is retrospective. The original selection used all three seasons.
+
+\paragraph{Test on images set aside.} We fixed a primary test on the 3 July 2018 maps before searching those maps for these tracks. We had seen the published figure and inspected the regions around B and C. Local files record the predictions and decisions. They have no external timestamp. We took the largest combined score within 0.08~arcsec of each prediction and compared it with the same search at 3,000 random locations away from known tracks. At least two of G, J, F and R had to exceed the 99th percentile. All four passed (Table~\ref{tab:1}). A separate prediction for E~=~K was added after examining June and before searching July. It also passed. I~=~P~=~S falls beside A and was excluded. The tests share images and a background estimate.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/tracks.pdf}
+\caption{Proposed links across the seasons. Letters are those of the discovery paper~\cite{jewitt}, placed where each was first noticed. D and L have no partner.}
+\label{fig:1}
+\end{figure}
+
+\paragraph{Tests that failed.} Shorter exposures from 2 June 2018, which the discovery paper set aside, had shown only two of five chains. F missed its limit narrowly, at 3.61 against 3.66. G reached 2.7 and R was absent where a signal of 3 was expected. The link H~=~Q predicted a source in July that did not appear. It stays unconfirmed. The discovery paper tentatively saw Q again in May 2018, at a place that our fits give to G~=~M. July 2018 is only six weeks after the last date used in the fits, so the test checks that the 2018 sources are real and move as predicted. It says less about the link to 2015, which rests on the fits.
+
+\begin{table}[t]
+\centering
+\caption{Proposed links and model fits. The July signal is in units of the noise and had to exceed 3.4. $^{*}$Beside A, not counted. $^{\dagger}$Limit 2.33 for a fragment found by adding images. Speeds are those left after escape. The dates of the first six rows come from a joint fit with one date and gravity included.}
+\label{tab:1}
+\medskip
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccccl@{}}
+\toprule
+Body & Chi-square of the chain & Signal in & Speed & Angle from & Model date\\
+ & / degrees of freedom & July 2018 & (cm/s) & plane ($^\circ$) & \\
+\midrule
+\rows{bodies}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Launch date and plane}
+
+I, R and E are the fastest and give the sharpest dates. Fitted one by one, without gravity, they left \nAppI, \nAppR\ and \nAppE\ days from the date of the joint fit, 20 June 2011, each with an error of about one day. Nothing in the fit asks for this agreement. The earlier dust studies place ejection one or two weeks later, within their errors.
+
+We selected A, I, R and E after inspecting the fits. Their velocities are consistent with one plane (chi-square \nPlaneChi\ for 2 conditions after scaling the errors). Its pole points to right ascension \nRa$^\circ$, declination $+$\nDec$^\circ$, or to the opposite side of the sky. In ecliptic coordinates this is longitude \nLon$^\circ$, latitude $+$\nLat$^\circ$. The plane is tilted by \nTilt$^\circ$ to the orbit. An asteroid that spins too fast loses material from its equator. If the launch directions trace the equator, this pole would estimate the spin axis of 331P.
+
+G and J lie about a degree outside the plane. J also prefers a launch \nJDays\ days later ($p=\nJP$), so it may belong to a later event. Fits to F and the tentative H track favor later dates and other planes. A strict ``one plane for all seven'' is disfavored ($p=\nPlaneAllP$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/launch.pdf}
+\caption{Left: launch velocities seen from above the common plane. Filled points are the seven bodies of the main group. Open points are the ten candidates of Section~\ref{new}. Right: strength of the remaining sources, including O, for other dates and tilts.}
+\label{fig:2}
+\end{figure}
+
+\section{Faint candidates}\label{new}
+
+We summed signal maps along trial trajectories for a fixed launch date and plane. The masks cover the primary, A, B, C and the six linked tracks. For each velocity we require coverage in at least 2, 1 and 3 visits of the three seasons, respectively, and a score above 1.8 in each season. After suppressing nearby peaks we find eleven tracks above a combined score of 6. The strongest corresponds to the known fragment O. The other ten are candidates. We have not excluded every association with an unlinked source.
+
+For the comparison we shifted and reflected each season independently, using identical velocity spacings of 0.07 and 0.005~cm/s for the real and shifted maps. Across 60 shifts we find 21 peaks above 6, or \nNewFalse\ per run. This estimates a background for this particular search. It does not account for the choice of plane, date or masks. The scan in Figure~\ref{fig:2} reuses these images and includes O.
+
+Before searching July we listed eleven candidates from earlier visits. Ten had coverage in July. At their predicted positions, without optimizing the offset, the sum divided by the square root of the number covered is 3.14. Only two of 3,000 displaced patterns score as high ($p=0.001$ with a one-count correction). N2 and N4 supply 63.5\% of the sum. This is a group test. Two candidates dropped out and one entered when July was included in the search. Lowercase labels in Table~\ref{tab:2} refer to this revised list.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/stamps.pdf}
+\caption{Ten candidates stacked over eleven visits, with their scores (top). The same sums with the visits shifted (bottom). Each panel is 0.86~arcsec wide. Dark spots away from the center are other bodies that pass nearby.}
+\label{fig:3}
+\end{figure}
+
+\section{The mass of the asteroid}
+
+For this sensitivity analysis we impose one date on A, I, R, E, G, J and O. We initialize each trajectory radially at 0.80~km from the center and include the gravity of 331P and the external tidal field. We neglect mutual forces among fragments. The starting radius stays fixed even when we infer a smaller radius below. The dates and intervals are conditional on these choices.
+
+A fragment that leaves slowly is held back by the asteroid's gravity. In a calculation without gravity it seems to have left too early. The delay grows roughly as $GM/v^3$, so it is large for slow fragments and negligible for fast ones. The data show this pattern (Figure~\ref{fig:4}). O, the slowest, seems to leave 31 days too early, A about 5 days and the three fastest one or two.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/lag.pdf}
+\caption{Launch date in 2011 that each fragment seems to have when gravity is ignored, against its speed. The error bars are 68\% ranges. Squares and diamonds show what a common launch would look like for two masses.}
+\label{fig:4}
+\end{figure}
+
+A joint fit with one date and gravity gives $\nMass\times10^{11}$~kg (\nMassStatLo\ to \nMassStatHi) and a launch between \nDateLo\ and \nDateHi. Its chi-square is \nChi\ for \nDof\ degrees of freedom, so we enlarged all errors by \nScale. Zero mass then costs \nZeroCost\ in chi-square and the assumed mass costs \nOldCost. Hui and Jewitt's date for A, 15 June, ignores the pull of the asteroid~\cite{hui}. With the fitted mass it moves to 20 June, close to the fitted dates of the fast fragments.
+
+\paragraph{What it rests on.} The mass assumes that the slow fragments left on the same day as the fast ones. A massless asteroid could give the same data if O had left a month earlier and A a few days earlier. O carries most of the weight. Without it the result is $\nMassNoO\times10^{11}$~kg (\nMassNoOLo\ to \nMassNoOHi). Zero mass then costs only \nZeroNoO, but the assumed mass still costs \nOldNoO.
+
+\paragraph{Sunlight.} Radiation pushes small fragments outward and can move the apparent date of O by about \nSunO\ days. With this force, and a thermal force along the orbit of up to a tenth of it, the best mass lies between \nSunLo\ and $\nSunHi\times10^{11}$~kg. The envelope of the nominal 95\% mass intervals across these cases and the baseline is $\nMassLo$ to $\nMassHi\times10^{11}$~kg. It does not cover alternative release histories, source selection or uncertainty in the launch model.
+
+\paragraph{What it means.} A strengthless body with this spin needs at least 1,600~kg/m$^3$~\cite{jewitt}. The mass then allows a radius of at most \nRadiusLow~m, which requires a reflectivity of at least \nAlbedoLow\ instead of 0.05. At 2,500~kg/m$^3$, typical of stony asteroids, the radius is \nRadiusHigh~m and the reflectivity \nAlbedoHigh. Two members of its asteroid family have the colors of bright, stony asteroids~\cite{novakovic}.
+
+\section{Predictions}
+
+331P is well placed in January and February 2027, at \nWindowDist\ times the Earth--Sun distance. Table~\ref{tab:2} gives the places of the fragments for 22 January. A deep Hubble image can check them. Heat measured in the infrared, for example by JWST, gives the size without assuming a reflectivity. A radius near 0.8~km at the assumed density would challenge the common-date mass model. Light curves from several directions give the spin axis.
+
+\begin{table}[t]
+\centering
+\caption{Predicted places on 22 January 2027 (0h UT), in arcseconds from 331P. Speeds in cm/s. The formal errors of the known bodies are 0.01 to 0.04~arcsec and do not include sunlight, which can add up to 0.1~arcsec.}
+\label{tab:2}
+\medskip
+\small
+\begin{tabular}{@{}lrrcclrrr@{}}
+\toprule
+Track & East & North & & Candidate & Score & Speed & East & North\\
+\midrule
+\rows{forecast}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations}
+
+The joint-fit residuals required scaling our adopted errors by \nScale. Model mismatch, correlated positions and source selection could affect these estimates. The letters were matched by eye to the published figure. The search for new fragments covers only one date and one plane. Fragments that left at another time are missed. The later 2024 images of B and C provide no test of the six proposed links here.
+
+\section*{Provenance and acknowledgements}
+
+The \href{https://archive.stsci.edu/}{Mikulski Archive for Space Telescopes} at the Space Telescope Science Institute (STScI) provided NASA/ESA Hubble Space Telescope observations. The Association of Universities for Research in Astronomy operates STScI under NASA contract NAS5--26555. The exposures are from programs 14192, 14475, 14798 and 15360 (PI M.~Drahus). We used JPL Horizons trajectories. The \href{https://github.com/fus3r/astronomy/tree/v1/preprints/331p}{source and data} include exposure IDs, the local test plans and a replay starting from the signal maps. It does not remeasure the calibrated detector pixels.
+
+\paragraph{AI assistance.} Riad Darwish used his AI research harness, which includes the Astra, Sol, Opus and Fable families, for analysis, code and manuscript preparation. This is a project-level credit. Model contributions have not been attributed to individual results. The author is responsible for this preprint.
+
+\begin{thebibliography}{9}
+\bibitem{jewitt}
+D.~Jewitt, J.~Li and Y.~Kim, \emph{Fragmenting active asteroid 331P/Gibbs}, \href{https://arxiv.org/abs/2111.09900}{arXiv:2111.09900}, 2021.
+
+\bibitem{hui}
+M.-T.~Hui and D.~Jewitt, \emph{Fragment dynamics in active asteroid 331P/Gibbs}, \href{https://arxiv.org/abs/2210.01432}{arXiv:2210.01432}, 2022.
+
+\bibitem{drahus}
+M.~Drahus, W.~Waniak and P.~Guzik, \emph{Detailed dynamics of the newborn asteroid family associated with P/2012 F5}, Asteroids, Comets, Meteors (2023), \href{https://www.hou.usra.edu/meetings/acm2023/pdf/2572.pdf}{abstract 2572}.
+
+\bibitem{moreno}
+F.~Moreno, J.~Licandro and A.~Cabrera-Lavers, \emph{A short-duration event as the cause of dust ejection from main-belt comet P/2012 F5 (Gibbs)}, Astrophys. J. Lett. \textbf{761} (2012), \href{https://doi.org/10.1088/2041-8205/761/1/L12}{L12}.
+
+\bibitem{stevenson}
+R.~Stevenson et al., \emph{Characterization of active main belt object P/2012 F5 (Gibbs)}, Astrophys. J. \textbf{759} (2012), \href{https://doi.org/10.1088/0004-637X/759/2/142}{142}.
+
+\bibitem{novakovic}
+B.~Novakovi\'c et al., \emph{Discovery of a young asteroid cluster associated with P/2012 F5 (Gibbs)}, \href{https://arxiv.org/abs/1401.2966}{arXiv:1401.2966}, 2014.
+\end{thebibliography}
+\end{document}

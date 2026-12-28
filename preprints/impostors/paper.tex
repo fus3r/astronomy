@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,breaklinks=true]{hyperref}
+\hypersetup{pdftitle={Planets or pairs of stars? An image test of 2,114 Gaia candidates},pdfauthor={Riad Darwish}}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovecaptionskip}{6pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\input{numbers}
+% The primitive \input can end a table row.
+\newcommand{\rows}[1]{\csname @@input\endcsname #1.tex }
+\title{Planets or pairs of stars?\\ An image test of 2,114 Gaia candidates}
+\author{Riad Darwish\thanks{Preprint, version 1. This work has not been peer reviewed.}}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The small astrometric wobble of a planet host can also arise from a pair of stars of similar brightness. For 2,114 Gaia DR4 planet candidates, we test whether image width varies with the orbital separation projected onto each scan. We also test the widths of spectral lines where available. Under the published orbits and our response model the combined rules disfavor a near-equal stellar pair in \nCleared\ systems. We flag \nPairs\ candidate pairs for follow-up and leave \nUndecided\ systems open, including \nProvisional\ provisional flags. Excluding that one explanation does not establish a planet. An early image score ranks double-lined systems above single-lined systems in \nBlindRight\ of \nBlindAll\ comparisons among 22 reserved cool stars with Keck classifications. The final rules were chosen later. The two Gaia tests agree in \nBothAgree\ of \nBothDecide\ joint decisions, only \nBothDecidePair\ of which are positive in the images. A model calibrated on known doubles puts the fraction of true pairs among the stronger flags between \nShareNamedLo\% and \nShareNamedHi\%. Ground-based spectra can test individual classifications.
+\end{abstract}
+
+\section{Introduction}
+
+Gaia DR4 lists about 8,200 planet candidates found from the motion of their stars~\cite{catalog}. The catalog names near-equal pairs as the main false positive. For part of the stars it gives a probability $p_{\rm dark}$ that the companion is dark, from the star's place in the color and brightness diagram. Marcussen and Albrecht~\cite{ma} described these impostors in the previous release, and a later study found 13 of them among 20 candidates~\cite{marcussen}. Petigura et al.~\cite{geodes} took Keck spectra of 72 candidates and found double lines in 16 of 24 cool stars.
+
+Marquart~\cite{marquart} showed that close pairs broaden Gaia's epoch images, released the image library used here and a catalog of pairs, and noted that the images can test planet hosts directly. The registered student project GAIA-FP~\cite{gaiafp} planned a similar test on spectral line widths. Our contribution is a catalog of candidate-level scores and comparisons. We make no claim to priority for the image or spectral tests.
+
+\section{Two possible answers}
+
+Let the companion have mass ratio $q\le1$ and light ratio $\ell$. In units of the separation, the center of light circles the center of mass at the distance
+\[
+\delta=\frac{q}{1+q}-\frac{\ell}{1+\ell}.
+\]
+Gaia measures the size of this circle. The period, the mass of the star and the parallax give the separation, so $\delta$ is known for each candidate. Its median here is \nWobbleMedian. The image of an equal pair is wider than that of one star by an amount we call 1. A companion with light ratio $\ell$ adds $4\ell/(1+\ell)^2$.
+
+\begin{theorem}[A small wobble leaves two answers]\label{thm:1}
+Suppose $0\le q\le 1$ and $0\le\ell\le q^2$. If $\delta\le\tfrac1{20}$, the normalized added width is at most 0.015 or at least 0.95. If $\delta\le\tfrac1{10}$, it is at most 0.08 or at least 0.79.
+\end{theorem}
+
+The bound on light is an astrophysical assumption. It need not describe every star or multiple system. Lean checks the inequalities given that assumption. In the catalog, 2,113 objects have $\delta\le 1/10$, including \nWobbleTwentieth\ at or below $1/20$. Gaia-ASOI-05335 lacks a usable measurement here. The theorem constrains a noiseless two-body model. It does not validate any individual orbit or assign a unique companion type.
+
+\section{The image test}
+
+Each time a star crosses Gaia's focal plane, several detectors record its image along the scan. We measure the width of each image against Marquart's image of a single star on the same detector. For each pass the published orbit gives the separation of a would-be pair along the scan, and from it the expected extra width. We then regress the measured widths on the expected ones. The same regression fits the telescope, the detector, the position of the star in its window, slow drifts and any constant elongation of the source. The slope is the \emph{gain}. Its error comes from leaving out one day at a time.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/example.pdf}
+\caption{Extra image width in each pass against the width expected of an equal pair on the published orbit, after removing the instrument terms from both. Gray points are single passes. Colored points are medians of equal groups, with their errors.}
+\label{fig:1}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Labels from the images. The full rules, with two rare labels that no star received here, are in the code. Cleared excludes a near-equal pair. It does not confirm a planet.}
+\label{tab:1}
+\medskip
+\small
+\begin{tabular}{@{}lp{.78\linewidth}@{}}
+\toprule
+Label & Rule\\
+\midrule
+Pair & Gain above 0.4 and at least 3 standard errors from zero, whichever day is left out. It is called provisional unless both telescopes give more than 0.4 and the result stays above 3 standard errors when more instrument terms are fitted.\\
+Cleared & Gain plus 3 standard errors below 0.4, and one of two safeguards. Either the errors of the published orbit could not have hidden a pair, or the images do not broaden on any orbit.\\
+Undecided & Everything else.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Validation on stars with known answers}
+
+\paragraph{Keck, before the labels were opened.} An earlier form of the score was fixed on two stars and then ranked the other 22 cool stars of Petigura et al.~before we opened their classifications. It placed a double-lined star above a single one in \nBlindRight\ of \nBlindAll\ comparisons between 14 double-lined and eight single-lined stars. The comparisons share stars. The size of the orbit alone reaches \nSizeRight. The present rule was set after these labels were open. Across all 24 cool stars, including the two development stars, it calls \nKeckDoubleTwin\ of the \nKeckDouble\ double-lined stars pairs and clears none. It clears \nKeckSingleCleared\ of the \nKeckSingle\ single ones and calls none a pair.
+
+\paragraph{New stars.} Among candidates we had not measured before the rule was fixed, \nKnownPlanets\ are known planet systems and \nKnownDoubles\ are marked double-lined in the catalog. The images clear \nKnownPlanetsClear\ of the planet systems and call none a pair. They call \nKnownDoublesPair\ of the double-lined stars pairs and clear none. The Gaia team also took spectra of a few candidates (Table A.1 of the catalog paper). We compared them after the fact. Of its \nFollowPlanets\ validated planets on our list, \nFollowPlanetsClear\ are cleared and none is called a pair. Of its \nFollowDoubles\ double-lined stars, \nFollowDoublesPair\ are called pairs and none is cleared.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/decision.pdf}
+\caption{Gain and error for every candidate with enough passes. The shaded regions show where a star can be cleared or called a pair. Further conditions apply, so a point inside a region may still be undecided. The counts at right leave out stars measured before the rule was fixed.}
+\label{fig:2}
+\end{figure}
+
+\paragraph{Wrong orbits.} We gave each star ten orbits with a random phase and direction. Stars not flagged on their own orbit were called a pair in \nScrTwinRate\% of these trials, and in \nScrNamedRate\% after the stricter check. That predicts about \nFalseNamedAll\ false names among the \nPairs. A second estimate needs no simulation. On a correct orbit a real pair cannot narrow the images, so a strong negative gain is always false. There are \nNegTwin\ of them, and \nNegNamed\ pass the mirror image of the stricter check. The two estimates agree. Orbits placed on 240 random stars gave a pair in \nNullRate\% of \nNullPairings\ trials.
+
+\paragraph{Hidden pairs.} We added an artificial pair to every cleared star, on five orbits drawn from the published errors. The star would still have been cleared in \nInjectedClearRate\% of \nInjected\ trials.
+
+\section{A second test from the spectra}
+
+The two stars of a pair also move at different speeds along the line of sight, so their combined spectral lines widen and narrow with the orbit. We measured line widths in Gaia's epoch spectra for the brighter candidates and regressed them on the widths expected from the same published orbit. Gaia's spectrograph has no slit, so a separation on the sky also shifts the spectrum. We include that term. These rules too were fixed before any survey spectrum was opened.
+
+Both tests reach a decision for \nBothDecide\ stars and agree on \nBothAgree. The exception is Gaia-ASOI-\nConflictNames. Its images give $\nConflictGain\pm\nConflictErr$ and its spectra \nConflictRv\,$\pm$\,\nConflictRvErr. The image signal is weak and fails the stricter check of Table~\ref{tab:1}, so the spectra are probably right. The agreement says little about pairs, because only \nBothDecidePair\ of the \nBothDecide\ stars are pairs in the images.
+
+The Doppler term alone averages $\nDopPair\pm\nDopPairErr$ for the \nDopPairN\ image pairs with spectra and $\nDopClear\pm\nDopClearErr$ for the \nDopClearN\ image-cleared stars.
+
+\paragraph{How many named pairs are real?} We asked this after the labels were final. A real pair gives less than 1 when its published orbit is a little wrong or its stars are unequal. The stars that Keck sees double provide the yardstick. By that measure the named pairs should average \nShareNamedPair\ if all were real, and they give $\nShareNamedMean\pm\nShareNamedErr$. The provisional ones should give \nShareProvPair\ and give $\nShareProvMean\pm\nShareProvErr$. Most provisional pairs are therefore false, and we do not count them as pairs. A mixture of real pairs and single stars fits the named ones with a real share of \nShareNamed\% (95\% interval \nShareNamedLo\ to \nShareNamedHi\%).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/spectra.pdf}
+\caption{Left, gains from the images and the spectra for stars with errors below 0.2 in both. Right, the part of the spectral gain that comes from the Doppler shift alone, which owes nothing to the image of the star. Stars are weighted by their precision.}
+\label{fig:3}
+\end{figure}
+
+\section{Survey results}
+
+We combine a positive test with a second positive or inconclusive result, and apply the same logic to clearances. We reserve the weaker image-only flags as provisional. In the released table the field \texttt{status} distinguishes these from the stronger candidates. The open group contains 1,373 undecided cases, 16 provisional flags, one conflict and one unmeasured star.
+
+\begin{table}[t]
+\centering
+\caption{Final labels. The groups were set before any image was scored. The first has a published $p_{\rm dark}$ and passed that study's selection. The second and third are other candidates from the main catalog, chosen because a pair would be easiest to see there.}
+\label{tab:2}
+\medskip
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Group & Stars & Pairs & Provisional & Cleared & Conflict & Undecided\\
+\midrule
+\rows{counts}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Where the pairs are.} The fair place to count is among systems wide enough that a pair would show whatever the answer. Of \nWideAllN\ such stars, \nWideAllPair\ are pairs and \nWideAllClear\ are cleared. The share of pairs is \nWideRedShare\% for red stars (95\% interval \nWideRedLo\ to \nWideRedHi\%) and \nWideBlueShare\% for bluer ones (\nWideBlueLo\ to \nWideBlueHi\%). Petigura et al. found the same contrast with Keck.
+
+\paragraph{Pairs among the published dark companions.} The table of dark companions was built to exclude pairs. We could measure \nCoveredD\ of its stars. We clear \nClearD\ and name \nPairsD\ as pairs, of which wrong orbits should give about \nFalseNamedD. The spectra do not support the \nShareDarkN\ of them found in the images. As a group these average $\nShareDarkMean\pm\nShareDarkErr$ where real pairs would give \nShareDarkPair. Table~\ref{tab:3} is a list of targets, not of established pairs.
+
+The strictest part of that table, the gold sample, passes well. Of its \nGoldStars\ stars we clear \nGoldClear\ and name \nGoldPairs, where false alarms alone would give about \nFalseNamedGold. The spectrum of that one star, Gaia-ASOI-00218, shows no widening either ($0.06\pm0.13$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/shares.pdf}
+\caption{Share of pairs among the wide systems, where a pair would broaden the images enough to be seen whatever the answer. Bars are 95\% intervals. Gray ticks count every star that is not cleared as a pair, which is the most the data allow.}
+\label{fig:4}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Stars of the published dark-companion table that the tests call pairs. Mass is the published value for a dark companion. An equal pair has a gain near 1 in both columns.}
+\label{tab:3}
+\medskip
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Gaia-ASOI & Source & $G$ & Period (d) & Mass ($M_{\rm J}$) & $p_{\rm dark}$ & Gain, images & Gain, Doppler\\
+\midrule
+\rows{pairs}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Expectations fixed in advance}
+
+We wrote down beforehand what a working test should show. Table~\ref{tab:4} compares this with the outcome.
+
+\begin{table}[t]
+\centering
+\caption{Expectations fixed before the survey was scored, and the outcome.}
+\label{tab:4}
+\medskip
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Expected & Found\\
+\midrule
+At most two known planet systems called pairs & \nKnownPlanetsPair\ of \nKnownPlanets\\
+At least half of the known planet systems cleared & \nKnownPlanetsClear\ of \nKnownPlanets\ (\nKnownPlanetsShare\%)\\
+No star marked double-lined cleared & \nKnownDoublesClear\ of \nKnownDoubles\\
+Images and spectra agree on at least 95\% & \nBothAgree\ of \nBothDecide\\
+Fewer than one pair in ten in the gold sample & \nWideGoldPair\ of \nWideGoldN\ wide systems\\
+More pairs among red stars & \nWideRedPair\ of \nWideRedN\ against \nWideBluePair\ of \nWideBlueN\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All six came out as expected. Two other things did not. We had not foreseen that the provisional class would fail. And we had planned to average the Doppler gain over the image pairs that the spectra leave undecided. That average is \nDopPairFaint, but it is biased low, because the clearest pairs have already been taken out of it.
+
+\section{Limitations}
+
+\paragraph{Most stars remain undecided.} The test needs an orbit that is large on the sky. An undecided star is no evidence either way.
+
+\paragraph{The published orbit has to be right.} Two candidates are pairs already resolved from the ground, Gaia-ASOI-06710 (WDS 05085$-$2102) and Gaia-ASOI-00007 (WDS 00315$-$6257 F). Their images broaden, but not at the published times. Our rule leaves both undecided. Other pairs with wrong orbits are probably hidden in the same way.
+
+\paragraph{A third star is not excluded.} Gaia-ASOI-07851 has a double-lined orbit of 3.37 days in Gaia DR3. Its 1,800-day wobble must come from another body, and the published mass is too low. Our test asks only about a pair on the published orbit.
+
+\paragraph{Brightness does not help.} An equal pair should be 0.75~mag brighter than a single star of its color. The pairs named from the images are brighter by only \nBrightPair~mag. The \nBrightDoubleN\ stars marked double-lined show the same shortfall, with \nBrightDouble~mag, so the way the catalog was selected probably removes bright pairs. The check does not decide.
+
+\paragraph{Shared instrument.} Images and spectra come from one spacecraft and share scan directions and dates. They use different detectors.
+
+\paragraph{Selection.} The survey favors bright, nearby and wide systems. Its shares do not describe the full catalog. A cleared star can still have a wrong orbit or a wrong mass.
+
+\section*{Provenance and acknowledgements}
+
+This research uses data from the European Space Agency's \href{https://www.cosmos.esa.int/gaia}{Gaia} mission. The \href{https://www.cosmos.esa.int/web/gaia/dpac/consortium}{Gaia Data Processing and Analysis Consortium} (DPAC) processed these data with funding from national institutions, particularly those participating in the Gaia Multilateral Agreement. The \href{https://github.com/fus3r/astronomy/tree/v1/preprints/impostors}{catalog, code and local test plans} include measurements derived from Gaia DR4. T.~Marquart's line spread function library is distributed with its MIT license. Keck classifications are from Petigura et al.~\cite{geodes}. The numerical replay begins with extracted widths. The formal proofs are in \texttt{TwoAnswers.lean}.
+
+\paragraph{AI assistance.} Riad Darwish used his AI research harness, which includes the Astra, Sol, Opus and Fable families, for analysis, code and manuscript preparation. This is a project-level credit. Model contributions have not been attributed to individual results. The author is responsible for this preprint.
+
+\begin{thebibliography}{9}
+\bibitem{catalog}
+A.~Sozzetti et al.\ (Gaia Collaboration), \emph{Gaia Data Release 4: The Exoplanet Candidate Catalogue}, \href{https://arxiv.org/abs/2612.15775}{arXiv:2612.15775}, 2026.
+
+\bibitem{ma}
+M.~L.~Marcussen and S.~H.~Albrecht, \emph{Spectroscopic follow-up of Gaia exoplanet candidates}, \href{https://arxiv.org/abs/2305.08623}{arXiv:2305.08623}, 2023.
+
+\bibitem{marcussen}
+M.~L.~Marcussen et al., \emph{Radial velocity follow-up of Gaia astrometric substellar companions}, \href{https://arxiv.org/abs/2609.08590}{arXiv:2609.08590}, 2026.
+
+\bibitem{geodes}
+E.~A.~Petigura et al., \emph{Twin binaries are rare among Gaia's G dwarf planet candidates and common among M dwarfs}, \href{https://arxiv.org/abs/2612.37897}{arXiv:2612.37897}, 2026.
+
+\bibitem{marquart}
+T.~Marquart, \emph{It takes two to broaden: close pairs in Gaia DR4 epoch images}, \href{https://arxiv.org/abs/2612.32202}{arXiv:2612.32202}, 2026.
+
+\bibitem{gaiafp}
+\emph{GAIA-FP}, project registered on the Open Science Framework, October 2026, \href{https://github.com/omaraabdul10-coder/GAIA-FP}{code repository}.
+\end{thebibliography}
+\end{document}

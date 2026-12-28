@@ -1,0 +1,11 @@
+# Addendum: a sixth body and the published letters
+
+27 December 2026, 23:28 UTC. Written after the repeat visits of 28 December 2015 and 2 June 2018 were opened with the [frozen test](gibbs-links.md), and before any July 2018 strip was read. One July file had been downloaded and was unopened.
+
+**Outcome of the two repeat visits.** December 2015: all five fragments pass. June 2018, with half the exposures of May: F2 and F3 pass, F4 has p = 0.011 against a limit of 0.01, F1 has p = 0.05, and F5 fails with a signal of −1.2 where about 3 was expected.
+
+**Sixth body.** The first search left out everything within 1.2 arcsec of the primary. I have now compared all lettered sources of Figure 2 in the [discovery paper](https://arxiv.org/abs/2111.09900) with one another ([gibletters.py](gibbs/gibletters.py)). Source E of December 2015, source K of 2017 and an unlettered source of May 2018 at 0.24 of A's distance on the other side of the primary lie on one orbit, released on 19 June 2011 (17 to 21 June) at 13.8 cm/s. Its error is set to 0.02 arcsec because E and K are close to the primary. It was not used in any frozen prediction so far. At its predicted place on 28 December 2015 the signal is 6.3. In February 2016 it is too close to the primary to be seen.
+
+**Letters.** Of 600 triples of sources from 2015, 2017 and 2018, six have a chi-square of at most 2.0 per degree of freedom and the next has 4.7. The six use each source once and include all six sources of May 2018. They are G–M, E–K, I–P–S, F–N, J and R, where J and R are joined to unlettered sources. If they hold, 19 letters stand for at most 14 bodies.
+
+**Added July test.** [gibtest6.py](gibbs/gibtest6.py) applies the frozen rule to the sixth body at the place in [track-predictions-6.csv](gibbs/track-predictions-6.csv), idnt54 and idnt55 combined. It is reported separately and does not count toward the frozen criterion of two passes among F1, F3, F4 and F5.
