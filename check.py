@@ -83,6 +83,9 @@ def gibbs(data):
     values = [sum(orbit[:4]) / 2, sum(orbit[4:]) / sqrt(2)]
     check(len(det) == 42 and min(orbit) > 0 and [round(x, 2) for x in values] == [3.05, 4.34],
           "2024 detector scores changed")
+    earlier = [r for r in rows(late / "timeline.csv") if r["track"] == "F6"]
+    check(len(earlier) == 13 and sum(r["used_in_fit"] == "True" for r in earlier) == 9
+          and all(float(r["score"]) > 0 for r in earlier), "F6 visit results changed")
     grid = rows(late / "geometry-grid.csv")
     check(len(grid) == 625 and all(r["nearest"] == "K" for r in grid), "K refit check changed")
     print("     2024    inconclusive window test, 6 positive orbit scores, K nearest at 625/625 trial pairs")

@@ -50,6 +50,21 @@ All [six groups of seven exposures](native-orbits.csv) give positive F6 scores. 
 
 **Artificial sources.** We added scaled, Poisson-sampled copies of each visit's nucleus profile to the registered images at displaced positions. We left the noise reference and comparison distribution fixed. These [trials](injections.csv) approximate recovery after resampling. At the distance of F6, the original two-visit test recovered 10/71 at 0.3% contrast and 17/71 at 0.6%. At the latter contrast, only 17 locations had both complete windows and all half-visit values. The [summary](sensitivity.csv) separates losses from masking and from the score thresholds. The single-visit rows for n4 are diagnostic only. Failure to recover O does not settle the mass question.
 
+## Did the earlier visits show a signal?
+
+We later applied the same fixed-position detector calculation to all 165 earlier exposures. The [visit table](timeline.csv) covers F6 and O across 13 visits, including the two in 2024. The column `used_in_fit` records whether a position from that visit contributed to the track fit. The earlier images had already been searched and helped select the tracks. None of these measurements constitutes a new blind test.
+
+For F6, 206 of the 207 exposures have enough valid detector pixels. One frame from March 2017 falls short. The scores are positive in all 13 visits. Nine supplied fitted positions. Of the remaining four, two are the 2024 visits analyzed above. Here are the other two.
+
+| Date | Exposures | Distance from nucleus | Score | Directions at least this high | First / second part |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 13 February 2016 | 24 | 0.471 arcsec | 2.81 | 37/571 | 3.30 / 0.67 |
+| 2 June 2018 | 5 | 4.474 arcsec | 3.25 | 13/565 | 1.08 / 3.31 |
+
+The first location is close to the bright nucleus. The second visit splits into groups of only two and three exposures. The outlier screen leaves the scores at these two positions unchanged but reduces the comparison counts at least as high to 0/571 and 2/565. This sensitivity to outliers matters. Neighboring directions share many of the same pixels, particularly near the nucleus. We treat both visits as supporting diagnostics.
+
+The [exposure table](earlier-frames.csv) and [rotated scores](earlier.npz) retain both tracks. For each earlier image, the script reads the cached detector rows, selects a region centered on the measured nucleus and uses the median absolute deviation of finite, unflagged pixels scaled by 1.4826 to estimate the sky scatter. Only available detector pixels count toward a rotated measurement.
+
 ## Reproduction
 
 Use the [331P environment](../README.md#reproduction) from this directory. The following commands use only supplied files.
@@ -58,6 +73,7 @@ Use the [331P environment](../README.md#reproduction) from this directory. The f
 python3 forecast.py
 python3 measure.py
 python3 native.py
+python3 earlier.py
 python3 astrometry.py
 python3 inject.py
 python3 figures.py
@@ -77,6 +93,8 @@ python3 figures.py --images DIRECTORY
 ```
 
 The computed stacks compensate for the predicted motion during each visit. The [existing imaging functions](../code/gibimage.py) supply the coordinate transformation, noise-weighted stacking and outlier rejection. The [new calculation](measure.py) standardizes a filtered map separately for each visit and each chronological half. It uses the same full-visit residual motion and ring center for both halves. Rotated controls use the same maps.
+
+To regenerate the earlier exposure scores, first [rebuild the 2015–2018 maps](../README.md#reproduction), keeping both the pixel strips and the cached byte ranges. Run `python3 earlier.py --pixels /path/to/that/workdir` from this directory. This step uses separate inputs from the 42 later subarrays.
 
 The [retrieval command](retrieve.py) verifies the archived product hashes. It downloads missing files only. Allow about 120 MB for images and 300 MB for working arrays. The starting nucleus positions, sky scatter and file identifiers are supplied in the manifest. The [astrometry](astrometry.py) calculation refines the nucleus centers locally. None of the scripts recalibrates the exposures. For the [sequence](sequence.pdf), the last two fields use the screened frames at F6 throughout the displayed region. Each field uses the same fixed center as the unscreened detector check.
 

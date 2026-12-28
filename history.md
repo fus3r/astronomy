@@ -1,5 +1,9 @@
 # Release history
 
+## [v1.2.1](https://github.com/fus3r/astronomy/tree/v1.2.1) · 28 December 2026
+
+The [13-visit comparison](preprints/331p/hst2024/README.md#did-the-earlier-visits-show-a-signal) applies the 2024 detector method to all earlier exposures. It marks the visits used in fitting each track. The observations close to the nucleus in February 2016 and the five exposures in June 2018 give positive scores for F6. This retrospective calculation leaves both the original test decision and the v1.2 manuscripts unchanged.
+
 ## [v1.2](https://github.com/fus3r/astronomy/tree/v1.2) · 28 December 2026
 
 The [2024 Hubble supplement](preprints/331p/hst2024/note.pdf) reports a candidate counterpart to E–K. The [original test](https://github.com/fus3r/astronomy/tree/e1d9b867a089e12cd405526825d1e735c88384ef/preprints/331p/hst2024) was inconclusive. A [separate detector measurement](https://github.com/fus3r/astronomy/tree/1dcab3c21aa3a1425f8cf15dcaaa1994b6e94df1/preprints/331p/hst2024) was specified after seeing the masked images. The [results](preprints/331p/hst2024/) include all covered tracks, artificial-source tests, outlier checks and the effect of the search location on recovering K. This release contains version 1.1 of preprint 001 and leaves 002, 003 and the Keck supplement unchanged.
