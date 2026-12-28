@@ -142,7 +142,37 @@ def spin(data):
     print(f"004  Spin    {len(delta)} dates, {mean:.4f} mag advantage, 17/18 W1 visits and one tie")
 
 
+def arm(data):
+    table = rows(data / "omissions.csv")
+    groups = rows(data / "pixel-groups.csv")
+    durations = [float(r["seconds"]) for r in rows(data / "frames.csv")]
+    check(len(durations) == 36 and sum(durations) == 430, "Unexpected exposures")
+    for profiles, first, count in (("2", 16, 13916802008), ("45", 11, 389329652)):
+        v = [r for r in table if r["profiles"] == profiles]
+        check(next(int(r["omitted"]) for r in v if float(r["minimum"]) < 0) == first,
+              "Sign reversal changed")
+        check(sum(int(r["usable"]) for r in v[:first]) == count and
+              all(r["usable"] == r["possible"] for r in v[:first]), "Missing subsets")
+        witness = set(map(int, v[first]["witness"].split()))
+        check(len(witness) == first, "Invalid deletion witness")
+        for omissions, row in ((set(), v[0]), (witness, v[first])):
+            totals = {}
+            for r in groups:
+                if r["profiles"] != profiles:
+                    continue
+                j, i, mask = int(r["pointing"]), int(r["index"]), int(r["mask"])
+                t = 18*j+i
+                terms = totals.setdefault((j, mask), [0., 0.])
+                if t+1 not in omissions and mask & (1 << i):
+                    terms[0] += float(r["weighted_rate"])*durations[t]
+                    terms[1] += durations[t]
+            value = sum(a/b for a, b in totals.values())
+            check(abs(value-float(row["minimum"])) < 1e-10, "Exposure witness failed")
+        print(f"005  Arm     {profiles} optical profiles, {count:,} omissions before first reversal at {first}")
+
+
 if __name__ == "__main__":
     inputs()
-    for topic, test in (("331p", gibbs), ("wc510", wc510), ("impostors", gaia), ("6993-spin", spin)):
+    for topic, test in (("331p", gibbs), ("wc510", wc510), ("impostors", gaia), ("6993-spin", spin),
+                        ("6993-arm", arm)):
         test(ROOT / "preprints" / topic / "data")

@@ -1,6 +1,6 @@
 name = "astronomy"
 version = "0.1.0"
-defaultTargets = ["TwoAnswers","DoubleOccultation","ScanLong","ScanCross","Spin"]
+defaultTargets = ["TwoAnswers","DoubleOccultation","ScanLong","ScanCross","Spin","Sector","Foreground","Response"]
 
 [[require]]
 name = "mathlib"
@@ -28,3 +28,21 @@ name = "TwoAnswers"
 
 [[lean_lib]]
 name = "Spin"
+
+[[lean_lib]]
+name = "Trail"
+
+[[lean_lib]]
+name = "Grid"
+
+[[lean_lib]]
+name = "Paired"
+
+[[lean_lib]]
+name = "Sector"
+
+[[lean_lib]]
+name = "Response"
+
+[[lean_lib]]
+name = "Foreground"

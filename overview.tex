@@ -4,39 +4,24 @@
 \usepackage{lmodern,microtype,booktabs}
 \usepackage[dvipsnames]{xcolor}
 \usepackage[colorlinks=true,urlcolor=MidnightBlue]{hyperref}
-\hypersetup{pdftitle={Astronomy. Overview of four preprints},pdfauthor={Riad Darwish}}
+\hypersetup{pdftitle={Astronomy. Overview of five preprints},pdfauthor={Riad Darwish}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
-\newcommand{\paper}[2]{\href{https://github.com/fus3r/astronomy/blob/v2/preprints/#1/paper.pdf}{#2}}
-\newcommand{\repo}[2]{\href{https://github.com/fus3r/astronomy/tree/v2/#1}{#2}}
+\newcommand{\paper}[2]{\href{https://github.com/fus3r/astronomy/blob/v3/preprints/#1/paper.pdf}{#2}}
+\newcommand{\repo}[2]{\href{https://github.com/fus3r/astronomy/tree/v3/#1}{#2}}
 \begin{document}
 \begin{center}
   {\LARGE Astronomy}\\[6pt]
   {\large Riad Darwish}\\[3pt]
-  28 December 2026 \quad Version 2\\[7pt]
+  28 December 2026 \quad Version 3\\[7pt]
   \repo{CONTENTS.md}{Manuscript map}\quad
   \repo{preprints}{Data and calculations}\quad
   \repo{lean}{Formal proofs}
 \end{center}
 
-These studies use changes in brightness, motion and image shape to test physical explanations. Each heading links to the preprint. Each title links to the manuscript.
-
 \subsection*{001\quad \paper{331p}{Linking the fragments of asteroid 331P/Gibbs}}
 
-Hubble saw faint points along a trail of debris over three observing seasons. A search of 600 possible tracks yields six proposed matches. If the identifications hold, the 19 published labels describe at most 14 different bodies.
-
-\begin{center}
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Primary predictions for 3 July 2018 & G & J & F & R\\
-\midrule
-Peak score within 0.08 arcsec & 4.41 & 3.54 & 4.87 & 4.12\\
-Local threshold & 3.4 & 3.4 & 3.4 & 3.4\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-All four passed. July followed the last fitted positions by only six weeks. When we omitted the 2017 data, three of the six tracks missed their proposed nearest source. The \repo{preprints/331p/data/forecast.csv}{2027 positions} offer a longer test.
+Six candidate tracks emerge from 600 combinations of Hubble positions. All four later July predictions passed the local peak test. They were only six weeks beyond the fit. Three tracks failed when we left out 2017. The \repo{preprints/331p/data/forecast.csv}{2027 positions} offer a longer test.
 
 \subsection*{002\quad \paper{wc510}{Two orbits and two readings of the distant binary 2014 WC$_{510}$}}
 
@@ -50,6 +35,9 @@ Two stars of nearly equal brightness can mimic the small wobble of a planet host
 
 \subsection*{004\quad \paper{6993-spin}{Evidence for retrograde rotation of asteroid (6993)}}
 A model trained on Gaia and ZTF predicts changes in brightness on 454 dates. The retrograde fit reduces the mean error by 0.0225 mag relative to the prograde fit. Both TESS and WISE favor retrograde rotation. The \repo{preprints/6993-spin/data/forecast.csv}{21 December 2027 predictions} have opposite signs.
+
+\subsection*{005\quad \paper{6993-arm}{Can spherical ejecta explain the forward arm of asteroid (6993)?}}
+The arm exceeds the model bound for the tested optics and dynamics at zero extra error. With 45 optical profiles, the recorded contrast remains positive after any ten of the 36 exposures are dropped. Selection on these images prevents a statistical discovery claim.
 
 \bigskip\hrule\medskip
 {\small These preprints await independent review. Riad Darwish used his AI research harness, which includes the Astra, Sol, Opus and Fable families. The repository records \repo{PROVENANCE.md}{data sources} and \repo{history.md}{revisions}.}

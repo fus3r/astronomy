@@ -1,3 +1,6 @@
+import Sector
+import Foreground
+import Response
 import Spin
 import TwoAnswers
 import DoubleOccultation
@@ -12,3 +15,16 @@ import ScanCross
 #print axioms ScanBound.Data.Long.observed
 #print axioms ScanBound.Data.Cross.observed
 #print axioms Spin.transfer
+#print axioms Trail.Weighted.row
+#print axioms Trail.Weighted.strip
+#print axioms Trail.Weighted.mixture
+#print axioms Trail.Grid.robust
+#print axioms Trail.Foreground.frame
+#print axioms Trail.Optics.detector
+#print axioms Trail.perturbed_fraction
+#print axioms Trail.Sector.localization
+#print axioms Trail.Sector.coordinates
+#print axioms Trail.Sector.no_sky
+#print axioms Trail.Sector.sky_tenth
+#print axioms Trail.Sector.wide_no_sky
+#print axioms Trail.Sector.wide_sky_tenth

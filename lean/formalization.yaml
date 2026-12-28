@@ -30,3 +30,27 @@ papers:
       - number: 1
         source: Spin.lean
         declarations: [Spin.transfer]
+  - paper: ../preprints/6993-arm/paper.pdf
+    family: "005"
+    theorems:
+      - number: 1
+        source: Paired.lean
+        declarations: [Trail.Weighted.row, Trail.Weighted.strip, Trail.Weighted.mixture]
+      - number: "Sections 3 and 4"
+        source: Sector.lean
+        declarations: [Trail.Sector.localization, Trail.Sector.coordinates]
+      - number: "Section 4"
+        source: Grid.lean
+        declarations: [Trail.Grid.robust]
+      - number: "Section 4"
+        source: Response.lean
+        declarations: [Trail.Optics.detector]
+      - number: "Section 4"
+        source: Trail.lean
+        declarations: [Trail.perturbed_fraction]
+      - number: "Table 1"
+        source: Sector.lean
+        declarations: [Trail.Sector.no_sky, Trail.Sector.sky_tenth, Trail.Sector.wide_no_sky, Trail.Sector.wide_sky_tenth]
+      - number: "Lemma 1"
+        source: Foreground.lean
+        declarations: [Trail.Foreground.frame]

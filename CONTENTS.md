@@ -1,6 +1,6 @@
 # Astronomy manuscript collection
 
-**Four preprints and two supplements** · [Overview PDF](overview.pdf) · [Verification](README.md#checking-a-result) · [Release history](history.md)
+**Five preprints and two supplements** · [Overview PDF](overview.pdf) · [Verification](README.md#checking-a-result) · [Release history](history.md)
 
 ## 001. Fragment dynamics
 
@@ -51,3 +51,11 @@ An early image score ordered 111 of 112 double-lined versus single-lined compari
 Two optical solutions predict 2,600 changes of magnitude at other stations. The retrograde fit has a lower mean error both before 2009 and from 2009 through 2025. A separate period search using those changes alone recovers a similar phase history. The resulting two-peak model explains 31.1% of the weighted TESS variation in the three comparison sectors, versus 12.2% for the prograde model. The paper bounds the score of a restricted family of near-polar prograde solutions between sampled periods.
 
 [Guide and citation](preprints/6993-spin/) · [TeX](preprints/6993-spin/paper.tex) · [Test before scoring](https://github.com/fus3r/astronomy/tree/217184473745015877dfa2f1fac785b66fdacbc7/preprints/6993-spin) · [Scores](preprints/6993-spin/data/era.csv) · [Code](preprints/6993-spin/replay.py) · [Proof](lean/Spin.lean)
+
+## 005. Dust dynamics
+
+### [Can spherical ejecta explain the forward arm of (6993) 1995 BJ4?](preprints/6993-arm/paper.pdf)
+
+A comparison at equal projected elliptical radii constrains even hollow shells of ejected dust. With the sky retained and extra errors set to zero, the excess corresponds to 5.52% or 3.06% of the weighted light, depending on the optical family. Both figures use corrected detector weights after an earlier calibration check failed. The comparison was developed on the same Hubble images. A different viewing angle would test the interpretation.
+
+[Guide and citation](preprints/6993-arm/) · [TeX](preprints/6993-arm/paper.tex) · [Hubble reduction](preprints/6993-arm/detector.py) · [Grid checks](preprints/6993-arm/refined.py) · [Orbit](preprints/6993-arm/refined/) · [Proofs](lean/README.md)

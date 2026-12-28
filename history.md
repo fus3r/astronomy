@@ -1,5 +1,9 @@
 # Release history
 
+## [v3](https://github.com/fus3r/astronomy/tree/v3) · 28 December 2026
+
+[Preprint 005](preprints/6993-arm/paper.pdf) tests spherical ejection in the 11 November Hubble visit. Replacing the first frame's translated sky map by individual maps invalidated the original filters in both families. The release includes the [failed check and correction](preprints/6993-arm/README.md#rebuild-the-hubble-measurement), [frame omissions](preprints/6993-arm/data/omissions.csv), trajectory checks and conditional proofs. The earlier diagnostic tables retain their original calibration.
+
 ## [v2](https://github.com/fus3r/astronomy/tree/v2) · 28 December 2026
 
 [Preprint 004](preprints/6993-spin/paper.pdf) reports a spin-sense test for asteroid 6993. The [public predictions and rule](https://github.com/fus3r/astronomy/tree/217184473745015877dfa2f1fac785b66fdacbc7/preprints/6993-spin) preceded scoring the archival pairs. The frequency search, tilt bound and triple test followed. Earlier local TESS and WISE results had already been seen. The [future brightness changes](preprints/6993-spin/data/forecast.csv) include a test on 21 December 2027.

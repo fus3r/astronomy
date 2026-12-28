@@ -1,0 +1,323 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,breaklinks=true]{hyperref}
+\hypersetup{pdftitle={Can spherical ejecta explain the forward arm of (6993) 1995 BJ4?},pdfauthor={Riad Darwish}}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovecaptionskip}{6pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\renewcommand{\topfraction}{.85}
+\renewcommand{\textfraction}{.1}
+\newcommand{\as}{^{\prime\prime}}
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\unitrate}{\ensuremath{\mathrm{e^-}\,\mathrm{s}^{-1}\,\mathrm{pixel}^{-1}}}
+\title{Can spherical ejecta explain the\\ forward arm of (6993) 1995 BJ$_4$?}
+\author{Riad Darwish\thanks{Preprint, version 1. This work has not been peer reviewed.}}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can a cloud of hollow shells produce the narrow feature ahead of active asteroid (6993)? We derive a brightness inequality for spherical ejection after escape. It permits arbitrary mixtures of release dates, speeds and radiation pressures in a specified domain. In 36 Hubble exposures the forward arm is brighter than this model allows if the adopted calibration and error assumptions hold. Using each exposure's own sky coordinates invalidated the original detector weights. After correcting the weights we obtain conditional discrepancies of 5.52\% and 3.06\% of the weighted central light for two and 45 optical profiles, retaining all sky counts and setting additional errors to zero. The latter contrast stays positive under every omission of up to ten exposures with the filter fixed. A nonnegative quadratic foreground, even one changing in each exposure, can only reduce the signed measurement. Selection on the same images and unresolved instrumental errors prevent a calibrated discovery claim. The test constrains the distribution of light. It cannot identify what launched the dust.
+\end{abstract}
+
+\section{Introduction}
+
+Clark et al.~\cite{clark} discovered activity on this known asteroid and traced it back to 25 June 2026. Ground photometry followed near opposition~\cite{husarik}. Hubble program 18495, led by J.~Agarwal~\cite{hst}, observed the debris on 11 November. A long trail at left in Figure~\ref{fig:1} is accompanied by a much fainter feature at right. A grain's position ahead of the nucleus is a projection. It need not lie sunward in space.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/sky.pdf}
+\caption{Hubble WFC3/UVIS F350LP, 430 seconds of exposure over 41 minutes. The white frame marks the support of the positive test before smoothing. The display uses the recorded pixel footprints, a $0.075\as$ Gaussian and an inverse hyperbolic sine stretch. Bright pixels in the display are clipped. The calculation uses calibrated detector samples.}
+\label{fig:1}
+\end{figure}
+
+At the adopted distance of 1.869 au, $1\as$ spans about 1,355 km. Take $x$ along position angle $74.412^\circ$ east of north and $y$ along $164.412^\circ$. The test covers $2.4\le x\le8.6$ and $-0.36\le y\le0.24$ in arcseconds. The question is whether material launched equally in all directions could place this much light in such a narrow region. The direction, support and comparison weights were developed after inspection.
+
+\section{A comparison that also covers hollow shells}
+
+At a fixed release time and grain size, a spherical distribution of velocities can have almost all its light at one speed. A thin shell looks brighter near its limb. Comparing the center with the local average, or assuming that brightness falls with radius, would miss this possibility. Instead we compare \emph{the same elliptical radius} on three rows.
+
+Let one component of the projected light have arbitrary nonnegative measurable profile $F(R^2)$ with
+\[
+  U=x+d+py,\qquad R^2=U^2+q(y+b)^2,\qquad q>0 .
+\]
+An image displacement $(d_x,d_y)$ replaces $(d,b)$ by $(d-d_x-pd_y,b-d_y)$. For clarity the equations below use $d,b$ after this substitution. For $a=1.13$ or $-1.12$, put $\Delta_a=a-2y$ and map the point to row $a-y$ by
+\[
+ U_a=\sqrt{U^2-q(a+2b)\Delta_a},\qquad x_a=x-p\Delta_a+U_a-U .
+\]
+Use the branch where $U$ and the radicand are strictly positive. Its Jacobian for horizontal integration is $J_a=U/U_a$. Elsewhere define that row's contribution to be zero.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/transfer.pdf}
+\caption{The paired comparison before smoothing. The white dots along each illustrative arc have equal $R^2$. The upper and lower rows can share the required weight in different proportions. The arcs use $d=0.85$, $b=0.45$, $p=0$, $q=1$.}
+\label{fig:2}
+\end{figure}
+
+\begin{theorem}\label{thm:1}
+At each central row let $c,g,h$ be nonnegative measurable weights on the central, upper and lower rows. If throughout the tested interval
+\[
+ c(x)\le J_{1.13}g(x_{1.13})+J_{-1.12}h(x_{-1.12}),
+\]
+then the weighted central integral is at most the sum of the two comparison integrals. The result holds after integration over rows and positive mixtures of components satisfying the same inequality.
+\end{theorem}
+
+\begin{proof}
+Multiply by $F(R^2)$. Each map is increasing on its active domain and preserves $R^2$. Change variables in each term and enlarge its image to the whole comparison row by nonnegativity. Integrate the resulting inequality over $y$ and the mixture. The row reflections preserve vertical length.
+\end{proof}
+
+\section{From spherical velocities to elliptical radii}
+
+\paragraph{Physical domain.} Model each grain from a common point at the nucleus with a post-escape velocity offset. Propagate the parent and grain under solar gravity, using $(1-\beta)GM_\odot$ for the grain to include radiation pressure. Allow ages $0.1$--$315$ days on 11 November, $0\le\beta\le0.35$ and speeds through $50$ m/s. The observer is fixed at the nominal epoch. Include perspective and differential light travel time. The brightness assigned to a given speed is independent of launch direction. The speed distribution can vary with both age and $\beta$.
+
+\paragraph{A local approximation.} For each age $T$ and $\beta$, take the unit null vector $n$ of the $2\times3$ velocity derivative at zero kick. Condition on the component $w$ along $n$. The two remaining coordinates $u$ in the perpendicular plane have a radial distribution. A nonsingular affine map $u\mapsto c_*+Ju$ carries this to an elliptical one. The normalized inverse of $JJ\T$ gives
+\[
+  \frac{(JJ\T)^{-1}}{[(JJ\T)^{-1}]_{11}}
+  =\begin{pmatrix}1&p\\p&p^2+q\end{pmatrix},
+  \qquad b=-c_{*,y},\qquad d=-c_{*,x}+pb .
+\]
+The Jacobian is constant within this affine slice and is absorbed into $F$. A shell of exactly one speed is obtained as a weak limit of smooth radial densities. The compactly smoothed aperture responses are bounded and continuous, so this limit preserves the integral inequality.
+
+\paragraph{Why local matters.} Linearizing at zero velocity over the entire image can move particles by much more than a milliarcsecond. Instead choose a transverse reference at each $(T,\beta,w)$ near the point mapping to $(5.03,0)$. It need not be physically occupied. Use length units in au for velocities multiplied by $T$ and express the projected tangent plane in au. Let $h$ denote the scaled transverse distance from the reference, $e$ the norm of the affine error, and $S=110371.32$ arcsec/au to displayed precision. Whenever the exact or linearized position meets the test, our estimates give
+\[
+  h\le0.060,\quad 0.75h\le 0.000042+e,\quad e\le 2.25h^2 .
+\]
+Here the reference is within $0.10\as$ of the center of a $4.5\as$ disk covering the apertures. Substitution twice gives $h\le0.000057$. On that small segment, bounding the variation along the line of sight improves the curvature estimate. The refined calculation uses
+\[
+  0.798h\le 4.60/S+e,\qquad e\le 0.82h^2 .
+\]
+This gives $h\le0.0000523$ and $Se<0.00025\as$. The detector check allows the error separately for every particle.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Continuous calculation & Original paired test & Refined test\\
+\midrule
+Cubic Hermite segments of the parent orbit & 316 & 316\\
+Final boxes too far away to contribute & 799 & 799\\
+Final boxes passing the geometric tests & 6,754 & 14,938\\
+Unresolved boxes & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Verification.} The orbit calculation uses floating-point Taylor enclosures with residual checks. Lean verifies the integral comparison and the implications of the inequalities for $h,e,S$. The trajectory solver, ephemeris and physical assumptions remain separate from that proof.
+
+\section{The bound on the detector}
+
+Before displacement the tested family satisfies
+\[
+  d\ge-0.5,\; b\ge-0.05,\; -0.020\le p\le0.001,\;
+ 0.995\le q\le1.615,\; q(b+0.665)\le1.30+0.410d .
+\]
+The refined calculation retains a useful relation between the two offsets. Either $0.030d-0.045\le qb\le0.130d+0.055$, or the following stronger conditions hold together
+\[
+\begin{gathered}
+ d\ge-0.010,\; -0.0004\le p\le0.0001,\; 0.999\le q\le1.003,\\
+ 0.10d-0.015\le qb\le\min(0.30d+1.26,\ 0.50d+0.36).
+\end{gathered}
+\]
+Reserve $0.05\as$ per coordinate for registration and $0.20\as$ for compact smoothing. The comparison must hold for every displacement in that square. We fit horizontal weights by linear programming on simulated shapes. The first fits failed between samples. We then bounded the remaining shortfall and reduced the endpoint weights. With 24 horizontal strips, an independent calculation using outward rounding checked the final pattern on all 741 active horizontal intervals. Negative corrected central weights can be replaced by zero in Theorem~\ref{thm:1} and retained in the lower measurement.
+
+\paragraph{Optical response.} Let $W$ denote the signed pattern in Figure~\ref{fig:2}. For each telescope profile $i$ we fit a nonnegative compact smoothing kernel $K_i$ near a Gaussian of scale $0.095\as$. For a single set of signed detector weights $b_{\rm det}$, we require its point response $A_i b_{\rm det}$ to obey
+\[
+ (A_i b_{\rm det})(z)\le (W*K_i)(z+\epsilon),\qquad
+ |z|\le9.2\as,\; |\epsilon_x|,|\epsilon_y|\le0.00025\as .
+\]
+Each radial component may use its own mixture of profiles if the mixture stays constant around that component. Integrating Theorem~\ref{thm:1} over the offsets in $K_i$ preserves the bound. Optical changes correlated with direction on a shell require a separate test.
+
+Both sides are bilinear on a $0.025\as$ grid. In one coordinate the extremal pairs of locations have one point on a knot and the second on that knot or at the displacement limit to either side. Testing the 25 Cartesian combinations by integer arithmetic covers the interiors. A second, nonnegative detector filter bounds the full positive central response from above at the true positions.
+
+\paragraph{A failed calibration check.} Our first reduction used the first exposure's distortion map, translated to the measured center of each frame. We repeated the projection using the world coordinate system in each calibrated image. We evaluate each map on a 16-pixel lattice, interpolate to detector locations by a bicubic spline and subtract the interpolated position of the nucleus. The change reaches $0.367$ milliarcseconds in one coordinate. The fluxes and masks are unchanged. The original weights now fail the displaced vertex inequality in \emph{both} families.
+
+We lowered the signed and negative upper weights locally. At each offending node we estimate the excess over all profiles, then divide by a lower estimate of the response from the common $5\times5$ optical core. We apply the largest required reduction to each contributing detector weight. We tried core radii of one to five nodes and used two. This numerical proposal uses no new flux fit. We then repeat the integer test for all nodes, shifts and profiles. Table~\ref{tab:1} uses these corrected filters. The separate allowance for orbital curvature is unchanged. The calibrated maps, interpolation between samples and registration remain assumptions.
+
+\paragraph{Weighted light.} Let $C>0$ denote the total light weighted by the original positive central window with the corresponding compact blurs. Let $X$ be the share in flux units from sources outside the model. The modeled component contributes at most zero to the corrected contrast. Other sources within the disk contribute at most their own positive central light if they share the tested optics. Charge any leakage from outside the disk to the errors. For observed signed contrast $D$ and observed upper measurement $U_*$ allow errors $e_D,e_U$ such that
+\[
+ D-e_D\le X,\qquad C\le U_*+e_U,\qquad
+ \boxed{\displaystyle \frac{X}{C}\ge\frac{\max(0,D-e_D)}{U_*+e_U}} .
+\]
+The ratio describes weighted light in one region. It cannot be read as a fraction of ejected mass.
+
+\section{Dependence on the foreground}
+
+The stellar calibration uses 19 pairs of exposures. We start with the median response of the full set and that of five visits to the solar analog P330E. The wider test admits 43 further responses. It uses its own detector weights. Table~\ref{tab:1} sets $e_D=e_U=0$ after subtraction of a constant foreground. These ratios are sensitivity calculations with \emph{no confidence level} attached.
+
+\begin{table}[t]
+\centering
+\caption{Rounded levels and measurements in \unitrate. Extended light can enter the local annulus. Its subtraction may overstate the discrepancy substantially.}
+\label{tab:1}
+\medskip
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& &\multicolumn{3}{c}{Two profiles}&\multicolumn{3}{c}{45 profiles}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Assumption & Level & $D$ & $U_*$ & $D/U_*$ & $D$ & $U_*$ & $D/U_*$\\
+\midrule
+All counts kept & 0 & .01389 & .25189 & 5.52\% & .00778 & .25401 & 3.06\%\\
+Low example & .042 & .01719 & .20532 & 8.37\% & .01208 & .20704 & 5.83\%\\
+Reference & .100 & .02174 & .14099 & 15.42\% & .01801 & .14218 & 12.67\%\\
+ZodiSURF & .10327 & .02199 & .13737 & 16.01\% & .01835 & .13852 & 13.25\%\\
+Local annulus & .19231 & .02898 & .03863 & 75.02\% & .02746 & .03895 & 70.49\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/ratio.pdf}
+\caption{Two-profile result versus foreground level. The second curve subtracts an illustrative 0.008 from the numerator and adds 0.008 to the denominator. The curves omit uncertainties in the choice of optical profiles.}
+\label{fig:3}
+\end{figure}
+
+The independent zodiacal calculation integrates the ZodiSURF spectrum~\cite{zodi} through the F350LP response at the nominal epoch. The model's own spectrum gives 0.10271. A solar reference gives 0.10327. The sightline is close to opposition at low ecliptic latitude. The difference between these estimates understates uncertainty in the true sky.
+
+\paragraph{Outside light.} Taking the largest positive response at each exterior grid node across all 45 profiles and summing gives less than 0.00646 after normalization. An exterior field bounded everywhere by 0.10 in the same surface brightness units would contribute less than 0.00065 to $D$. This example allows neither an unresolved bright star nor longer optical wings than the modeled ones. The error budget must also include pixel noise, registration, changing morphology and imperfect calibration.
+
+\paragraph{Earlier result.} The original eight-strip paired comparison used a single compact kernel, a broader range of projected shapes and a $0.001\as$ displacement allowance. With two profiles its all-counts ratio was 2.47\%, rising to 12.93\% at a subtraction of 0.10. We revised the test after seeing that result.
+
+\section{A foreground test with six points}
+
+A flat foreground depresses the signed measurement because the detector weights sum to a negative number. What if the background is brighter on one side? We can allow a different quadratic in every exposure.
+
+\begin{lemma}
+For either signed filter in Table~\ref{tab:1}, any additive detector background of total degree at most two that is nonnegative throughout the disk of radius $8\as$ makes a nonpositive contribution. The claim is conditional on the fixed detector masks and position model.
+\end{lemma}
+
+\begin{proof}
+Let $B_j$ be the signed weighted sum in exposure $j$, including its share of each coadded pixel. Choose six points, in arcseconds from the measured center,
+\[
+ (3,6),\quad (1,-6),\quad (3,-2),\quad (7,0),\quad (3,3),\quad (4,6).
+\]
+Evaluation at these points determines every quadratic. The six polynomials $p_k$ that interpolate a one at the $k$th point and zeros elsewhere have rational coefficients. For instance, $96p_1=42-34x+41y+4x^2-15xy+4y^2$. Writing the six points as $z_k$, any quadratic $q$ therefore satisfies
+\[
+  B_j(q)=\sum_{k=1}^6 q(z_k)\,B_j(p_k).
+\]
+Using the recorded integer weights, exposure times and pixel masks, we find $B_j(p_k)<0$ for every $j,k$ on both filters. The result follows term by term.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/foreground.pdf}
+\caption{The six points lie in the same sky coordinates as the central strip. The right panel shows $B_j(p_k)/B_j(1)$ for the two-profile measurement. The break separates detector positions. These are quadrature coefficients. No background brightness was fitted at the marked locations.}
+\label{fig:4}
+\end{figure}
+
+\paragraph{Position check.} We reconstruct the common-map positions from the mean footprint and exposure offsets. We store the difference to the individual maps to the nearest microarcsecond at each pixel. This incurs at most half a microarcsecond of rounding error per axis. Allowing ten microarcseconds independently per coordinate, the smallest coefficient share still exceeds 1.93\% for two profiles and 0.55\% for 45. This tests rounding of the archived representation. The astrometric uncertainty of the observation is a different quantity.
+
+The lemma excludes unresolved stars, sharp features, signed calibration errors and light that changes the rejection mask.
+
+\section{Can a few exposures account for the difference?}
+
+With all sky counts retained, the signed contrasts are $0.013894$ and $0.007784$ \unitrate{} for two and 45 profiles respectively. Propagating the error arrays of the calibrated exposures as independent pixel errors gives $0.002116$ and $0.002119$. A delete-one exposure jackknife gives $0.002433$ and $0.002443$. Correlations from calibration, time dependence and the choice of test need separate treatment.
+
+\paragraph{All subsets.} We fixed the two filters, centroids and rejection masks and recomputed the exposure-weighted rate at every retained pixel after dropping whole frames. Let $m$ index a set of valid exposures within one detector position, $a_i$ be the normalized signed detector weight for pixel $i$, and $f_{ij}$ its calibrated rate in exposure $j$ of duration $t_j$. For retained exposures $S$, the contribution from that detector position is
+\[
+  \sum_m \frac{\sum_{j\in S\cap m} t_j \sum_{i:\,m_i=m} a_i f_{ij}}
+                    {\sum_{j\in S\cap m} t_j}.
+\]
+We omit a subset if any denominator vanishes. We evaluate all $2^{18}$ subsets for each pointing separately. For a fixed number of deletions, minimize the sum of the two minima over allocations to the two pointings. This is equivalent to enumerating the pairs because each term depends on one pointing alone. We use calibrated rates before final rounding of the coadds.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Profiles & Deletions & Minimum contrast & Supported subsets\\
+\midrule
+2 & 15 & $+0.002493$ & 5,567,902,560\\
+2 & 16 & $-0.003656$ & 7,307,872,091\\
+45 & 10 & $+0.000511$ & 254,186,856\\
+45 & 11 & $-0.000025$ & 600,805,296\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first sign reversals occur at 16 and 11 deletions. Every smaller omission leaves all pixels supported. For the larger optical family the 389,329,652 cases through ten deletions all give positive contrasts. These cases overlap heavily. The calculation tests whether a few frames drive the sign. Deletions change the optical response, so the physical inequality in Table~\ref{tab:1} applies only to the full visit.
+
+\section{Optical uncertainty and the choice of test}
+
+\paragraph{A wider range of responses.} Besides the original two profiles, we use leave-one-visit-out estimates, other calibration stars grouped by target and trimmed averages. These give 31 profiles in total. For each of the two originals we also vary the wings beyond $0.50\as$ by factors of 0.7 and 1.4, stretch radii by $\pm1.5\%$, blur or sharpen the core on a $0.020\as$ scale, or add a 3\% diffuse halo. These 14 perturbations test sensitivity. They do not span every possible telescope response.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/compare.pdf}
+\caption{Earlier common-map reductions. Each row uses one detector filter for its family. Ratios use the floating-point measurement before conservative rounding and the original noise model. Noise propagation holds the masks and fitted weights fixed. These ratios have no correction for common errors or adaptive selection.}
+\label{fig:5}
+\end{figure}
+
+For comparison, the earlier common-map two-profile excess before rounding is 0.01395 with all sky counts kept. Its propagated pixel noise is 0.00252 and its exposure jackknife is 0.00243. Restricting the data to either detector position and recomputing the weights gives 0.00726 and 0.00937, with propagated errors near 0.0036. Using the calibration without charge-transfer correction gives 0.01570 on the combined data. These reductions share the same photons.
+
+\paragraph{How much freedom matters?} The table allows each radial component to have a different color. We also tried an earlier eight-strip test that allowed color to vary with position while a common instrumental perturbation was unknown. That test used 31 stellar estimates under each of eight instrumental settings. Paired cross terms control mixtures of settings. The worst all-counts contrast was negative, rising to 5.6 times the propagated noise with 0.10 subtracted. Color changes correlated with direction are a consequential exception.
+
+\paragraph{Selection.} We examined 127 signed filters and a further 391,680 rotations, shifts and width changes of 17 shapes. We projected Gaussian multipliers on the centered, normalized changes induced by deleting each exposure. The 95th percentile of the maximum over the latter set was 4.41 in 4,096 draws. Random signs gave 4.08. The analogous Gaussian percentile for just the 127 filters was 2.23.
+
+These are conditional checks of the explored scale of the search. They omit shared errors, reuse measured noise and approximate the rotated filters. They cannot assign a false-alarm probability to the observing program or the choice of hypothesis.
+
+\section{Comparison fields}
+
+The following controls use the earlier common-map reduction. We applied its two-profile filter in the same detector direction on seven primary comparison visits to Makemake and Haumea and 28 other visits. For this comparison we subtracted a local annulus, normalized the light in a ten-pixel radius to a common scale, clipped bright outliers and averaged the measurements of individual exposures. This matched diagnostic differs from Table~\ref{tab:1}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/control.pdf}
+\caption{Matched contrast in \unitrate, multiplied by 1,000. For each visit we masked a disk of radius $0.45\as$ around the strongest compact peak after aligning the frames on the distant sky. The two symbols coincide in most exposures of (6993).}
+\label{fig:6}
+\end{figure}
+
+\paragraph{Haumea.} In one visit the matched contrast is 0.01661. The strongest compact peak lies $0.26\as$ from a Pan-STARRS DR2 source with $r=18.22$. Masking that peak leaves 0.00146. Choosing the most damaging disk in the scan gives $-0.00117$. The earlier eight-strip comparison was even more sensitive to this contaminant.
+
+\paragraph{Asteroid.} For (6993), 34 of 36 exposures are positive. The mean is 0.02683, with 0.02397 and 0.02969 in the two halves. Masking the strongest compact peak gives 0.02699. The most damaging disk fixed to the sky leaves 0.02356, or 88\% of the mean. Even doubling its radius leaves 0.02158. A single fixed object is a poor explanation. A row of faint sources remains possible.
+
+\paragraph{Other comparisons.} A noisy visit to Quaoar gives a slightly larger value of 0.02807 with a standard error of 0.07600. The largest mean among the 19 pairs of stellar standards is 0.01109. These targets differ in brightness, color, apparent motion and observing conditions. They do not form an exchangeable sample for computing a tail probability.
+
+\paragraph{A rotating point source.} Allow each exposure to have an independent point brightness up to $10^5$ electrons per second, a profile in its tested family and a displacement of up to $0.05\as$ per axis. The cap is 1.87 times the largest estimate from the observed core on this grid. Summing only positive maxima, the leakage into the unrounded two-profile contrast is below $5\times10^{-7}$. For the 45-profile filter it is below $1.5\times10^{-5}$. Applying the two-profile filter to all 45 responses raises the ceiling to 0.00281. These checks cover an unresolved nucleus under the assumed optics.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/sidereal.pdf}
+\caption{Change in band contrast in \unitrate{} times 1,000. Green and orange mark pairs within the first and second detector positions. Open circles bridge them. The dashed line is the weighted mean. At right, we shift the three bands together. Bars show errors from deleting whole exposures.}
+\label{fig:7}
+\end{figure}
+
+\section{A check at fixed sky positions}
+
+The asteroid moved $21.6\as$ nearly along the arm. For 32 pairs of exposures separated by $3.5$--$4.2\as$ along $x$, start at $x=2.4$--$4.8\as$ in the earlier image. Subtract the mean of two parallel bands displaced by $\pm1.125\as$ from the central band. Repeat at the same sky positions in the later image, farther from the asteroid. Static light cancels in the limit of exact matching.
+
+The contrast falls from 0.04019 to 0.02417. The difference is $0.01602\pm0.00685$ by exposure jackknife. Both halves give a positive difference. Requiring at least 60\% valid interpolation weight in all six samples retains 60\% of the area. Demanding complete interpolation retains just 17\% and gives $0.01007\pm0.01363$. One of 40 off-axis rotations of the full pattern and displacement gives a larger difference. Those rotations no longer follow the same sky. The test suggests a decline with distance but is inconclusive. Differencing also loses the shell inequality.
+
+\paragraph{Interpretation.} The forward light challenges an arbitrary mixture of spherical releases under the stated assumptions. A preferred direction is one explanation, as in other active asteroids~\cite{kim}. Faster or older grains, continuing forces, changes in scattering, imperfect optics or unrelated light could also violate the model. This visit cannot distinguish an impact from sublimation or establish how long the release lasted. An independent observation at a new detector orientation and viewing angle would test the interpretation.
+
+\section*{Provenance and acknowledgements}
+
+\paragraph{AI assistance.} Riad Darwish used his AI research harness, which includes the Astra, Sol, Opus and Fable families, for analysis, code and manuscript preparation. This is a project-level credit.
+
+
+This work uses observations made with the NASA/ESA Hubble Space Telescope, obtained from the Mikulski Archive for Space Telescopes at the Space Telescope Science Institute. STScI is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS 5-26555. We thank the teams who obtained the images and calibration data. The \href{https://github.com/fus3r/astronomy/tree/v3/preprints/6993-arm}{companion archive} supplies the measurements, reproduction code and conditional proofs. No endorsement by the investigators is implied.
+
+\begin{thebibliography}{9}
+\bibitem{clark}
+E.~M.~Clark et al., \emph{Discovery of Activity on Main-belt Asteroid 6993 (1995 BJ$_4$)}, \href{https://doi.org/10.3847/2041-8213/aeb92e}{doi:10.3847/2041-8213/aeb92e}, 2026.
+
+\bibitem{husarik}
+M.~Hus\'arik et al., \emph{Photometry of Active Asteroid (6993) 1995 BJ$_4$}, \href{https://doi.org/10.3847/2515-5172/aec25f}{doi:10.3847/2515-5172/aec25f}, 2026.
+
+\bibitem{hst}
+J.~Agarwal et al., \href{https://www.stsci.edu/hst-program-info/program/?program=18495}{HST GO/DD 18495}, 2026. WFC3 data from \href{https://mast.stsci.edu/}{MAST}. Field checks used \href{https://catalogs.mast.stsci.edu/panstarrs/}{Pan-STARRS DR2}.
+
+\bibitem{zodi}
+R.~O'Brien et al., ZodiSURF zodiacal-light model, \href{https://doi.org/10.3847/1538-4357/ae4512}{doi:10.3847/1538-4357/ae4512}, 2026.
+
+\bibitem{kim}
+Y.~Kim et al., \emph{Anisotropic ejection from active asteroid P/2010 A2}, \href{https://arxiv.org/abs/1703.08815}{arXiv:1703.08815}, 2017.
+\end{thebibliography}
+\end{document}
