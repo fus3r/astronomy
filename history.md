@@ -1,5 +1,9 @@
 # Release history
 
+## 28 December 2026 · External comparison for 001
+
+Added the [predictions and comparison rule](preprints/331p/keck/) for the earlier Keck observations. The calculation uses the v1 Hubble fits. The three preprint PDFs and the v1 tag are unchanged.
+
 ## [v1](https://github.com/fus3r/astronomy/tree/v1) · 28 December 2026
 
 Initial public release of [three preprints](CONTENTS.md), their numerical analyses, the [overview](overview.pdf) and a [shared Lean library](lean/README.md).

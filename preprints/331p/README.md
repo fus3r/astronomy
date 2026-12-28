@@ -31,7 +31,11 @@ The [season omissions](data/omit-season.csv) are retrospective. The proposed sou
 - The [final search](data/final-search.csv) includes July. Eleven peaks exceed 6. The strongest is O. The remaining ten are candidates. Two members of the earlier list dropped out and one entered. The [60 shifted runs](data/final-null.json) gave 21 peaks above 6. This comparison uses the same velocity grid as the science search and conditions on the fitted plane and date.
 - The [mass fit](data/final.json) gives about 6.5 × 10¹¹ kg if seven selected fragments left together. Allowing staggered releases can mimic the delay. The calculation starts trajectories at 0.80 km, assumes radial escape and neglects mutual interactions. A pole inferred from the velocity plane also assumes equatorial ejection.
 
-## A longer test
+## External checks
+
+The [2014 Keck comparison](keck/) applies the Hubble fits to an earlier observing season and records the comparison rule.
+
+### A longer test
 
 [Predicted offsets](data/forecast.csv) are in arcseconds east and north of the primary at 00:00 UT on 22 January and 15 February 2027. These are forecasts for potential observations. No observing time is implied. The `new …` names use the fractional along-trail position in 2015. In file order they correspond to n1–n10 in Table 2, separate from the earlier uppercase N identifiers. Report the full field coverage, limiting magnitude and local sensitivity alongside any match or non-detection.
 
